@@ -38,7 +38,7 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
 #hud button{min-height:44px;min-width:44px;padding:4px 8px;font-size:16px}#tasche,#quest{position:relative}#tasche img,#quest img{height:26px;display:block;margin:auto;image-rendering:pixelated}#tneu,#qneu{position:absolute;right:3px;top:3px;width:11px;height:11px;border-radius:50%;background:#ffd23d;border:2px solid #14112a}
 </style>
 <header id="hud">
-  <div id="held"><div id="leben" role="img" aria-label="Leben"></div><div id="ausd" role="img" aria-label="Ausdauer"><i></i></div><div id="sup" role="img" hidden><i></i></div></div>
+  <div id="monk"></div><div id="held"><div id="leben" role="img" aria-label="Leben"></div><div id="ausd" role="img" aria-label="Ausdauer"><i></i></div><div id="sup" role="img" hidden><i></i></div></div>
   <div id="herd"><span id="herdn">Herdfeuer</span><div><i id="herdbar"></i></div></div>
   <div id="welle" class="px">Welle 1</div>
   <div id="glut" class="px">0 Glut</div>
@@ -57,8 +57,12 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
 #regler{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;margin:14px 0}#regler input{width:100%;height:44px;accent-color:var(--glut);touch-action:pan-x}
 #kheld .mit{color:#ffd23d}#koop #wbzeile{display:flex;gap:12px;align-items:center;background:#14112a;border-radius:8px;padding:10px 12px;margin:10px 0;cursor:pointer}#koop #wbzeile[hidden]{display:none}#koop #wbzeile input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--glut)}#koop #wbzeile input:disabled+span{opacity:.75}#wbzeile span{color:var(--dim)}#wbzeile b{display:block;color:var(--ink)}#koop label{display:block;font-size:15px;margin-bottom:4px}
 #koop input{width:100%;min-height:46px;font:400 17px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:#14112a;border:2px solid var(--line);border-radius:6px;padding:6px 12px;user-select:text;-webkit-user-select:text}
-#codefeld>div{display:flex;gap:10px}#koop #code{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.18em;font:700 22px "Atkinson Hyperlegible",sans-serif}#koop #code::placeholder{letter-spacing:0;font:400 16px "Atkinson Hyperlegible",sans-serif;text-transform:none;color:var(--dim)}#codefeld{margin:12px 0}
+#codefeld>div{display:flex;gap:10px}#koop #code{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.18em;font:700 22px "Atkinson Hyperlegible",sans-serif}#koop #code::placeholder{letter-spacing:0;font:400 16px "Atkinson Hyperlegible",sans-serif;text-transform:none;color:var(--dim)}#codefeld{margin:12px 0}#codemon{margin-top:10px;width:100%}
 #codezeig{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#14112a;border-radius:8px;padding:10px 12px;margin:12px 0}#codezeig[hidden],#codefeld[hidden]{display:none}#codezeig div{flex:1;min-width:130px}#codezeig b{display:block;font:700 32px/1.1 "Atkinson Hyperlegible",sans-serif;letter-spacing:.14em;color:#ffd23d;user-select:text;-webkit-user-select:text}#codezeig button{font-size:16px}#haltcode b{color:#ffd23d;letter-spacing:.1em}
+#online label{display:block;font-size:15px;margin-bottom:4px}#online #oname{width:100%;box-sizing:border-box;min-height:46px;padding:8px 12px;border:0;border-radius:8px;background:#14112a;box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);font:400 18px "Atkinson Hyperlegible",sans-serif}#online input:focus-visible{outline:3px solid #ffd23d;outline-offset:2px}
+#online #ozeile{display:flex;gap:12px;align-items:center;background:#14112a;border-radius:8px;padding:10px 12px;margin:12px 0;cursor:pointer}#ozeile input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--glut)}#ozeile span{color:var(--dim)}#ozeile b{display:block;color:var(--ink)}
+#oliste>div{background:#14112a;border-radius:8px;padding:10px 12px;margin-top:8px}#oliste p{margin:0;font-size:15px;color:var(--dim)}#oliste p b{display:block;font-size:18px;color:var(--ink);overflow-wrap:anywhere}#oliste small{color:#ffd58a}#oliste div div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#oliste button{flex:1 1 120px;min-height:46px;font-size:16px;padding:8px 10px}
+#frage{position:absolute;z-index:6;top:8px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 16px));box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);box-shadow:0 0 0 2px #ffd23d,0 6px 18px #0008;border-radius:8px;padding:10px 12px}#frage[hidden]{display:none}#frage span{flex:1 1 100%;font-size:17px}#frage button{flex:1;min-height:46px;font-size:16px;padding:8px 10px}
 #koop input:focus-visible{outline:3px solid #fff;outline-offset:1px}
 #lernen p{margin:6px 0}#lstand{font-size:15px}#lfrage{color:var(--ink)!important;font-size:18px;line-height:1.4}#lhin{min-height:1.4em;color:#ffd58a!important}
 #lant{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 8px}
@@ -92,6 +96,8 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
 .teil{--r:#34466c;position:relative;width:56px;height:56px;min-height:0;padding:0;border-radius:6px;background:#14112a;box-shadow:inset 0 0 0 2px var(--r);display:grid;place-items:center;touch-action:pan-y}
 .teil:active{box-shadow:inset 0 0 0 2px var(--r)}.teil img{width:38px;height:38px;image-rendering:pixelated}.teil[aria-pressed=true]{background:#3a4c74;box-shadow:inset 0 0 0 3px var(--r),0 0 0 2px #fff}
 .teil.leer{font-size:13px;color:#8a97b4;box-shadow:inset 0 0 0 2px #2c3a5a}.teil i{position:absolute;left:0;right:0;bottom:0;font:700 13px/1.1 "Pixelify Sans",monospace;color:#14112a;background:#ffd23d;border-radius:0 0 5px 5px}.teil s{position:absolute;left:3px;top:0;text-decoration:none;color:#ffd23d;font-size:15px;line-height:1.2;text-shadow:0 1px 0 #14112a,0 0 4px #14112a}#tinfo .super{margin:8px 0;padding:8px 10px;border-radius:6px;background:#2c1f45;box-shadow:inset 0 0 0 2px #ffd23d;font-size:15px}#tinfo .super b{color:#ffd23d}#tinfo .folge{display:flex;gap:5px;margin:7px 0}#tinfo .folge i{font-style:normal;min-width:32px;height:32px;display:grid;place-items:center;background:#14112a;color:#fff;border-radius:5px;font-size:16px}#tinfo .folge .hau{padding:0 9px;background:var(--rot);font-weight:700}.teil u{position:absolute;inset:3px;background:#14112aa8}
+#itabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}#itabs button{min-height:44px;padding:6px 8px;font-size:15px;background:#14112a;color:var(--dim);box-shadow:none}#itabs button[aria-pressed=true]{background:#35456f;color:var(--ink);box-shadow:inset 0 -3px 0 #ff9a3d}
+#wdetail h3{margin:16px 0 4px}#wdetail h3:first-of-type{margin-top:4px}#wdetail>p{font-size:14px;color:var(--dim);margin:6px 0}#wdetail dl{margin:0;background:#14112a;border-radius:6px;padding:2px 10px}#wdetail dl>div{padding:7px 0;border-top:1px solid #2c3358;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px}#wdetail dl>div:first-child{border:0}#wdetail dt{font-weight:600}#wdetail dd{margin:0}#wdetail dd.w{color:#8fe08a;font-weight:700;white-space:nowrap;text-align:right}#wdetail dd.null{color:var(--dim);font-weight:400}#wdetail dd.q{grid-column:1/-1;font-size:13px;line-height:1.4;color:var(--dim)}#wdetail dd.q span{display:flex;justify-content:space-between;gap:10px}#wdetail dd.q b{color:var(--ink);font-weight:500;white-space:nowrap}
 #werte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;margin:12px 0;padding:8px;background:#14112a;border-radius:6px;font-size:13px;color:var(--dim)}#werte span{display:flex;justify-content:space-between;gap:3px;white-space:nowrap}#werte b{color:var(--ink)}
 #tinfo{min-height:52px;margin-bottom:12px}#tinfo p{margin:2px 0}#tinfo .art{font-size:14px}#tinfo ul{margin:6px 0;padding-left:18px;line-height:1.4}#tinfo .macht{color:#ffb070}#tinfo .dif{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}#tinfo .plus{color:#9be88f}#tinfo .minus{color:#ff9c92}#tinfo .reihe{margin-top:8px}#tinfo .reihe button{padding:8px 12px;font-size:16px}
 #ttruhe{margin-top:14px;padding-top:12px;border-top:2px solid var(--line)}#ttext{font-size:15px;margin:4px 0 8px;color:var(--dim)}#beutel,#tfach{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}#beutel .teil,#tfach .teil{width:100%;height:auto;aspect-ratio:1}#allweg{width:100%;margin-top:10px;font-size:15px}
@@ -122,14 +128,16 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
   <div id="qmeld" class="px" role="status"></div>
   <section id="titel" class="blatt"><div>
     <h1>Glutwacht</h1>
-    <p id="intro">Wenn es Nacht wird, kriecht das Moor ins Dorf. Rüste dich tagsüber bei den Bewohnern aus und halte das Herdfeuer zehn Wellen lang am Brennen.</p>
-    <div class="reihe"><button id="zurueck" hidden>Zurück ins Spiel</button><button id="weiter" hidden>Weiterspielen</button><button id="neu">Neues Spiel</button><button id="mit" class="leise">Mit Freunden</button><button id="mits" class="leise">Stürme das Dorf</button><button id="ton2" class="leise">Ton aus</button><button id="voll2" class="leise" hidden>Vollbild</button></div>
+    <p id="intro">Wenn es Nacht wird, kriecht das Moor ins Dorf. Rüste dich tagsüber bei den Bewohnern aus und halte das Herdfeuer zehn Wellen lang am Brennen. Neu hier? Das Tutorial zeigt dir in ein paar Minuten alles.</p>
+    <div class="reihe"><button id="zurueck" hidden>Zurück ins Spiel</button><button id="weiter" hidden>Weiterspielen</button><button id="neu">Neues Spiel</button><button id="tutb" class="leise">Tutorial</button><button id="mit" class="leise">Mit Freunden</button><button id="mits" class="leise">Stürme das Dorf</button><button id="onl" class="leise">Gerade online</button><button id="ton2" class="leise">Ton aus</button><button id="voll2" class="leise" hidden>Vollbild</button></div>
     <p id="zinfo" aria-live="polite" hidden></p>
     <div class="klassen" role="group" aria-label="Figur wählen"></div><p class="kltext"></p>
     <div class="grade" hidden></div>
-    <small id="hilfe"></small><small id="ahnen"></small>
+    <small id="onzeile"></small><small id="hilfe"></small><small id="ahnen"></small>
   </div></section>
   <div id="box" hidden><b id="boxkopf"></b><span id="boxtext"></span><i id="boxtat"></i></div>
+  <div id="tutk" hidden><div><b id="tutn"></b><button id="tutw" class="leise">Überspringen</button><button id="tutx" class="leise">Beenden</button></div><p id="tutt" aria-live="polite"></p></div>
+  <section id="tutor" class="blatt" hidden><div class="karte"><h2 id="tkopf"></h2><div id="tliste"></div><div class="reihe"><button id="tutneu" hidden>Neues Spiel</button><button id="tok">Weiter</button></div></div></section>
   <section id="ende" class="blatt" hidden><div class="karte">
     <h2 id="endekopf"></h2><p id="endetext"></p><ul id="rang" class="rang"></ul><p id="endefunken"></p><div class="grade" hidden></div>
     <div class="reihe"><button id="endlos">Endlos weiterspielen</button><button id="nochmal">Neuer Anlauf</button></div>
@@ -145,12 +153,20 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
     <div class="klassen" role="group" aria-label="Figur wählen"></div><p class="kltext"></p>
     <div id="farben" role="group" aria-label="Farbe deiner Figur"></div>
     <div id="codezeig" hidden><div>Spielcode<b id="codewert"></b></div><button id="codeteil" class="leise">Teilen</button><button id="codeweg" class="leise">Trennen</button></div>
-    <div id="codefeld"><label for="code">Spielcode von Freunden</label><div><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 Zeichen"><button id="codeauf">Beitreten</button></div></div>
+    <div id="codefeld"><label for="code">Spielcode von Freunden</label><div><input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 Zeichen"><button id="codeauf">Beitreten</button></div><button id="codemon" class="leise">Als Monster mitspielen</button></div>
     <div id="doerfer" aria-live="polite"></div>
     <label id="wbzeile" hidden><input type="checkbox" id="wb"><span><b>Wiederbelebung erlauben</b>Fällt ein Held beim Angriff auf ein fremdes Dorf, kann er sich für viel Glut retten. Sonst ist sein Dorf raus.</span></label>
     <p id="koopinfo"></p>
     <div class="reihe"><button id="koopauf">Mein Dorf öffnen</button><button id="koopzu" class="leise">Zurück</button></div>
   </div></section>
+  <section id="online" class="blatt" hidden><div class="karte">
+    <h2>Gerade online</h2><p>Hier siehst du, wer gerade Glutwacht spielt, und kannst fragen, ob du mitspielen darfst.</p>
+    <label for="oname">Dein Name</label><input id="oname" maxlength="12" autocomplete="off" spellcheck="false">
+    <label id="ozeile"><input type="checkbox" id="osicht"><span><b>Für andere sichtbar</b>Jeder, der das Spiel öffnet, sieht deinen Namen und was du spielst. Nimm einen Spitznamen, nicht deinen echten Namen.</span></label>
+    <div id="oliste"></div><p id="oinfo" aria-live="polite"></p>
+    <div class="reihe"><button id="oab" class="leise" hidden>Anfrage zurückziehen</button><button id="ozu" class="leise">Zurück</button></div>
+  </div></section>
+  <div id="frage" role="alertdialog" aria-labelledby="fraget" hidden><span id="fraget"></span><button id="fja">Erlauben</button><button id="fnein" class="leise">Ablehnen</button></div>
   <section id="lernen" class="blatt" hidden><div class="karte">
     <h2 id="lname"></h2><p id="lstand"></p><div id="lbalken" hidden><i></i></div>
     <div id="lbild"></div><p id="lfrage"></p>
@@ -160,11 +176,12 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
   </div></section>
   <section id="inventar" class="blatt" hidden><div class="karte">
     <div id="ioben"><h2>Ausrüstung</h2><button id="izu" class="leise">Schließen</button></div>
-    <div id="puppe"></div><div id="werte"></div>
+    <div id="itabs" role="group" aria-label="Ansicht"><button data-t="a">Ausrüstung</button><button data-t="w">Werte und Boni</button></div><div id="wdetail" hidden></div>
+    <div id="ihalb"><div id="puppe"></div><div id="werte"></div>
     <div id="tinfo" aria-live="polite"></div>
     <h3 id="ikopf"></h3><div id="beutel"></div>
     <button id="allweg" class="leise" hidden></button>
-    <div id="ttruhe" hidden><h3 id="tkopf"></h3><p id="ttext" aria-live="polite"></p><div id="tfach"></div></div>
+    <div id="ttruhe" hidden><h3 id="tkopf"></h3><p id="ttext" aria-live="polite"></p><div id="tfach"></div></div></div>
   </div></section>
   <section id="quests" class="blatt" hidden><div class="karte">
     <div class="qoben"><h2>Quests</h2><button id="qzu" class="leise">Schließen</button></div>
@@ -192,9 +209,10 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
   </div></section>
   <section id="halt" class="blatt" hidden><div class="karte">
     <h2>Pause</h2><p>Mit dem Meisterschlag von Mirle hältst du den Angriff und lässt dann los. Sprinten kannst du mit gedrückter Umschalttaste, solange deine Ausdauer reicht. Den Schild hältst du mit E oder F hoch: Er fängt Treffer von vorn ab, jeder kostet Ausdauer. Springen kannst du mit X oder mit einem kurzen Tipp auf den Joystick. Warst du gerade unterwegs, springst du in diese Richtung: über Löcher im Dungeon und über Monster am Boden. Die Ausweichrolle liegt auf L oder C. Deine Figur wechselst du am Kleiderschrank in deinem Haus. Quests und Tasche öffnest du oben rechts oder mit Q und I.</p>
+    <div id="monl" hidden></div>
     <div id="regler"><label for="rmus">Musik</label><input type="range" id="rmus" min="0" max="10" step="1"><label for="rfx">Geräusche</label><input type="range" id="rfx" min="0" max="10" step="1"></div>
     <p id="haltcode" hidden></p>
-    <div class="reihe"><button id="fort">Weiter</button><button id="mit2" class="leise">Mit Freunden</button><button id="ton" class="leise">Ton an</button><button id="voll" class="leise" hidden>Vollbild</button><button id="auf" class="leise">Zum Titel</button></div>
+    <div class="reihe"><button id="fort">Weiter</button><button id="mit2" class="leise">Mit Freunden</button><button id="sichtb" class="leise">Online sichtbar: aus</button><button id="ton" class="leise">Ton an</button><button id="voll" class="leise" hidden>Vollbild</button><button id="auf" class="leise">Zum Titel</button></div>
   </div></section>
 </main>
 <style>
@@ -203,6 +221,12 @@ button.leise{background:#34466c;color:var(--ink);box-shadow:inset 0 -4px 0 #2230
 #zone{position:absolute;inset:0 42% 0 0;touch-action:none}
 #stick{position:absolute;left:34px;top:26px;width:124px;height:124px;border-radius:50%;background:#1d1a33;box-shadow:inset 0 0 0 3px var(--line);pointer-events:none}
 #knauf{position:absolute;left:35px;top:35px;width:54px;height:54px;border-radius:50%;background:#7a6aa8;box-shadow:inset 0 -5px 0 #594a86}
+#tutk{position:absolute;z-index:4;top:8px;left:50%;transform:translateX(-50%);width:min(460px,calc(100% - 16px));box-sizing:border-box;background:#1a2440f2;box-shadow:0 0 0 2px #7fe0c8,0 5px 14px #0007;border-radius:8px;padding:8px 12px;pointer-events:none}#tutk[hidden]{display:none}#tutk b{display:block;color:#7fe0c8;font-size:15px}#tutk p{margin:6px 0 2px;font-size:16px;line-height:1.3}#tutk div{display:flex;gap:8px;align-items:center}#tutk b{flex:1;line-height:1.15}#tutk button{pointer-events:auto;min-height:40px;font-size:13px;padding:4px 9px}#tutk.gut{box-shadow:0 0 0 3px #8fdc6a,0 5px 14px #0007}#tutk.gut b{color:#8fdc6a}
+#tutk.unten{top:auto;bottom:8px}#tutk.unten b,#tutk.unten div{display:none}#tutk.unten p{margin:0}.tuth .blatt{bottom:78px}.tut #ruf{top:44%}.tut #qmeld,.tut #mit2{display:none}
+#tliste p{margin:0;padding:8px 0;border-top:1px solid #2c3358;line-height:1.35;color:var(--dim)}#tliste p:first-child{border:0}#tliste b{color:var(--ink)}@media(orientation:landscape){.touch #tutk{width:min(400px,46%)}}
+#monk{display:none}.monsp #monk{display:block;min-width:0}.monsp #held,.monsp #tasche,.monsp #quest,.monsp #schildb,.monsp #rennb{display:none!important}#monk b{display:block;font-size:15px;color:#ff9ab0;white-space:nowrap}#monk i{display:block;height:6px;background:#14112a;border-radius:3px;margin:3px 0;max-width:130px}#monk u{display:block;height:100%;background:#8fdc6a;border-radius:3px}#monk small{display:block;font-size:12px;color:var(--dim)}.monsp #hud{display:grid!important;grid-template-columns:112px minmax(0,1fr) auto auto;align-items:center;gap:4px 12px}.monsp #monk{grid-column:1;grid-row:1}.monsp #herd{grid-column:2;grid-row:1;min-width:0;width:auto}.monsp #welle{grid-column:3;grid-row:1;white-space:nowrap}.monsp #pause{grid-column:4;grid-row:1/3}.monsp #glut{grid-column:2/4;grid-row:2;text-align:right;display:flex;gap:6px;justify-content:flex-end;align-items:baseline;font-size:15px}.monsp #glut span{margin:0}.monsp #rollb{font-size:13px;width:74px;height:74px}
+#monl{background:#14112a;border-radius:8px;padding:8px 12px;margin:12px 0}#monl[hidden]{display:none}#monl h3{margin:0 0 4px;font-size:17px}#monl>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}#monl span{flex:1;min-width:120px;font-weight:700}#monl small{display:block;font-weight:400;font-size:13px;color:var(--dim)}#monl button{min-height:44px;font-size:15px;padding:6px 14px}
+#doerfer .paar{display:flex;gap:8px}#doerfer .paar button{width:auto;flex:0 0 auto}#doerfer .paar button:first-child{flex:1 1 0;min-width:0}
 #hieb{position:absolute;right:30px;top:30px;width:112px;height:112px;border-radius:50%;background:var(--rot);color:#fff;box-shadow:inset 0 -8px 0 #a13a2c;touch-action:none}
 #rollb{position:absolute;right:134px;top:8px;width:66px;height:66px;padding:0;border-radius:50%;background:#4a82cc;color:#fff;font-size:15px;box-shadow:inset 0 -6px 0 #2f5596;touch-action:none}.touch #pad:has(#rollb:not([hidden])) #hieb{right:20px;top:70px;width:98px;height:98px}
 #schildb{position:absolute;right:148px;top:12px;width:64px;height:64px;padding:0;border-radius:50%;background:#66789a;color:#fff;font-size:15px;box-shadow:inset 0 -6px 0 #43506c;touch-action:none}#schildb.an{background:#dfe9f2;color:#1b1430;box-shadow:inset 0 0 0 3px #ffd23d}#schildb.matt{opacity:.45}.touch #pad:has(#rollb:not([hidden])) #schildb{right:12px;top:4px;width:60px;height:60px}
@@ -539,21 +563,21 @@ p(86,RH-4,28,12,'#93603b');p(88,RH-4,24,12,'#e6c485');return c});
 const REDE={
   thea:()=>['An jedem Weg ist Platz für drei Türme. Ab Stufe 3 entscheidest du, was daraus wird.','Kanonen räumen ganze Gruppen ab, treffen aber keine Krähen. Misch die Türme!','Frosttürme töten kaum etwas. Aber was langsam läuft, brennt länger im Graben.','Meine Pläne kosten Wissen, kein Glut. Dafür vergisst man sie nie.','Fertig? Ich bin nie fertig! Jede Verbesserung geht noch ein Stück besser.'],
   kessa:()=>['Auf dem Tisch liegt die Karte. Such dir ein Dorf aus und sag mir, was ich hinschicken soll.','Meine Monster mischen sich unter die Welle der anderen. Den Schaden am Feuer bringen sie dir als Glut mit.','Mit dickem Fell, flinken Beinen und scharfen Krallen kommt mein Viehzeug weiter. Der Ausbau hält bis zum Ende.','Kein Geld für die eigene Mauer? Dann spar nicht nur am Angriff. Die anderen planen auch.','Erst wenn alle bereit sind, wird es Nacht. Nach der ersten Meldung bleibt noch eine Minute.'],
-  pell:()=>['Für richtige Antworten bekommst du auch Wissen. Bezahl damit bei mir für Kunden oder bei Mirle für bessere Künste.','Glut kann erlöschen, Wissen nicht. Es bleibt dir, auch wenn das Dorf fällt.','Kluge Köpfe halten das Feuer am Brennen. Setz etwas Glut ein und such dir ein Pult aus!','Zwei richtige Antworten bringen den Einsatz etwa wieder herein. Alles darüber ist Gewinn.','Keine Angst vor fremden Sprachen: Bei Englisch, Spanisch und Geographie zeige ich dir zuerst alles, was drankommt.','Alle zehn Stufen halte ich eine Prüfung ab. Wer sie besteht, bekommt Ausrüstung von mir.','Je öfter du eine Runde schaffst, desto schwerer wird die nächste. Einsatz und Lohn steigen mit.','Am selben Tag zahle ich für jede weitere Runde im selben Fach etwas weniger. Wechsle ruhig das Pult.'],
+  pell:()=>['Für richtige Antworten bekommst du auch Wissen. Du brauchst es für meine Kunden, für Theas Pläne und für höhere Ausbauten in allen Häusern.','Glut kann erlöschen, Wissen nicht. Es bleibt dir, auch wenn das Dorf fällt.','Kluge Köpfe halten das Feuer am Brennen. Setz etwas Glut ein und such dir ein Pult aus!','Zwei richtige Antworten bringen den Einsatz etwa wieder herein. Alles darüber ist Gewinn.','Keine Angst vor fremden Sprachen: Bei Englisch, Spanisch und Geographie zeige ich dir zuerst alles, was drankommt.','Alle zehn Stufen halte ich eine Prüfung ab. Wer sie besteht, bekommt Ausrüstung von mir.','Je öfter du eine Runde schaffst, desto schwerer wird die nächste. Einsatz und Lohn steigen mit.','Am selben Tag zahle ich für jede weitere Runde im selben Fach etwas weniger. Wechsle ruhig das Pult.'],
   fina:()=>['Je länger du deine Glut entbehren kannst, desto mehr wird daraus.','Drei Fächer habe ich frei. Fällige Pakete zahle ich am Morgen von selbst aus.','Fällt das Dorf, ist auch der Tresor verloren. Brauchst du vorher Glut, gebe ich dir vier Fünftel des Einsatzes zurück.'],
-  bruno:()=>['Gute Klingen gibt es links, meinen Hammer rechts.','Bezahl mich, und ich stelle mich nachts selbst ans Feuer.','Im Wald südwestlich vom Dorf liegt ein alter Dungeon. Der Torwächter zahlt gut für Aufträge.','Gib nicht alles aus: Was du sparst, wirft bis zum Morgen ein Zehntel Zinsen ab, bis zu einer Grenze.','Das Moor kommt auf den Wegen. Fang es ab, bevor es am Feuer ist.'],
+  bruno:()=>['Gute Klingen gibt es links, meinen Hammer rechts.','Einfache Klingen kann jeder. Für die feinen musst du auch etwas wissen. Geh bei Pell in die Lernstube.','Bezahl mich, und ich stelle mich nachts selbst ans Feuer.','Im Wald südwestlich vom Dorf liegt ein alter Dungeon. Der Torwächter zahlt gut für Aufträge.','Gib nicht alles aus: Was du sparst, wirft bis zum Morgen ein Zehntel Zinsen ab, bis zu einer Grenze.','Das Moor kommt auf den Wegen. Fang es ab, bevor es am Feuer ist.'],
   mirle:()=>['Die Grundlagen meiner Künste kosten nur Glut. Für die höheren Stufen musst du auch etwas wissen. Pell in der Lernstube hilft dir.','In meinen Laternen brennt Glut vom alten Herd.','Für den Meisterschlag hältst du den Angriff und lässt dann los. Jede Figur hat ihren eigenen.','Krähen zittern kurz, bevor sie stürzen. Dann geh zur Seite.'],
-  odo:()=>['Vor dem Dorf sind an allen vier Wegen Bauplätze abgesteckt. Dort errichte ich dir Palisaden, Türme und Gräben. Thea in der Bauhütte kennt bessere Pläne.','Jeder Stein, den ich setze, hält das Feuer länger am Leben.','Im fünften Ansturm kommt der Alte vom Moor, im zehnten die Krähenmutter. Beide hauen Steine kaputt.'],
-  runa:()=>[`Du hast ${frei_()} Ahnenfunken frei. Am Pult neben mir wächst der Ahnenbaum, dort setzt du sie ein.`,G.funken?`Alle ${G.funken}, die du je verdient hast, geben dir zusammen +${funkT()} % Schaden und Glut. Auch die ausgegebenen.`:'Jede überstandene Nacht schenkt dir einen Ahnenfunken.','Auch wenn das Dorf fällt, bleibt bei dir, was die Ahnen dir geben.']
+  odo:()=>['Ab der dritten Lage Steine wird gerechnet. Dafür brauchst du neben Glut auch etwas Wissen aus der Lernstube.','Vor dem Dorf sind an allen vier Wegen Bauplätze abgesteckt. Dort errichte ich dir Palisaden, Türme und Gräben. Thea in der Bauhütte kennt bessere Pläne.','Jeder Stein, den ich setze, hält das Feuer länger am Leben.','Im fünften Ansturm kommt der Alte vom Moor, im zehnten die Krähenmutter. Beide hauen Steine kaputt.'],
+  runa:()=>['Die höheren Zweige des Ahnenbaums verlangen neben Funken auch ein wenig Wissen.',`Du hast ${frei_()} Ahnenfunken frei. Am Pult neben mir wächst der Ahnenbaum, dort setzt du sie ein.`,G.funken?`Alle ${G.funken}, die du je verdient hast, geben dir zusammen +${funkT()} % Schaden und Glut. Auch die ausgegebenen.`:'Jede überstandene Nacht schenkt dir einen Ahnenfunken.','Auch wenn das Dorf fällt, bleibt bei dir, was die Ahnen dir geben.']
 };
 
 /* ---------- Zustand ---------- */
 const WARE=[
-  {id:'klinge',n:'Waffenschliff',k:20,f:1.55,t:l=>`Schaden ${Math.round(10*1.3**l)} auf ${Math.round(10*1.3**(l+1))}${l<6?', größere Reichweite':''}`},
+  {id:'klinge',n:'Waffenschliff',k:20,f:1.55,w:1,ab:2,t:l=>`Schaden ${Math.round(10*1.3**l)} auf ${Math.round(10*1.3**(l+1))}${l<6?', größere Reichweite':''}`},
   {id:'wirbel',n:'Meisterschlag',k:35,f:1.75,w:2,t:l=>{const a={wache:'Wirbelhieb',bogen:'Pfeilfächer',magie:'Flammenring'}[G.held];return l?`${a}: stärker und größer`:`Angriff halten und loslassen: ${a}`}},
   {id:'funke',n:'Funkenkraft',k:45,f:1.75,w:3,t:l=>({wache:l?`Glutklingen fliegen ${l<8?'weiter, ':''}treffen härter und durchschlagen mehr Gegner`:'Jeder Hieb schleudert eine kurze Glutklinge nach vorn',bogen:'Pfeile durchschlagen einen Gegner mehr und treffen härter',magie:'Größere und stärkere Explosionen'})[G.held]},
-  {id:'mauer',n:'Herdstein',k:25,f:1.6,t:l=>`Herdfeuer hält ${100+40*l} auf ${140+40*l} aus und heilt 50`},
-  {id:'schmied',n:'Schmied Bruno',k:60,f:1.8,t:l=>l?'Bruno schlägt härter und schneller':'Bruno verlässt die Esse und kämpft mit'}
+  {id:'mauer',n:'Herdstein',k:25,f:1.6,w:1,ab:1,t:l=>`Herdfeuer hält ${100+40*l} auf ${140+40*l} aus und heilt 50`},
+  {id:'schmied',n:'Schmied Bruno',k:60,f:1.8,w:2,ab:1,t:l=>l?'Bruno schlägt härter und schneller':'Bruno verlässt die Esse und kämpft mit'}
 ];
 const KEY='glutwacht1';
 let G={funken:0,lauf:null,name:'',farbe:0,held:'wache',baum:{},mus:6,fx:8,lern:{},lernMax:{},pruef:{},wissen:0,kunde:{},plan:{},quest:{},qfach:[],inv:[],pfand:[],trage:{},grad:0,maxGrad:0,wb:false},S,modus='titel',ton=true,zeit=0,stopp=0,wackel=0,bereit=0;
@@ -569,7 +593,7 @@ const mengeF=n=>.5+.5*Math.min(4,n)+.3*Math.max(0,n-4),zaehF=n=>.85+.15*Math.min
    Nach aussen sieht es aus wie ein Raum: presence, peers, onPeers, join, leave.
    Eigener Vermittlungsserver: vor dem Spiel window.GLUTNETZ={host:'...',port:443,secure:true} setzen. */
 const NETZ=(()=>{
-  const VOR_='glutwacht-1-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',VERSION='819af364',MAX=7;
+  const VOR_='glutwacht-1-',ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789',VERSION='9b6ca503',MAX=7;
   let peer=null,rolle=null,code='',ich='',lauf=0,uhr=0,raeume=new Map(),seqs=new Map(),leitungen=new Set();
   // Jeder Gast behaelt seine Kennung: Mit dem Kennwort dazu bekommt er sie nach einer Unterbrechung wieder
   let kenn='',s0=0,sucht=false,letzt=null,ausweis=new Map();
@@ -685,7 +709,7 @@ const NETZ=(()=>{
   addEventListener('pagehide',()=>{for(const l of leitungen)roh(l,{t:'pause'})});
   return{oeffnen,beitreten,trennen:()=>ende(false),get code(){return code},get rolle(){return rolle},get sucht(){return sucht},stand,lage:null,get zahl(){return leitungen.size},ABC};
 })();
-const RAUMREF={r:null},neuNetz=()=>({rolle:null,get room(){return RAUMREF.r},set room(v){RAUMREF.r=v},ch:null,wirt:null,mit:new Map(),log:[],seq:0,los:0,takt:0});
+const RAUMREF={r:null},neuNetz=()=>({rolle:null,get room(){return RAUMREF.r},set room(v){RAUMREF.r=v},ch:null,wirt:null,mit:new Map(),log:[],seq:0,los:0,takt:0,mon:null,mons:new Map()});
 const basis=neuNetz();let netz=basis;
 let eid=0;
 /* ---------- Ausruestung: Beute faellt fuer jeden Spieler einzeln und bleibt ihm ueber Niederlagen hinweg ---------- */
@@ -839,7 +863,7 @@ const KUNDE=[
   {id:'heil',b:'leben',n:'Heilkunde',k:[8,18,32],t:l=>`Am Boden kommst du um ${25*l+25} % schneller wieder zu Kräften.`},
   {id:'luft',b:'atem',n:'Atemlehre',k:[6,14,26,42],t:l=>`+${10*l+10} % Ausdauer, und sie erholt sich ${10*l+10} % schneller.`}
 ];
-const kund=id=>G.kunde[id]|0,wPreis=w=>fair()?0:(w.w||0)*S.lv[w.id];
+const kund=id=>G.kunde[id]|0,wPreis=w=>fair()?0:(w.w||0)*Math.max(0,S.lv[w.id]-(w.ab||0)),ahnWi=k=>k>=5?Math.round(k*.4):0;
 // Quests: jede hat Stufen. v ist der Fortschritt, r die erreichten, l die abgeholten Stufen. Lohn je Stufe: Glut, Ahnenfunken, Wissen, Ausruestung
 const QUEST=[
   {id:'feuer',n:'Unversehrte Flamme',z:[3,5,8],l:[[1,2],[2,3],[3,5,0,1]],t:n=>`Überstehe ${n} Nächte in Folge, ohne dass das Herdfeuer Schaden nimmt.`},
@@ -892,8 +916,10 @@ const leerBau=()=>[0,1,2,3].map(()=>Array(8).fill(0));
 const neu=()=>({grad:0,neuGrad:false,beute:[],fund:null,lernHeute:{},dg:null,dgEnd:null,dgAlt:-1,tief:0,bank:[],bankaus:0,neu:[],gift:[],knall:[],atem:false,st:'',laeut:0,welle:1,glut:0,lv:{klinge:0,wirbel:0,funke:0,mauer:0,schmied:0},herd:100,p:{x:HX,y:HY+34,dir:'d',a:Math.PI/2,hp:maxHp(),inv:0,cd:0,sw:0,lad:0,ko:0,geh:0,kx:0,ky:0,wi:0},e:[],drop:[],schuss:[],part:[],zahl:[],plan:[],naechst:0,b:{x:HX+24,y:HY+12,cd:0,geh:0,hau:0},ende:0,bau:leerBau(),bhp:[0,0,0,0],tcd:[],tpf:[],tbl:[],fo:'',sieg:false,nacht:false,raum:null,krug:new Set(),truhe:false,rede:0});
 S=neu();
 const herdMax=()=>100+40*S.lv.mauer+2.5*fo('herd'),schaden=()=>10*1.3**S.lv.klinge*(1+FUNKB*funkW())*(1+wert('schaden')/100)*(1+.05*kundW('gegner'))*(macht('herz')&&S.p.hp===1?2:1),preis=w=>Math.round(w.k*w.f**S.lv[w.id]);
-const packen=()=>({funken:G.funken,ton,mus:G.mus,fx:G.fx,lauf:G.lauf,name:G.name,farbe:G.farbe,held:G.held,baum:G.baum,lern:G.lern,lernMax:G.lernMax,pruef:G.pruef,wissen:G.wissen,kunde:G.kunde,plan:G.plan,quest:G.quest,qfach:G.qfach,inv:G.inv,pfand:G.pfand.map(p=>p.t),trage:G.trage,lager:G.lager||undefined,wb:G.wb,grad:G.grad,maxGrad:G.maxGrad});
+const packen=()=>tut?JSON.parse(tut.pack):({funken:G.funken,ton,mus:G.mus,fx:G.fx,lauf:G.lauf,name:G.name,farbe:G.farbe,held:G.held,baum:G.baum,lern:G.lern,lernMax:G.lernMax,pruef:G.pruef,wissen:G.wissen,kunde:G.kunde,plan:G.plan,quest:G.quest,qfach:G.qfach,inv:G.inv,pfand:G.pfand.map(p=>p.t),trage:G.trage,lager:G.lager||undefined,wb:G.wb,grad:G.grad,maxGrad:G.maxGrad});
+let tut=null;
 function sichern(imLauf){
+  if(tut)return;
   if(imLauf!==undefined&&netz.rolle!=='gast'&&!sturm)G.lauf=imLauf?{welle:S.welle,glut:S.glut,lv:{...S.lv},bau:S.bau.map(b=>[...b]),herd:S.herd,sieg:S.sieg,truhe:S.truhe,bank:S.bank.map(b=>[...b]),tief:S.tief,lernHeute:{...S.lernHeute},grad:S.grad}:null;
   try{localStorage.setItem(KEY,JSON.stringify(packen()))}catch{}
 }
@@ -1010,7 +1036,7 @@ function liedPlanen(bis){
   }
 }
 function welchesLied(){
-  if(modus==='titel'||modus==='koop'&&koopVon==='titel')return'titel';if(modus==='ende')return S.st==='s'?'titel':'moor';
+  if(modus==='titel'||modus==='online'||modus==='koop'&&koopVon==='titel')return'titel';if(modus==='ende')return S.st==='s'?'titel':'moor';
   if(S.nacht)return S.e.some(e=>ART[e.typ].dmg===2)?'boss':'nacht';if(S.raum===DG)return S.e.some(e=>(e.typ==='grube'||e.typ==='koenig')&&e.wach!==false&&(e.wach||dist(e,S.p)<130))?'boss':'dungeon';
   return beimTor()?'moor':S.raum===6?'lernen':S.raum===7?'moor':S.raum!==null?'haus':'dorf';
 }
@@ -1090,12 +1116,13 @@ const weck=()=>{try{if(!ac){ac=new AudioContext();A=aufbau(ac);setInterval(()=>{
 let rufT;
 function ruf(t,ms=1800){$('ruf').textContent=t;$('ruf').classList.add('an');clearTimeout(rufT);rufT=setTimeout(()=>$('ruf').classList.remove('an'),ms)}
 function zeig(m){
-  if(m==='titel'){netzEnde();sturmEnde()}
+  if(netz.mon&&['inventar','quests','bau','plan','ahnbaum','lernen','krieg','ende'].includes(m))return;if(m==='halt')monListe();
+  if(m==='titel'){tutWeg();netzEnde();sturmEnde()}$('auf').textContent=tut?'Tutorial beenden':'Zum Titel';
   modus=m;bereit=performance.now()+650;
-  for(const i of['titel','ende','wieder','halt','koop','lernen','inventar','quests','krieg','bau','plan','ahnbaum'])$(i).hidden=i!==m;
+  for(const i of['titel','tutor','ende','wieder','halt','koop','lernen','inventar','quests','krieg','bau','plan','ahnbaum','online'])$(i).hidden=i!==m;
   document.body.classList.toggle('menue',m!=='spiel');
   $('pause').disabled=m!=='spiel';$('tasche').disabled=m!=='spiel'&&m!=='inventar';$('quest').disabled=m!=='spiel'&&m!=='quests';
-  const ziel={wieder:'wja',titel:ZUR.z?'zurueck':G.lauf?'weiter':'neu',ende:'nochmal',halt:'fort',koop:'koopauf',inventar:'izu',quests:'qzu',krieg:'kzu',bau:'bzu',plan:'pzu',ahnbaum:'azu'}[m];
+  const ziel={wieder:'wja',titel:ZUR.z?'zurueck':G.lauf?'weiter':'neu',ende:'nochmal',halt:'fort',tutor:'tok',koop:'koopauf',inventar:'izu',quests:'qzu',krieg:'kzu',bau:'bzu',plan:'pzu',ahnbaum:'azu'}[m];
   if(ziel)$(ziel).focus({preventScroll:true});else document.activeElement?.blur();
   lade();
 }
@@ -1173,7 +1200,7 @@ function wesen(typ,x,y,k){
 }
 function gegner(typ){
   const von=typ.von,aus=typ.u;typ=typ.t||typ;
-  const n=S.welle,k=1.17**(n-1)*zaehF(S.sp||1),seite=R()*(n<3?2:4)|0,q=(R()-.5)*14;
+  const n=S.welle,k=1.17**(n-1)*zaehF(S.sp||1),seite=tut?tutSeite():R()*(n<3?2:4)|0,q=(R()-.5)*14;
   const[x,y]=[[X0+10,HY+q],[X1-10,HY+q],[HX+q,Y0+10],[HX+q,Y1-6]][seite];
   const e=wesen(typ,x,y,k*(von?MONAUS[0].w(aus[0]):1));if(von){e.von=von;e.v*=MONAUS[1].w(aus[1]);e.wild=MONAUS[2].w(aus[2]);e.wert=Math.ceil(e.wert*.35)}S.e.push(e);
 }
@@ -1216,7 +1243,7 @@ function kaufen(id,fern){
   klang('kauf');if(nah&&!fern)staub(nah.x,nah.y-16,16,'#ffd58a',60);sichern(true);
 }
 function handeln(){
-  const o=nah;
+  const o=nah;if(tut&&tutZu(o.art))return;
   if(sturm&&(o.art==='glocke'||o.art==='bett'))sturmBereit();
   else if(o.art==='glocke'||o.art==='bett'){if(o.art==='glocke')klang('glocke');netz.rolle==='gast'?tat('n'):laeuten()}
   else if(o.art==='ware')kaufen(o.id);
@@ -1360,7 +1387,7 @@ function auftragText(d){return[`Besiege ${d.ziel} Gegner.`,`Sammle ${d.ziel} Glu
 const auftragKurz=d=>{const z=d.zeit>=0?` · ${Math.ceil(d.zeit)} s`:'';return d.fertig>0?'Geschafft!':`Etage ${etage(S.p.y)+1} · `+[`Gegner ${d.stand}/${d.ziel}`,`Kristalle ${d.stand}/${d.ziel}`,'Gruftkönig',`Schalen ${d.stand}/${d.ziel}`,d.maske?'Zum Ausgang':'Herz'][d.m]+z};
 function dgZahlen(){
   const t=S.tief,k=dgPreis(t);if(S.nacht||S.laeut>0||S.dg||S.glut<k)return false;S.glut-=k;S.tief++;
-  let m;do m=R()*5|0;while(m===S.dgAlt);S.dgAlt=m;const seed=1+(R()*2e9|0),sp=1+netz.mit.size,K=RAUM[DG]=baueDungeon(seed,t,m),leicht=Math.max(.7,1-.02*t),n=Math.min(6,3+(t/3|0));
+  let m;do m=tut?0:R()*5|0;while(m===S.dgAlt);S.dgAlt=m;const seed=1+(R()*2e9|0),sp=1+netz.mit.size,K=RAUM[DG]=baueDungeon(seed,t,m),leicht=Math.max(.7,1-.02*t),n=Math.min(6,3+(t/3|0));
   const spF=.6+.4*Math.min(4,sp)+.15*Math.max(0,sp-4),je=K.et.map(e=>Math.max(3,Math.round(Math.min(13,(m===0?5:4)+t*.8+e.k*1.5)*spF))),ges=je.reduce((a,b)=>a+b),zahlK=je.map(x=>Math.round(x*Math.min(1,56/ges))),zahlG=zahlK.reduce((a,b)=>a+b);
   S.dg={seed,t,m,stand:0,maske:0,sz:0,rz:K.raetsel.map(x=>x?[x.start,0,0]:0),zeit:-1,fertig:0,preis:k,lohn:dgLohn(t),fk:dgFunken(t),drin:false,aus:0,takt:0,ziel:m===0?Math.round(zahlG*.6):m===1||m===3?n:1,grenze:m===3?Math.round((14+K.et[2].zellen.length*6)*leicht):m===4?Math.round((14+K.et.reduce((a,e)=>a+e.ende.d,0)*5)*leicht):0};
   for(const x of[...S.krug])if(x.startsWith(DG+'-'))S.krug.delete(x);
@@ -1401,6 +1428,7 @@ function geh(r,x,y,dir){sammeln();S.raum=r;S.rede=0;S.part=[];S.schuss=[];S.knal
 const NAME={thea:'Thea, Baumeisterin',kessa:'Kessa, Fallenstellerin',pell:'Magister Pell',fina:'Fina, Bankerin',bruno:'Bruno, Schmied',mirle:'Mirle, Laternenmacherin',odo:'Odo, Steinmetz',runa:'Runa, Ahnfrau'};
 function boxInhalt(){
   if(modus!=='spiel')return null;
+  if(netz.mon)return monBox();
   if(netz.warte)return['','Warte auf den Gastgeber ...','',KLASSE[G.held].w];
   if(S.laeut>0)return['Die Glocke läutet',`Gleich kommt Welle ${S.welle}. Alle zum Feuer!`,'',KLASSE[G.held].w];
   if(!nah)return hinwT>0?['',hinw,'',KLASSE[G.held].w]:null;
@@ -1581,7 +1609,110 @@ const GEO=[
  ['Fachwörter',['Was ist das?','Wie nennt man das?'],'Äquator|Linie um die Mitte der Erde,Oase|Wasserstelle in der Wüste,Delta|verzweigte Flussmündung,Fjord|langer schmaler Meeresarm,Atoll|ringförmiges Korallenriff,Geysir|heiße Springquelle,Gletscher|langsam fließendes Eis,Moräne|Schutt vom Gletscher'],
  ['Kanäle und Meerengen',['Welche Gewässer verbindet das?','Was verbindet diese Gewässer?'],'Suezkanal|Mittelmeer und Rotes Meer,Panamakanal|Atlantik und Pazifik,Nord-Ostsee-Kanal|Nordsee und Ostsee,Straße von Gibraltar|Mittelmeer und Atlantik,Bosporus|Schwarzes Meer und Marmarameer,Ärmelkanal|Atlantik und Nordsee,Beringstraße|Pazifik und Nordpolarmeer,Straße von Hormus|Persischer Golf und Golf von Oman']
 ].map(([n,f,w])=>{const t={n,f};t.w=w.split(',').map(x=>{const p=x.split('|');if(f===FF)p[0]=FL[p[0]];p.t=t;return p});return t});
-const SPRACHE={englisch:{i:1,n:'Englisch',l:'en'},spanisch:{i:2,n:'Spanisch',l:'es'},geographie:{i:1,n:'Geographie',l:'-'}},themen=id=>id==='geographie'?GEO:THEMA;
+// ---------- Spanisch ab Stufe 11: zwanzig weitere Themen und viele Aufgabenarten, die nach und nach dazukommen ----------
+const ESTHEMA=[
+ ['Gesundheit','Kopfschmerzen|el dolor de cabeza,Fieber|la fiebre,Medikament|el medicamento,Erkältung|el resfriado,Gesundheit|la salud,Wunde|la herida,Zahn|el diente,Rezept vom Arzt|la receta'],
+ ['Im Restaurant','Kellner|el camarero,Rechnung|la cuenta,Speisekarte|la carta,Nachtisch|el postre,Getränk|la bebida,Trinkgeld|la propina,Vorspeise|el entrante,Hauptgericht|el plato principal'],
+ ['Obst und Gemüse','Erdbeere|la fresa,Zitrone|el limón,Orange|la naranja,Tomate|el tomate,Zwiebel|la cebolla,Knoblauch|el ajo,Karotte|la zanahoria,Weintraube|la uva'],
+ ['Auf Reisen','Flughafen|el aeropuerto,Fahrkarte|el billete,Reisepass|el pasaporte,Zimmer|la habitación,Strand|la playa,Gepäck|el equipaje,Ausflug|la excursión,Verspätung|el retraso'],
+ ['Technik','Bildschirm|la pantalla,Computer|el ordenador,Handy|el móvil,Passwort|la contraseña,Nachricht|el mensaje,Datei|el archivo,Taste|la tecla,Netz|la red'],
+ ['Sich selbst','aufstehen|levantarse,sich anziehen|vestirse,sich duschen|ducharse,schlafen gehen|acostarse,sich erinnern|acordarse,sich setzen|sentarse,sich beeilen|darse prisa,sich verirren|perderse'],
+ ['Charakter','ehrlich|honesto,faul|perezoso,fleißig|trabajador,schüchtern|tímido,mutig|valiente,freundlich|amable,neugierig|curioso,geduldig|paciente'],
+ ['Wilde Tiere','Schmetterling|la mariposa,Schildkröte|la tortuga,Wolf|el lobo,Bär|el oso,Kaninchen|el conejo,Biene|la abeja,Frosch|la rana,Schlange|la serpiente'],
+ ['Werkstatt','Hammer|el martillo,Schraube|el tornillo,Nagel|el clavo,Säge|la sierra,Leiter|la escalera,Seil|la cuerda,Schraubenzieher|el destornillador,Holz|la madera'],
+ ['Kunst und Musik','Lied|la canción,Gemälde|el cuadro,Bühne|el escenario,Schauspieler|el actor,Geige|el violín,Schlagzeug|la batería,Roman|la novela,Stimme|la voz'],
+ ['Sport','Mannschaft|el equipo,Spiel (Partie)|el partido,Fußball (der Ball)|el balón,Tennisschläger|la raqueta,Sieg|la victoria,Niederlage|la derrota,Schiedsrichter|el árbitro,Tor (Treffer)|el gol'],
+ ['Arbeit','Büro|la oficina,Chef|el jefe,Gehalt|el sueldo,Besprechung|la reunión,Firma|la empresa,Vertrag|el contrato,Kunde|el cliente,Urlaub|las vacaciones'],
+ ['Umwelt','Müll|la basura,Wald|el bosque,Verschmutzung|la contaminación,Energie|la energía,Boden|el suelo,Klima|el clima,Dürre|la sequía,Erdbeben|el terremoto'],
+ ['Sätze verbinden','trotzdem|sin embargo,außerdem|además,plötzlich|de repente,natürlich|por supuesto,wenigstens|al menos,fast|casi,zum Beispiel|por ejemplo,noch einmal|otra vez'],
+ ['Starke Verben','vorschlagen|proponer,erreichen|alcanzar,vermeiden|evitar,erlauben|permitir,verbieten|prohibir,ablehnen|rechazar,genießen|disfrutar,sich weigern|negarse'],
+ ['Haushalt','Staubsauger|la aspiradora,Besen|la escoba,Waschmaschine|la lavadora,Kühlschrank|la nevera,Backofen|el horno,Pfanne|la sartén,Topf|la olla,Handtuch|la toalla'],
+ ['Geld','Schulden|las deudas,Steuer|el impuesto,Bargeld|el efectivo,Münze|la moneda,Rabatt|el descuento,Ersparnisse|los ahorros,Preis|el precio,Geschenk|el regalo'],
+ ['Geschichte','Jahrhundert|el siglo,Reich|el imperio,Eroberung|la conquista,Entdeckung|el descubrimiento,Ritter|el caballero,Turm|la torre,Grab|la tumba,Waffe|el arma'],
+ ['Große Gedanken','Gerechtigkeit|la justicia,Freiheit|la libertad,Vertrauen|la confianza,Schuld|la culpa,Stolz|el orgullo,Neid|la envidia,Geduld|la paciencia,Einsamkeit|la soledad'],
+ ['Stolperwörter','kaum|apenas,überall|en todas partes,nirgends|en ninguna parte,eines Tages|algún día,seitdem|desde entonces,inzwischen|mientras tanto,vor Kurzem|hace poco,anstatt|en vez de']
+].map(([n,w])=>({n,w:w.split(',').map(x=>{const[d,s]=x.split('|');return[d,'',s]})})),SPTHEMA=THEMA.concat(ESTHEMA);
+const PERS=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+const ENDUNG={ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},ENDVER={ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron'],ir:['í','iste','ió','imos','isteis','ieron']},ENDFUT=['é','ás','á','emos','éis','án'],ENDIMP={ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían'],ir:['ía','ías','ía','íamos','íais','ían']};
+const RVERB='hablar|sprechen,comprar|kaufen,trabajar|arbeiten,cantar|singen,bailar|tanzen,nadar|schwimmen,ayudar|helfen,comer|essen,beber|trinken,correr|rennen,aprender|lernen,vender|verkaufen,comprender|verstehen,vivir|leben,escribir|schreiben,abrir|öffnen,subir|hinaufgehen,recibir|bekommen'.split(',').map(x=>x.split('|'));
+const UVERB=[['ser','sein','soy eres es somos sois son'],['estar','sein, sich befinden','estoy estás está estamos estáis están'],['tener','haben','tengo tienes tiene tenemos tenéis tienen'],['ir','gehen','voy vas va vamos vais van'],['hacer','machen','hago haces hace hacemos hacéis hacen'],['poder','können','puedo puedes puede podemos podéis pueden'],['querer','wollen','quiero quieres quiere queremos queréis quieren'],['venir','kommen','vengo vienes viene venimos venís vienen'],['decir','sagen','digo dices dice decimos decís dicen'],['saber','wissen','sé sabes sabe sabemos sabéis saben'],['jugar','spielen','juego juegas juega jugamos jugáis juegan'],['dormir','schlafen','duermo duermes duerme dormimos dormís duermen'],['pensar','denken','pienso piensas piensa pensamos pensáis piensan'],['salir','ausgehen','salgo sales sale salimos salís salen']].map(([v,d,f])=>[v,d,f.split(' ')]);
+const UVER=[['ir','gehen','fui fuiste fue fuimos fuisteis fueron'],['tener','haben','tuve tuviste tuvo tuvimos tuvisteis tuvieron'],['hacer','machen','hice hiciste hizo hicimos hicisteis hicieron'],['estar','sein, sich befinden','estuve estuviste estuvo estuvimos estuvisteis estuvieron'],['venir','kommen','vine viniste vino vinimos vinisteis vinieron'],['decir','sagen','dije dijiste dijo dijimos dijisteis dijeron'],['poder','können','pude pudiste pudo pudimos pudisteis pudieron'],['querer','wollen','quise quisiste quiso quisimos quisisteis quisieron'],['ver','sehen','vi viste vio vimos visteis vieron'],['dar','geben','di diste dio dimos disteis dieron']].map(([v,d,f])=>[v,d,f.split(' ')]);
+const UPART=[['hacer','hecho','hacido,hago,haciendo'],['ver','visto','veído,viendo,vido'],['escribir','escrito','escribido,escribiendo,escribo'],['decir','dicho','decido,diciendo,digo'],['abrir','abierto','abrido,abriendo,abro'],['poner','puesto','ponido,poniendo,pongo'],['romper','roto','rompido,rompiendo,rompo'],['volver','vuelto','volvido,volviendo,vuelvo'],['morir','muerto','morido,muriendo,muero']];
+// Ab Stufe, Satz, richtig, falsch, Erklaerung
+const ESLUECKE=[
+ [11,'Yo ___ de Alemania.','soy','estoy,tengo,voy','Herkunft: ser. Ich bin aus Deutschland.'],[11,'Madrid ___ en España.','está','es,hay,tiene','Wo etwas liegt: estar.'],[11,'___ diez años.','Tengo','Soy,Estoy,Hago','Das Alter hat man auf Spanisch: tener años.'],[11,'En la calle ___ muchos coches.','hay','están,son,tienen','Es gibt: hay, in Einzahl und Mehrzahl gleich.'],
+ [12,'Hoy ___ cansado.','estoy','soy,tengo,hago','Vorübergehender Zustand: estar.'],[12,'Mi hermana ___ médica.','es','está,hay,tiene','Beruf: ser, ohne Artikel.'],[13,'___ mucho calor en verano.','Hace','Es,Está,Tiene','Wetter: hace calor, hace frío.'],[13,'___ hambre, quiero comer.','Tengo','Soy,Estoy,Hago','Hunger haben: tener hambre.'],
+ [14,'La casa ___ grande y blanca.','es','está,hay,tiene','Eigenschaften, die bleiben: ser.'],[15,'Voy ___ cine con mis amigos.','al','a el,en,del','a + el wird zu al.'],[15,'Es el coche ___ profesor.','del','de el,al,de la','de + el wird zu del.'],[16,'Las chicas son ___.','altas','alto,altos,alta','Das Adjektiv richtet sich nach Geschlecht und Zahl.'],
+ [17,'Me ___ los perros.','gustan','gusta,gusto,gustas','Mehrzahl gefällt mir: gustan.'],[17,'A Pedro ___ gusta el chocolate.','le','se,lo,él','Ihm gefällt: le gusta.'],[18,'¿Te ___ bailar?','gusta','gustan,gustas,gusto','Vor einem Verb steht immer gusta.'],[18,'Tengo ___ estudiar para el examen.','que','de,a,por','Müssen: tener que + Infinitiv.'],
+ [19,'Voy ___ comprar pan.','a','de,que,en','Bald etwas tun: ir a + Infinitiv.'],[20,'Este libro es más interesante ___ la película.','que','de,como,a','Vergleich: más … que.'],[20,'Ana es ___ alta como su madre.','tan','más,tanto,muy','So … wie: tan … como.'],[21,'Este regalo es ___ ti.','para','por,a,de','Für wen: para.'],
+ [21,'Gracias ___ la ayuda.','por','para,de,a','Danke für: gracias por.'],[22,'Salimos mañana ___ París.','para','por,de,en','Ziel einer Reise: para.'],[22,'Paseamos ___ el parque.','por','para,de,a','Durch einen Ort hindurch: por.'],[23,'No conozco ___ nadie aquí.','a','de,en,por','Vor Personen als Objekt steht a.'],
+ [24,'Estoy ___ un libro.','leyendo','leer,leído,leo','Gerade dabei sein: estar + Gerundio.'],[24,'Los niños están ___ en el jardín.','jugando','jugar,jugado,juegan','Gerade dabei sein: estar + Gerundio.'],[25,'¿El pan? Ya ___ he comprado.','lo','la,le,los','el pan wird zu lo.'],[25,'¿Las llaves? No ___ encuentro.','las','los,la,les','las llaves wird zu las.'],
+ [27,'Se ___ doy mañana a Marta.','lo','le,les,me','Aus le lo wird se lo.'],[28,'Hace dos años ___ vivo aquí.','que','de,desde,por','Seit zwei Jahren: hace … que.'],[29,'No quiero ___, gracias.','nada','algo,nadie,alguno','Nach no steht die Verneinung nada.'],[29,'No hay ___ en casa.','nadie','alguien,ninguno,algo','Niemand: nadie.'],
+ [31,'Cuando ___ niño, vivía en Sevilla.','era','fui,soy,estaba','Beschreibung der Vergangenheit: Imperfecto.'],[32,'Ayer ___ al cine.','fui','iba,voy,he ido','Ayer: einmal und abgeschlossen, also Indefinido.'],[32,'Todos los veranos ___ a la playa.','íbamos','fuimos,vamos a,hemos ido','Gewohnheit in der Vergangenheit: Imperfecto.'],[33,'Mientras yo leía, ___ el teléfono.','sonó','sonaba,suena,ha sonado','Das neue Ereignis steht im Indefinido.'],
+ [35,'Si ___ tiempo, iré a verte.','tengo','tendré,tenga,tuviera','Echte Bedingung: si + Präsens.'],[36,'El año que viene ___ a Perú.','viajaré','viajé,viajaba,he viajado','Zukunft: Infinitiv plus -é.'],[37,'La carta fue ___ por mi abuela.','escrita','escrito,escribida,escribiendo','Passiv: Das Partizip passt sich an la carta an.'],[38,'¡___ aquí ahora mismo!','Ven','Viene,Vengas,Venir','Befehl an tú: venir wird zu ven.'],
+ [38,'No ___ tan rápido, por favor.','hables','habla,hablas,hablar','Verneinter Befehl: Subjuntivo.'],[40,'Quiero que ___ la verdad.','digas','dices,dirás,decir','Nach querer que steht der Subjuntivo.'],[41,'Espero que ___ bien.','estés','estás,estar,estarás','Nach esperar que steht der Subjuntivo.'],[42,'No creo que ___ mañana.','llueva','llueve,lloverá,llover','Zweifel: Subjuntivo.'],
+ [43,'Cuando ___ mayor, seré piloto.','sea','soy,seré,era','cuando mit Zukunft: Subjuntivo.'],[44,'Aunque ___ mucho, no se cansó.','trabajó','trabaje,trabajar,trabajará','Eine Tatsache: aunque + Indikativ.'],[45,'Si ___ rico, viajaría por el mundo.','fuera','soy,sería,era','Unwirklich: si + Imperfecto de Subjuntivo.'],[46,'Si tuviera tiempo, ___ contigo.','iría','iré,voy,fuera','Unwirklich: im Hauptsatz steht das Condicional.'],
+ [47,'Me alegro de que ___ venido.','hayas','has,habrás,haber','Gefühl: Subjuntivo Perfecto.'],[48,'Busco a alguien que ___ chino.','hable','habla,hablará,hablaba','Noch unbekannte Person: Subjuntivo.'],[49,'Ojalá ___ sol mañana.','haga','hace,hará,hacer','Nach ojalá steht der Subjuntivo.'],[50,'Si lo hubiera sabido, te lo ___ dicho.','habría','había,he,haya','Unwirkliche Vergangenheit: habría + Partizip.']];
+// Ab Stufe, spanisch, deutsch, falsche Bedeutungen
+const ESSATZ=[
+ [11,'¿Dónde está el baño?','Wo ist das Badezimmer?','Wann ist das Bad frei?|Wer ist im Bad?|Wo ist der Bahnhof?'],[11,'No entiendo.','Ich verstehe nicht.','Ich habe keine Zeit.|Ich gehe nicht hinein.|Ich weiß es.'],[12,'¿Cuánto cuesta?','Wie viel kostet das?','Wie alt bist du?|Wie weit ist es?|Was ist das?'],[13,'Tengo prisa.','Ich habe es eilig.','Ich habe Durst.|Ich habe recht.|Ich habe Angst.'],
+ [14,'Llego tarde.','Ich komme zu spät.','Ich gehe am Nachmittag.|Ich warte schon lange.|Ich komme morgen.'],[16,'Me duele la cabeza.','Mir tut der Kopf weh.','Ich schüttle den Kopf.|Ich habe eine Mütze.|Mir ist etwas eingefallen.'],[18,'Acabo de llegar.','Ich bin gerade angekommen.','Ich komme gleich an.|Ich bin fertig.|Ich komme nie an.'],[20,'Tienes razón.','Du hast recht.','Du hast einen Grund.|Du hast Glück.|Du bist dran.'],
+ [22,'Me da igual.','Das ist mir egal.','Das gefällt mir.|Er gibt mir gleich viel.|Das tut mir leid.'],[24,'Se me olvidó.','Ich habe es vergessen.','Ich habe es verloren.|Ich erinnere mich.|Man hat mich vergessen.'],[26,'Lo siento mucho.','Es tut mir sehr leid.','Ich fühle mich wohl.|Ich setze mich hin.|Ich habe es gespürt.'],[28,'¡Que aproveche!','Guten Appetit!','Viel Glück!|Gute Besserung!|Gute Reise!'],
+ [30,'Hace falta más agua.','Man braucht mehr Wasser.','Es gibt zu viel Wasser.|Das Wasser ist schlecht.|Es hat geregnet.'],[33,'Volvió a llover.','Es regnete wieder.','Er kam bei Regen zurück.|Es hörte auf zu regnen.|Es wird bald regnen.'],[36,'Dejé de fumar.','Ich habe aufgehört zu rauchen.','Ich ließ ihn rauchen.|Ich habe angefangen zu rauchen.|Ich darf nicht rauchen.'],[39,'Llevo tres años estudiando español.','Ich lerne seit drei Jahren Spanisch.','Ich werde drei Jahre Spanisch lernen.|Vor drei Jahren lernte ich Spanisch.|Ich brauche drei Jahre für Spanisch.'],
+ [42,'Por poco pierdo el tren.','Fast hätte ich den Zug verpasst.','Ich verpasse selten den Zug.|Ich habe den Zug verpasst.|Der Zug war kurz.'],[46,'Ojalá hubieras venido.','Wärst du doch gekommen!','Schade, dass du gekommen bist.|Hoffentlich kommst du bald.|Du musst kommen.']];
+// Ab Stufe, deutsch, richtig, falsche Wortstellungen oder Formen
+const ESBAU=[
+ [14,'Ich habe keine Zeit.','No tengo tiempo.','Tengo no tiempo.|No soy tiempo.|Tengo tiempo no.'],[16,'Das rote Auto ist neu.','El coche rojo es nuevo.','El rojo coche es nuevo.|El coche rojo está nueva.|La coche roja es nueva.'],[18,'Ich sehe ihn nicht.','No lo veo.','Lo no veo.|No veo lo.|Veo no lo.'],[20,'Uns gefällt das Haus.','Nos gusta la casa.','Nosotros gustamos la casa.|Nos gustan la casa.|Nuestro gusta la casa.'],
+ [22,'Ich will es dir sagen.','Quiero decírtelo.','Quiero te lo decir.|Quiero decir te lo.|Lo te quiero decir.'],[25,'Wir haben gegessen.','Hemos comido.','Tenemos comido.|Somos comido.|Hemos comidos.'],[28,'Sie ist größer als ich.','Es más alta que yo.','Es más alta que mí.|Es más alta de yo.|Está tan alta que yo.'],[31,'Früher spielte ich viel.','Antes jugaba mucho.','Antes jugué muchos.|Antes juego mucho.|Antes he jugando mucho.'],
+ [35,'Ich gebe es ihr morgen.','Se lo doy mañana.','Le lo doy mañana.|Lo se doy mañana.|Doy se lo mañana.'],[40,'Ich will, dass du kommst.','Quiero que vengas.','Quiero que vienes.|Quiero tú venir.|Quiero que venir.'],[45,'Wenn ich könnte, würde ich gehen.','Si pudiera, iría.','Si podría, iría.|Si puedo, fuera.|Si pudiera, iré.']];
+// Ab Stufe, Frage, passende Antwort, unpassende
+const ESTALK=[
+ [12,'¿Cómo te llamas?','Me llamo Lucía.','Estoy bien, gracias.|Tengo doce años.|Soy de Chile.'],[12,'¿Cómo estás?','Muy bien, ¿y tú?','Soy alto.|Me llamo Juan.|Está en casa.'],[13,'¿Cuántos años tienes?','Tengo once años.','Son las once.|Soy once.|Hace once años.'],[14,'¿Qué hora es?','Son las cuatro.','A las cuatro personas.|Hay cuatro.|Tengo cuatro.'],
+ [16,'¿De dónde eres?','Soy de Berlín.','Estoy en Berlín.|Voy a Berlín.|Me gusta Berlín.'],[18,'¿Qué te gusta hacer?','Me gusta leer.','Hago la cama.|Leí ayer.|Estoy leyendo.'],[21,'¿Adónde vas?','Voy al mercado.','Vengo del mercado.|Estoy en el mercado.|El mercado es grande.'],[24,'¿Por qué no viniste?','Porque estaba enfermo.','Para comer.|Vine en tren.|Con mi hermano.'],
+ [27,'¿Desde cuándo vives aquí?','Desde hace dos años.','En dos años.|A las dos.|Dos veces.'],[30,'¿Qué has hecho hoy?','He ido al colegio.','Voy a ir al colegio.|Iba al colegio de niño.|Mañana hay colegio.'],[34,'¿Me pasas la sal?','Claro, aquí tienes.','Sí, es salada.|No, no paso por allí.|La sal es blanca.'],[38,'¿Te importa si abro la ventana?','No, para nada.','Sí, es muy importante.|La ventana es grande.|Está abierto el lunes.']];
+// Ab Stufe, Raetsel auf Spanisch, Loesung, falsch, Uebersetzung
+const ESRATEN=[
+ [15,'Es un animal que dice «guau».','el perro','el gato,la vaca,el pájaro','Es ist ein Tier, das „wau“ sagt.'],[15,'Es blanca y cae del cielo en invierno.','la nieve','la lluvia,la nube,la leche','Der Schnee ist weiß und fällt im Winter vom Himmel.'],[17,'Sirve para abrir la puerta.','la llave','la mesa,el cuchillo,la silla','Der Schlüssel dient dazu, die Tür zu öffnen.'],[19,'Tiene cuatro patas, pero no puede andar.','la mesa','el caballo,el gato,el pez','Der Tisch hat vier Beine, kann aber nicht gehen.'],
+ [21,'Vuela sin alas y llora sin ojos.','la nube','el avión,el pájaro,la estrella','Die Wolke fliegt ohne Flügel und weint ohne Augen.'],[23,'Allí duermes cuando estás de viaje.','el hotel','la cocina,la escuela,la tienda','Im Hotel schläfst du, wenn du auf Reisen bist.'],[26,'Cuanto más le quitas, más grande es.','el agujero','la montaña,el dinero,el pan','Das Loch: Je mehr man wegnimmt, desto größer wird es.'],[29,'Tiene dientes, pero no puede comer.','el peine','la boca,el lobo,el tenedor grande','Der Kamm hat Zähne, kann aber nicht essen.'],
+ [32,'Trabaja en un barco y conoce el mar.','el marinero','el piloto,el granjero,el cartero','Der Seemann arbeitet auf einem Schiff und kennt das Meer.'],[36,'Tiene ciudades, pero no casas; ríos, pero no agua.','el mapa','el país,el sueño,la isla','Die Landkarte hat Städte ohne Häuser und Flüsse ohne Wasser.']];
+// Falsche Freunde und Redewendungen: ab Stufe, spanisch, Bedeutung, falsch, Hinweis
+const ESFALSCH=[
+ [23,'la carta','der Brief','der Karton|die Kartoffel|der Wagen','carta heißt Brief oder Speisekarte.'],[23,'el gimnasio','die Turnhalle','das Gymnasium|die Gemeinde|das Gelände','Das Gymnasium heißt el instituto.'],[25,'largo','lang','groß|breit|langsam','Breit heißt ancho.'],[25,'el mantel','die Tischdecke','der Mantel|der Mandelbaum|die Matte','Der Mantel heißt el abrigo.'],
+ [27,'la regla','das Lineal','das Regal|der Regler|der Regen','regla heißt Lineal oder Regel, das Regal ist la estantería.'],[27,'el compromiso','die Verpflichtung','der Kompromiss|das Versprechen im Spaß|die Kompresse','Der Kompromiss heißt el acuerdo.'],[29,'la demostración','der Beweis','die Kundgebung|die Demokratie|das Denkmal','Die Kundgebung heißt la manifestación.'],[29,'el dato','die Angabe','das Datum|der Daumen|die Dattel','Das Datum heißt la fecha.'],
+ [31,'el bombero','der Feuerwehrmann','der Bomber|der Sprengmeister|der Installateur','bombero kommt von bomba, der Pumpe.'],[33,'embarazada','schwanger','verlegen|umarmt|in Eile','Verlegen heißt avergonzada.'],
+ [32,'estar en las nubes','mit den Gedanken woanders sein','im Flugzeug sitzen|sehr glücklich sein|schlechtes Wetter haben','Wörtlich: in den Wolken sein.'],[34,'costar un ojo de la cara','sehr teuer sein','wehtun|gut aussehen|gefährlich sein','Wörtlich: ein Auge des Gesichts kosten.'],[36,'ser pan comido','kinderleicht sein','satt sein|schon weg sein|altmodisch sein','Wörtlich: gegessenes Brot sein.'],[38,'meter la pata','ins Fettnäpfchen treten','den Fuß brechen|schnell loslaufen|sich einmischen','Wörtlich: die Pfote hineinstecken.'],
+ [40,'tomar el pelo a alguien','jemanden auf den Arm nehmen','jemandem die Haare schneiden|jemanden bestehlen|jemanden trösten','Wörtlich: jemandem das Haar nehmen.'],[42,'no tener pelos en la lengua','kein Blatt vor den Mund nehmen','keinen Hunger haben|nicht gut sprechen|eine Glatze haben','Wörtlich: keine Haare auf der Zunge haben.'],[44,'estar como una cabra','verrückt sein','gern klettern|hungrig sein|stur bleiben','Wörtlich: wie eine Ziege sein.'],[46,'dar en el clavo','den Nagel auf den Kopf treffen','sich verletzen|etwas reparieren|laut werden','Wörtlich: auf den Nagel treffen.']];
+const ESPLURAL=[['el gato','los gatos','los gatoes,las gatos,el gatos','Nach Vokal kommt ein s dazu.'],['la flor','las flores','las flors,los flores,la flores','Nach Konsonant kommt es dazu.'],['el pez','los peces','los pezes,los pezs,las peces','Aus z wird vor e ein c.'],['la canción','las canciones','las canciónes,las cancións,los canciones','Der Akzent fällt in der Mehrzahl weg.'],['el lápiz','los lápices','los lápizes,los lápizs,las lápices','Aus z wird vor e ein c.'],['el agua','las aguas','los aguas,las agua,el aguas','agua ist weiblich und hat nur in der Einzahl el.'],['el rey','los reyes','los reys,los reies,las reyes','Nach y am Ende kommt es dazu.'],['la ciudad','las ciudades','las ciudads,los ciudades,la ciudades','Nach Konsonant kommt es dazu.'],['el lunes','los lunes','los luneses,las lunes,los lune','Wochentage auf s ändern sich nicht.'],['el avión','los aviones','los aviónes,los avións,las aviones','Der Akzent fällt in der Mehrzahl weg.']];
+const EINER='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' '),ZEHNER='treinta cuarenta cincuenta sesenta setenta ochenta noventa'.split(' '),HUNDERT='ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos'.split(' ');
+const spZahl=n=>n===100?'cien':n>100?HUNDERT[(n/100|0)-1]+(n%100?' '+spZahl(n%100):''):n<30?EINER[n]:ZEHNER[(n/10|0)-3]+(n%10?' y '+EINER[n%10]:'');
+const spUhr=(h,m)=>{const k=m>30?h%12+1:h,z={0:'en punto',5:'y cinco',10:'y diez',15:'y cuarto',20:'y veinte',25:'y veinticinco',30:'y media',35:'menos veinticinco',40:'menos veinte',45:'menos cuarto',50:'menos diez',55:'menos cinco'}[m];return`${k===1?'Es la una':'Son las '+EINER[k]} ${z}.`};
+const satz_=x=>`<div class="satz">${x}</div>`,bisStufe=(l,s)=>{const d=l.filter(x=>x[0]<=s);return eins(R()<.6?d.slice(-10):d)},andere=(l,a)=>misch_([...new Set(l)].filter(x=>x!==a)).slice(0,3);
+// Alle Arten: ab welcher Stufe, Aufgabe
+const ESART=[
+ ['luecke',11,s=>{const[,q,a,f,e]=bisStufe(ESLUECKE,s);return{q:'Was passt in die Lücke?',b:satz_(q),a,f:f.split(','),e}}],
+ ['satz',11,s=>{const[,q,a,f]=bisStufe(ESSATZ,s);return{q:'Was bedeutet dieser Satz?',b:satz_(q),a,f:f.split('|'),e:`${q} ${a}`}}],
+ ['artikel',11,()=>{const w=eins(SPTHEMA.flatMap(t=>t.w).filter(w=>/^(el|la|los|las) /.test(w[2])&&!/artista|policía|cliente|azúcar|sartén|^el mar$/.test(w[2]))),[a,...n]=w[2].split(' ');return{q:'Welcher Artikel gehört davor?',b:satz_(`___ ${n.join(' ')}`),a,f:['el','la','los','las'].filter(x=>x!==a),e:`${w[2]} = ${w[0]}.${/^el (agua|arma)$/.test(w[2])?' Das Wort ist weiblich, vor betontem a steht aber el.':''}`}}],
+ ['zahl',12,s=>{const n=s<20?wuerfel(16,99):s<32?wuerfel(101,599):wuerfel(201,999),z=n%10*10+(n/10%10|0)+(n>99?(n/100|0)*100:0),f=[...new Set([z,n+10,n-10,n+1,n+100,n-1,n-100])].filter(x=>x!==n&&x>0&&x<1000).slice(0,3),um=R()<.5;return um?{q:`Wie heißt die Zahl ${n} auf Spanisch?`,a:spZahl(n),f:f.map(spZahl),e:`${n} = ${spZahl(n)}.`}:{q:'Welche Zahl ist das?',b:satz_(spZahl(n)),a:String(n),f:f.map(String),e:`${spZahl(n)} = ${n}.`}}],
+ ['dialog',12,s=>{const[,q,a,f]=bisStufe(ESTALK,s);return{q:'Welche Antwort passt?',b:satz_(q),a,f:f.split('|')}}],
+ ['mehrzahl',13,()=>{const[q,a,f,e]=eins(ESPLURAL);return{q:'Wie lautet die Mehrzahl?',b:satz_(q),a,f:f.split(','),e}}],
+ ['praesens',14,()=>{const[v,d]=eins(RVERB),k=v.slice(-2),l=ENDUNG[k].map(x=>v.slice(0,-2)+x),i=wuerfel(0,5);return{q:`Welche Form von „${v}“ (${d}) passt?`,b:satz_(`${PERS[i]} ___`),a:l[i],f:andere(l,l[i]),e:l.join(', ')+'.'}}],
+ ['bau',14,s=>{const[,q,a,f]=bisStufe(ESBAU,s);return{q:`„${q}“ Welcher Satz ist richtig?`,a,f:f.split('|'),e:`${a} ${q}`}}],
+ ['raten',15,s=>{const[,q,a,f,e]=bisStufe(ESRATEN,s);return{q:'Rätsel: Was ist das?',b:satz_(q),a,f:f.split(','),e}}],
+ ['uhr',17,()=>{const h=wuerfel(1,12),m=wuerfel(0,11)*5,t=(h,m)=>`${h}:${String(m).padStart(2,'0')} Uhr`,g=m>30?h%12+1:h,f=[...new Set([t(g,m),t(h,(60-m)%60),t(h%12+1,m),t((h+10)%12+1,m),t(h%12+1,(60-m)%60),t(h,(m+30)%60),t(h,(m+15)%60)])].filter(x=>x!==t(h,m)).slice(0,3);return{q:'Wie spät ist es?',b:satz_(spUhr(h,m)),a:t(h,m),f,e:m>30?'menos zählt von der nächsten vollen Stunde zurück.':'y zählt nach der vollen Stunde weiter.'}}],
+ ['unregel',18,()=>{const[v,d,l]=eins(UVERB),i=wuerfel(0,5);return{q:`Unregelmäßig: Welche Form von „${v}“ (${d}) passt?`,b:satz_(`${PERS[i]} ___`),a:l[i],f:andere(l,l[i]),e:l.join(', ')+'.'}}],
+ ['falsch',23,s=>{const[,q,a,f,e]=bisStufe(ESFALSCH,s);return{q:q.includes(' ')&&!/^(el|la) \S+$/.test(q)?'Redewendung: Was ist gemeint?':'Vorsicht, falscher Freund! Was bedeutet das?',b:satz_(q),a,f:f.split('|'),e}}],
+ ['partizip',25,()=>{if(R()<.35){const[v,d]=eins(RVERB.filter(x=>x[0]!=='abrir'&&x[0]!=='escribir')),st=v.slice(0,-2),ar=v.endsWith('ar'),a=st+(ar?'ado':'ido');return{q:`Perfekt: Welche Form von „${v}“ (${d}) passt?`,b:satz_('He ___.'),a,f:[st+(ar?'ido':'ado'),st+(ar?'ando':'iendo'),v],e:`-ar wird zu -ado, -er und -ir werden zu -ido: he ${a}.`}}const[v,a,f]=eins(UPART);return{q:`Unregelmäßig: Wie lautet das Partizip von „${v}“?`,b:satz_('He ___.'),a,f:f.split(','),e:`${v}: he ${a}.`}}],
+ ['indef',28,()=>{let v,d,l;if(R()<.5)[v,d,l]=eins(UVER);else{[v,d]=eins(RVERB);l=ENDVER[v.slice(-2)].map(x=>v.slice(0,-2)+x)}const i=wuerfel(0,5);return{q:`Vergangenheit (Indefinido): Welche Form von „${v}“ (${d}) passt?`,b:satz_(`Ayer ${PERS[i]} ___`),a:l[i],f:andere(l,l[i]),e:l.join(', ')+'.'}}],
+ ['imperf',31,()=>{const[v,d]=eins(RVERB),k=v.slice(-2),st=v.slice(0,-2),i=eins([0,1,3,4,5]),a=st+ENDIMP[k][i];return{q:`Früher immer (Imperfecto): Welche Form von „${v}“ (${d}) passt?`,b:satz_(`Antes ${PERS[i]} ___`),a,f:andere([st+ENDVER[k][i],st+ENDUNG[k][i],v+ENDFUT[i],...ENDIMP[k].map(x=>st+x)],a),e:`Imperfecto: ${ENDIMP[k].map(x=>st+x).join(', ')}.`}}],
+ ['futur',36,()=>{const[v,d]=eins(RVERB),i=wuerfel(0,5),l=ENDFUT.map(x=>v+x);return{q:`Zukunft: Welche Form von „${v}“ (${d}) passt?`,b:satz_(`Mañana ${PERS[i]} ___`),a:l[i],f:andere([v.slice(0,-2)+ENDVER[v.slice(-2)][i],...l],l[i]),e:`Infinitiv plus Endung: ${l.join(', ')}.`}}]
+];
+const esGesehen=new Set();
+// n verschiedene Aufgaben; neu freigeschaltete Arten kommen haeufiger, bekannte Fragen erst spaeter wieder
+function spanischMix(s,n){
+  const da=ESART.filter(a=>a[1]<=s),l=[];while(l.length<n&&da.length){const i=R()<.35?da.length-1-wuerfel(0,Math.min(2,da.length-1)):wuerfel(0,da.length-1),[,,f]=da.splice(i,1)[0];let a;for(let v=0;v<12;v++){a=f(s);a.k=a.q+(a.b||'')+a.a;if(!esGesehen.has(a.k))break}if(esGesehen.size>120)esGesehen.clear();esGesehen.add(a.k);l.push(a)}
+  return l;
+}
+const SPRACHE={englisch:{i:1,n:'Englisch',l:'en'},spanisch:{i:2,n:'Spanisch',l:'es'},geographie:{i:1,n:'Geographie',l:'-'}},themen=id=>id==='geographie'?GEO:id==='spanisch'?SPTHEMA:THEMA;
 const vokListe=(s,id)=>s<=themen(id).length?themen(id)[s-1]:{n:'Bunt gemischt',w:misch_(themen(id).flatMap(t=>t.w)).filter((w,i,a)=>a.findIndex(x=>x[0]===w[0])===i).slice(0,8)};
 // Eine Vokabelfrage; die falschen Antworten stammen aus derselben Liste
 function vokFrage(id,w,liste,s){
@@ -1594,7 +1725,7 @@ function grammatik(){
   if(R()<.5){const[q,a,f,e]=eins(SAETZE);return{q:'Was passt in die Lücke?',b:`<div class="satz">${q}</div>`,a,f:f.split(','),e}}
   const v=eins(VERBEN),t=R()<.5?2:1,f=[...new Set([v[3-t],v[0]+(v[0].endsWith('e')?'d':'ed'),...misch_(VERBEN).map(x=>x[t]),v[0]])].filter(x=>x!==v[t]).slice(0,3);return{q:t===1?'Wie lautet das Simple Past?':'Wie lautet die dritte Form (Past Participle)?',b:`<div class="satz">to ${v[0]}</div>`,a:v[t],f,e:v.join(', ')+'.'};
 }
-const LERN={logik:{n:'Logikrätsel'},mathe:{n:'Matheaufgaben'},englisch:{n:'Englischvokabeln'},spanisch:{n:'Spanischvokabeln'},geographie:{n:'Geographie'}},stufe=id=>G.lern[id]||1;
+const LERN={logik:{n:'Logikrätsel'},mathe:{n:'Matheaufgaben'},englisch:{n:'Englischvokabeln'},spanisch:{n:'Spanisch'},geographie:{n:'Geographie'}},stufe=id=>(fair()?sturm.lern?.[id]:G.lern[id])||1;
 const fertigMachen=a=>{if(typeof a.a==='number')a.f=nahe(a.a,a.f||[]);const u=a.u||'';a.richtig=zf(a.a)+u;a.antworten=misch_([a.a,...a.f]).map(x=>zf(x)+u);return a};
 function aufgabe(id,s,alt){
   if(SPRACHE[id]){const l=vokListe(s,id).w;return fertigMachen(vokFrage(id,eins(l),l,s))}
@@ -1606,12 +1737,17 @@ function aufgabe(id,s,alt){
 const PRUEF=20,NOETIG=16; // Aufgaben je Pruefung und wie viele richtig sein muessen
 const pruefNr=id=>{if(fair())return 0;const n=(G.pruef[id]|0)+1;return Math.max(stufe(id),G.lernMax[id]|0)>n*10?n:0},pruefText=n=>`Stufe ${n*10-9} bis ${n*10}`;
 function pruefFragen(id,n){
+  if(id==='spanisch'&&n>1){const v=vokPruef(id,n).slice(0,PRUEF-7);return misch_([...v,...spanischMix(n*10,7).map(fertigMachen)])}
+  if(SPRACHE[id])return vokPruef(id,n);
+  const alt=new Set();return Array.from({length:PRUEF},(_,i)=>aufgabe(id,n*10-9+(i*10/PRUEF|0),alt));
+}
+function vokPruef(id,n){
   if(SPRACHE[id]){const l=n*10<=themen(id).length?themen(id).slice(n*10-10,n*10):[1,2,3,4].map(()=>vokListe(999,id));return misch_(l.flatMap(t=>t.w.map(w=>[w,t.w]))).filter(([w],i,a)=>a.findIndex(([x])=>x[0]===w[0])===i).slice(0,PRUEF).map(([w,t])=>fertigMachen(vokFrage(id,w,t,n*10)))}
   const alt=new Set();return Array.from({length:PRUEF},(_,i)=>aufgabe(id,n*10-9+(i*10/PRUEF|0),alt));
 }
 const lernFaktor=id=>[1,.8,.6,.45][Math.min(3,S.lernHeute[id]|0)];
 // Einsatz und Lohn wachsen beide mit Tag und Stufe; zwei richtige Antworten bringen den Einsatz etwa wieder herein
-const lernWert=id=>(8+3*S.welle)*(1+.1*(fair()?0:Math.min(40,stufe(id))-1)),lernEinsatz=id=>Math.max(1,Math.round(lernWert(id)*.35));
+const lernWert=id=>(8+3*S.welle)*(1+.1*(Math.min(40,stufe(id))-1)),lernEinsatz=id=>Math.max(1,Math.round(lernWert(id)*.35));
 const lernLohn=(id,ok)=>ok<=0?0:Math.max(1,Math.round(lernWert(id)*ok/5*(ok===5?1.25:1)*lernFaktor(id)*(1+wert('wissen')/100)));
 // Wissen: ab zwei richtigen Antworten, mit Stufe steigend, am selben Tag im selben Fach fallend
 const lernWissen=(id,ok)=>ok<2?0:Math.max(1,Math.round((ok-1+(ok===5?1:0))*(1+.05*(Math.min(40,stufe(id))-1))*lernFaktor(id)*(1+wert('wissen')/100)));
@@ -1635,9 +1771,9 @@ function pruefStart(id){const n=pruefNr(id);if(!n)return;runde={id,nr:0,ok:0,max
 const stimme=l=>{try{return speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith(l))}catch{return null}};
 function sprich(t,l){try{const v=stimme(l);if(!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)}catch{}}
 function lernListe(){
-  const r=runde,sp=SPRACHE[r.id];r.phase='liste';r.liste??=vokListe(r.s,r.id);const geo=r.id==='geographie';const mehr=r.id==='englisch'&&r.s>THEMA.length;
-  if(!r.fragen){r.fragen=misch_(r.liste.w).slice(0,mehr?3:5).map(w=>vokFrage(r.id,w,r.liste.w,r.s));if(mehr)r.fragen.push(grammatik(),grammatik());r.fragen=misch_(r.fragen).map(fertigMachen)}
-  $('lname').textContent=LERN[r.id].n;$('lstand').textContent=`Stufe ${r.s} · ${r.liste.n} · Einsatz ${r.einsatz} Glut`;$('lfrage').textContent=mehr?'Merk dir diese acht Wörter. Drei davon werden abgefragt, dazu kommen zwei Grammatikaufgaben.':`Merk dir diese acht ${geo?'Paare':'Wörter'}. Fünf davon werden gleich abgefragt. Lass dir Zeit!`;
+  const r=runde,sp=SPRACHE[r.id];r.phase='liste';r.liste??=vokListe(r.s,r.id);const geo=r.id==='geographie';const mehr=r.id==='englisch'?r.s>THEMA.length?2:0:r.id==='spanisch'?r.s>20?3:r.s>10?2:0:0;
+  if(!r.fragen){r.fragen=misch_(r.liste.w).slice(0,5-mehr).map(w=>vokFrage(r.id,w,r.liste.w,r.s));if(mehr)r.fragen.push(...(r.id==='spanisch'?spanischMix(r.s,mehr):[grammatik(),grammatik()]));r.fragen=misch_(r.fragen).map(fertigMachen)}
+  $('lname').textContent=LERN[r.id].n;$('lstand').textContent=`Stufe ${r.s} · ${r.liste.n} · Einsatz ${r.einsatz} Glut`;$('lfrage').textContent=mehr?`Merk dir diese acht Wörter. ${mehr===2?'Drei':'Zwei'} davon werden abgefragt, dazu kommen ${mehr===2?'zwei':'drei'} ${r.id==='spanisch'?'andere Aufgaben, zum Beispiel Sätze, Verben oder Rätsel':'Grammatikaufgaben'}.`:`Merk dir diese acht ${geo?'Paare':'Wörter'}. Fünf davon werden gleich abgefragt. Lass dir Zeit!`;
   const v=stimme(sp.l);$('lbild').innerHTML=`<ul class="vokabeln">${r.liste.w.map((w,i)=>`<li>${v?`<button data-sag="${i}" aria-label="${w[sp.i]} vorlesen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>`:''}${geo?`<b>${w[0]}</b><span>${w[1]}</span>`:`<b lang="${sp.l}">${w[sp.i]}</b><span>${w[0]}</span>`}</li>`).join('')}</ul>`;
   $('lhin').textContent='';lZeig({lant:0,lweiter:1,labbruch:1});$('lweiter').textContent='Ich bin bereit';$('labbruch').textContent='Aufhören';r.sicher=false;$('lernen').scrollTop=0;bereit=performance.now()+400;if(!document.body.classList.contains('touch'))$('lweiter').focus({preventScroll:true});
 }
@@ -1673,10 +1809,10 @@ function pruefEnde(r){
 function rundeEnde(r){
   quest('fehler',r.ok===5?qStand('fehler').v+1:0,true);if(r.ok>=4&&!G.qfach.includes(r.id)){G.qfach.push(r.id);quest('fach',G.qfach.length,true)}
   const vorher=pruefNr(r.id),lohn=lernLohn(r.id,r.ok),wi=lernWissen(r.id,r.ok),alt=r.s;G.wissen+=wi;$('lstand').textContent+=` · ${wi?'+':''}${wi} Wissen`;S.lernHeute[r.id]=(S.lernHeute[r.id]|0)+1;
-  G.lern[r.id]=r.ok>=4?Math.min(99,alt+1):r.ok<=1?Math.max(1,alt-1):alt;const neu=G.lern[r.id];G.lernMax[r.id]=Math.max(G.lernMax[r.id]|0,neu);
+  const neu=r.ok>=4?Math.min(99,alt+1):r.ok<=1?Math.max(1,alt-1):alt;if(fair())(sturm.lern??={})[r.id]=neu;else{G.lern[r.id]=neu;G.lernMax[r.id]=Math.max(G.lernMax[r.id]|0,neu)}
   if(lohn){if(netz.rolle==='gast')tat('l',lohn);else S.glut+=lohn}netz.rolle==='gast'?sichern():sichern(true);const p=pruefNr(r.id);
   $('lfrage').textContent=(r.ok===5?'Fehlerfrei! ':r.ok>=4?'Sehr gut! ':r.ok>=2?'Gut gemacht. ':'Kopf hoch, Üben hilft. ')+(lohn?`Du bekommst ${lohn} Glut`:'Diesmal gibt es keine Glut')+(lohn>r.einsatz?`, ${lohn-r.einsatz===1?'das ist':'das sind'} ${lohn-r.einsatz} mehr als dein Einsatz.`:lohn===r.einsatz?', genau deinen Einsatz zurück.':`. Dein Einsatz war ${r.einsatz}.`);
-  $('lhin').textContent=p&&!vorher?`Neu: Du kannst jetzt die Prüfung über ${pruefText(p)} ablegen und Ausrüstung gewinnen!`:neu>alt?SPRACHE[r.id]?`Weiter geht es mit Stufe ${neu}: ${neu<=THEMA.length?`${r.id==='geographie'?'das Thema':'neue Wörter zum Thema'} „${themen(r.id)[neu-1].n}“`:'alle Themen bunt gemischt'}.`:`Deine nächste Runde ist auf Stufe ${neu}: schwerer, mit höherem Einsatz und mehr Lohn.`:neu<alt?`Die nächste Runde wird etwas leichter: Stufe ${neu}.`:`Mit vier richtigen Antworten steigst du auf Stufe ${alt+1}.`;
+  $('lhin').textContent=p&&!vorher?`Neu: Du kannst jetzt die Prüfung über ${pruefText(p)} ablegen und Ausrüstung gewinnen!`:neu>alt?SPRACHE[r.id]?`Weiter geht es mit Stufe ${neu}: ${neu<=themen(r.id).length?`${r.id==='geographie'?'das Thema':'neue Wörter zum Thema'} „${themen(r.id)[neu-1].n}“`:'alle Themen bunt gemischt'}.`:`Deine nächste Runde ist auf Stufe ${neu}: schwerer, mit höherem Einsatz und mehr Lohn.`:neu<alt?`Die nächste Runde wird etwas leichter: Stufe ${neu}.`:`Mit vier richtigen Antworten steigst du auf Stufe ${alt+1}.`;
   if(lohn)klang('muenzen');
 }
 function lernAbbruch(){
@@ -1694,8 +1830,8 @@ function lernKlick(e){
 }
 for(const z of document.querySelectorAll('.grade'))z.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;weck();G.grad=clamp(+b.dataset.g,0,G.maxGrad);sichern();klang('tipp');gradZeigen();z.querySelector(`[data-g="${G.grad}"]`).focus({preventScroll:true})};
 function box(){
-  const b=boxInhalt(),k=JSON.stringify([b,G.held,astW('rolle')]);if(k===boxAlt)return;boxAlt=k;
-  $('box').hidden=!b;$('hieb').textContent=b?b[3]:KLASSE[G.held].w;$('rollb').hidden=!astW('rolle');
+  const b=boxInhalt(),k=JSON.stringify([b,G.held,astW('rolle'),netz.mon?[netz.mon.id,netz.mon.ok]:0]);if(k===boxAlt)return;boxAlt=k;
+  $('box').hidden=!b;$('hieb').textContent=b?b[3]:KLASSE[G.held].w;$('rollb').hidden=netz.mon?!netz.mon.id:!astW('rolle');$('rollb').textContent=netz.mon?'Wechseln':'Rolle';if(netz.mon&&!b)$('hieb').textContent='Angriff';
   if(b){$('boxkopf').textContent=b[0];$('boxkopf').hidden=!b[0];$('boxtext').textContent=b[1];$('boxtat').textContent=b[2]}
 }
 function schluss(sieg){
@@ -1707,8 +1843,72 @@ function schluss(sieg){
 }
 const klick=(id,f)=>$(id).onclick=()=>{weck();if(performance.now()>=bereit)f()};
 const frisch=()=>{G.qfach=[];S=neu();S.grad=G.grad;S.glut=Math.round(6.25*astW('start'));S.herd=herdMax();if(astW('bruno'))S.lv.schmied=1;sichern(false);tagen('Sieh dich im Dorf um. In deinem blauen Haus steht eine Truhe. Vor dem Dorf kannst du an allen vier Wegen Verteidigungen bauen. Wenn du bereit bist, läute die Glocke am Feuer.')};
+/* ---------- Tutorial: ein eigener Uebungsstand im echten Dorf. tut.G ist die Kopie des richtigen Stands, solange wird nichts gespeichert ---------- */
+const beruehrt=(a,b)=>document.body.classList.contains('touch')?a:b;
+const tutZiel=(ra,art,id)=>{const o=RAUM[ra].o.find(o=>o.art===art&&(!id||o.id===id));return{r:ra,x:o.x,y:o.y,h:art==='ahne'?64:30}},vorn=()=>modus==='spiel';
+const TUTS=[
+  {n:'Laufen',t:()=>beruehrt('Zieh links auf dem Joystick und lauf zum gelben Ring.','Lauf mit WASD oder den Pfeiltasten zum gelben Ring.'),ziel:()=>({r:null,x:HX,y:HY+92,ring:1}),fertig:()=>S.raum===null&&dist(S.p,{x:HX,y:HY+92})<14},
+  {n:'Sprinten',t:()=>beruehrt('Halte den Knopf „Sprint“ und lauf dabei.','Halte Umschalt und lauf dabei.')+' Die grüne Leiste oben ist deine Ausdauer. Sie füllt sich von selbst wieder.',takt:dt=>{if(ein.renn&&!S.p.matt&&Math.hypot(ein.x,ein.y)>.1)tut.z+=dt},fertig:()=>tut.z>.8},
+  {n:'Springen',t:()=>beruehrt('Lauf, lass kurz los und tipp den Joystick an.','Drück X, auch im Laufen.')+' So kommst du über Löcher und über Monster am Boden. Spring zweimal.',takt:()=>{const h=S.p.hop>0;if(h&&!tut.war)tut.z++;tut.war=h},fertig:()=>tut.z>1&&!(S.p.hop>0)},
+  {n:'Angreifen',t:()=>`Geh zu den Büschen und zerschlag zwei davon ${beruehrt('mit dem großen roten Knopf','mit Leertaste oder J')}. Manchmal liegt Glut darin. Glut ist das Geld im Dorf.`,an:()=>{for(const b of BUSCH)b.ab=false},ziel:()=>{const l=BUSCH.filter(b=>!b.ab).sort((a,b)=>dist(a,S.p)-dist(b,S.p));return l[0]&&{r:null,x:l[0].x,y:l[0].y,h:14}},fertig:()=>BUSCH.filter(b=>b.ab).length>1},
+  {n:'Meisterschlag',t:()=>`Halte ${beruehrt('den Angriffsknopf','die Angriffstaste')} gedrückt, bis er geladen ist, und lass dann los. Im Spiel kaufst du diese Kunst bei Mirle im Laternenhaus.`,an:()=>S.lv.wirbel=Math.max(1,S.lv.wirbel),takt:()=>{if(S.p.sw>0&&S.p.wi)tut.z=1},fertig:()=>tut.z>0&&S.p.sw<=0},
+  {n:'Schild',t:()=>beruehrt('Halte den Knopf „Schild“.','Halte E oder F.')+' Er fängt Treffer von vorn ab. Jeder abgefangene Treffer kostet Ausdauer.',takt:dt=>{if(S.p.sch)tut.z+=dt},fertig:()=>tut.z>.8},
+  {n:'Schmiede',t:()=>S.raum===0?'Stell dich vor das Podest mit der Klinge und kauf einen Waffenschliff. Gekauft wird mit dem Angriffsknopf.':'Du bekommst etwas Glut. Lauf zum Pfeil und geh durch die Tür der Schmiede.',an:()=>{S.glut=Math.max(60,S.glut);tut.z=S.lv.klinge},ziel:()=>tutZiel(0,'ware','klinge'),fertig:()=>S.lv.klinge>tut.z},
+  {n:'Die Häuser',info:()=>[['Schmiede','Bruno schärft deine Waffe. Gegen Glut kämpft er nachts auch selbst mit.'],['Laternenhaus','Mirle verkauft den Meisterschlag und die Funkenkraft für weite Angriffe.'],['Steinmetz','Odo macht das Herdfeuer widerstandsfähiger.'],['Dein Zuhause','Jeden Tag liegt Glut in der Truhe. Am Kleiderschrank wechselst du die Figur.'],['Glutbank','Fina nimmt Glut für ein paar Nächte an und zahlt mehr zurück. Auch gesparte Glut in deiner Tasche bringt jeden Morgen Zinsen.'],['Bauhütte','Thea erforscht gegen Wissen neue Turmarten und bessere Bauten. Ihre Pläne bleiben dir für immer.'],['Haus der Ahnfrau und Lernstube','Die besuchst du gleich selbst.'],['Gut zu wissen','Höhere Ausbauten kosten neben Glut auch etwas Wissen.']]},
+  {n:'Ausrüstung',t:()=>G.inv.length||vorn()?beruehrt('Hier ist eine neue Waffe für dich. Öffne oben rechts die Tasche.','Hier ist eine neue Waffe für dich. Öffne mit I die Tasche.'):'',innen:()=>Object.keys(G.trage).length?'Angelegt! Unter „Werte“ siehst du alle Boni. Schließ jetzt die Tasche.':beruehrt('Tipp','Klick')+' auf die neue Waffe und dann auf „Anlegen“.',an:()=>{if(!Object.keys(G.trage).length)G.inv.push({s:'waffe',kl:G.held,r:1,lv:2,st:0,a:[['schaden',7],['krit',4]],n:GRUND['waffe-'+G.held][0]+' des Falken',neu:1})},fertig:()=>vorn()&&Object.keys(G.trage).length>0},
+  {n:'Verteidigung',t:()=>S.bau.some(b=>b[0]||b[2])?'Es fehlt noch etwas: Bau am selben Weg eine Palisade und einen Turm.':'Monster kommen auf vier Wegen. Lauf zum Schild am Ostweg und bau dort eine Palisade und einen Turm.',innen:()=>{const b=S.bau[bauK];return b[0]&&b[2]?'Sehr gut! Schließ jetzt den Bauplan.':'Bau eine Palisade und Turm 1. Ab Stufe 3 wählst du die Turmart.'},an:()=>S.glut=Math.max(160,S.glut),ziel:()=>({r:null,x:BAUORT[1].schild.x,y:BAUORT[1].schild.y,h:26}),fertig:()=>vorn()&&S.bau.some(b=>b[0]&&b[2])},
+  {n:'Die Nacht',t:()=>S.nacht?'Besieg alle Monster, bevor sie das Herdfeuer löschen! Geht es aus, ist das Dorf verloren. Im Tutorial kann dir das nicht passieren.':S.laeut>0?'Gleich geht es los.':'Jetzt wird es ernst: Läute die Glocke am Feuer. Damit rufst du die Nacht. Du kannst dir am Tag so viel Zeit lassen, wie du willst.',darf:'glocke',an:()=>tut.z=S.welle,takt:()=>{if(S.nacht&&!tut.war){tut.war=true;S.plan=['moor','moor','moor','moor','moor']}},ziel:()=>S.nacht||S.laeut>0?null:{r:null,x:GLO.x,y:GLO.y,h:34},fertig:()=>!S.nacht&&S.welle>tut.z,
+    weg:()=>{if(S.nacht){S.e=[];S.plan=[];S.nacht=false;S.welle++;tagen('')}}},
+  {n:'Ahnenbaum',t:()=>S.raum===4?'Geh zum leuchtenden Pult und öffne den Ahnenbaum.':'Geschafft! Jede Nacht schenkt dir einen Ahnenfunken. Geh damit zu Runa ins Haus der Ahnfrau.',innen:()=>Object.values(G.baum).some(x=>x>0)?'Diese Kraft bleibt dir für immer, auch wenn dein Dorf fällt. Schließ jetzt den Ahnenbaum.':'Tipp auf einen leuchtenden Ast ganz unten und dann auf „Erwecken“.',an:()=>G.funken=Math.max(2,G.funken),ziel:()=>tutZiel(4,'ahne'),fertig:()=>vorn()&&Object.values(G.baum).some(x=>x>0)},
+  {n:'Lernstube',t:()=>S.raum===6?'Such dir ein Pult aus. Richtige Antworten bringen Glut und Wissen. Aufhören darfst du jederzeit, dann geht es hier weiter.':'Wissen bekommst du bei Pell in der Lernstube. Geh hinein.',innen:()=>' ',an:()=>S.glut=Math.max(60,S.glut),ziel:()=>tutZiel(6,'spiel','englisch'),takt:()=>{if(modus==='lernen')tut.war=true},fertig:()=>vorn()&&tut.war},
+  {n:'Quests',t:()=>beruehrt('Öffne oben rechts die Quests, das ist die Schriftrolle.','Öffne mit Q die Quests.')+' Eine ist fürs Üben schon geschafft.',innen:()=>G.quest.nacht?.l?'Die Belohnung ist deine. Schließ jetzt die Liste.':'Hol dir bei „Nachtwache“ die Belohnung ab.',an:()=>{if(!G.quest.nacht?.l)G.quest.nacht={v:5,r:1,l:0}},fertig:()=>vorn()&&G.quest.nacht?.l>0},
+  {n:'Der alte Dungeon',t:()=>S.dg?'Das Tor ist offen. Geh die Treppe hinunter.':'Der Dungeon liegt im Wald im Südwesten. Hagen gibt dir gegen Glut einen Auftrag. Sprich ihn an und zahl den Eintritt.',darf:'hueter',an:()=>{S.glut=Math.max(120,S.glut);if(S.raum===null||S.raum<DG)geh(null,TOR.x,TOR.y+24,'d')},ziel:()=>S.dg?{r:null,x:TOR.x,y:TOR.y+10,h:30}:{r:null,x:HAGEN.x,y:HAGEN.y,h:34},fertig:()=>S.raum===DG},
+  {n:'Im Dungeon',t:()=>'Spring über Löcher, meide die Stacheln und lies die Steintafeln. Wer das Rätsel einer Etage löst, öffnet das Gitter zur Treppe. Besieg jetzt einen Gegner!',ziel:()=>{const e=S.raum===DG&&S.e.filter(e=>etage(e.y)===etage(S.p.y)).sort((a,b)=>dist(a,S.p)-dist(b,S.p))[0];return e?{r:DG,x:e.x,y:e.y,h:e.r+12}:null},fertig:()=>S.raum!==DG||(S.dg?.stand|0)>0,
+    weg:()=>{S.dg=null;S.e=[];S.gift=[];if(S.raum===DG)geh(null,HX,HY+60,'d');S.p.hp=maxHp();S.p.ko=0}},
+  {n:'Kampf für Fortgeschrittene',info:()=>[['Neue Monster','Fast jede Welle bringt eine neue Art. Keiler stürmen los, Kröten spucken, Panzerkäfer triffst du nur von hinten gut, Irrlichter heilen die anderen.'],['Bosse','In Welle 5 und 10 kommen besonders starke Gegner.'],['Nach Welle 10','hast du gewonnen. Du kannst endlos weiterspielen oder einen schwereren Grad beginnen.'],['Ausrüstung','Monster lassen selten etwas fallen. Legendäre Waffen haben manchmal einen Superangriff: Du löst ihn mit einer Folge aus Richtungen und dem Angriff aus. Sie steht in der Tasche.'],['Ausweichrolle und Glutmagierin','schaltest du im Ahnenbaum frei.'],['Wenn das Dorf fällt','beginnst du neu. Ahnenfunken, Wissen und Ausrüstung bleiben dir.']]},
+  {n:'Gemeinsam spielen',info:()=>[['Mit Freunden','Bis zu acht Spieler verteidigen zusammen ein Dorf. Glut und Ausbauten gehören allen.'],['Stürme das Dorf','Jeder hat sein eigenes Dorf oder spielt im Team. Im Kriegshaus kaufst du Monster und hetzt sie nachts auf die anderen. Auch dein Held kann selbst angreifen. Alle starten bei null, das letzte Dorf gewinnt.'],['Als Monster','Bei „Mit Freunden“ kannst du nachts einzelne Monster steuern, wenn der Gastgeber es erlaubt.'],...(typeof ONLINE==='object'?[['Gerade online','zeigt dir im Hauptmenü, wer sichtbar ist und wo du nachfragen kannst.']]:[]),['Teamtruhe','In der Tasche kannst du Ausrüstung mit deinem Team tauschen.']]},
+  {n:'Geschafft!',info:()=>[['Du kennst jetzt alles Wichtige.','Merk dir den Ablauf: am Tag einkaufen, bauen und lernen, dann die Glocke läuten und nachts das Feuer verteidigen.'],['Dein Spielstand','wurde nicht verändert. Was du im Tutorial bekommen hast, war nur zum Üben.'],['Nachschauen','kannst du jederzeit: Das Tutorial startest du im Hauptmenü.']]}
+];
+const tutZu=a=>{const d=TUTS[tut.i].darf;if((a==='glocke'||a==='bett')&&d!=='glocke'){klang('nein');hinweis('Die Glocke läutest du erst später im Tutorial.',3);return true}if(a==='hueter'&&d!=='hueter'){klang('nein');hinweis('Der Dungeon kommt später im Tutorial dran.',3);return true}return false};
+const tutSeite=()=>Math.max(0,S.bau.findIndex(b=>b[0]&&b[2]))||(S.bau[0][0]&&S.bau[0][2]?0:1);
+function tutStart(){
+  if(tut||netz.rolle||sturm)return;const pack=JSON.stringify(packen()),alt=structuredClone(G),eins_=o=>Object.fromEntries(Object.keys(LERN).map(k=>[k,o]));
+  tut={G:alt,pack,i:-1,z:0,war:false,gut:0,txt:''};
+  Object.assign(G,{funken:0,lauf:null,baum:{},lern:eins_(1),lernMax:eins_(1),pruef:eins_(0),wissen:0,kunde:{},plan:{},quest:{},qfach:[],inv:[],pfand:[],trage:{},lager:null,grad:0,held:alt.held==='bogen'?'bogen':'wache'});
+  rechne();S=neu();S.herd=herdMax();for(const b of BUSCH)b.ab=false;document.body.classList.add('tut');zeig('spiel');blende=1;tutNaechster();
+}
+// Zurueck zum richtigen Spielstand. Nur Lautstaerke und gewaehlte Farbe bleiben
+function tutWeg(){
+  if(!tut)return;const{G:alt}=tut,b={mus:G.mus,fx:G.fx,farbe:G.farbe};tut=null;for(const k of Object.keys(G))delete G[k];Object.assign(G,alt,b);rechne();S=neu();runde=null;for(const x of BUSCH)x.ab=false;hinwT=0;document.body.classList.remove('tut','tuth');$('tutk').hidden=true;sichern();
+}
+function tutNaechster(){
+  if(!tut||tut.i>=TUTS.length-1)return;const a=TUTS[tut.i];a?.weg?.();tut.i++;Object.assign(tut,{z:0,war:false,gut:0,txt:''});hinwT=0;const s=TUTS[tut.i];
+  if(s.info){const ende=tut.i===TUTS.length-1;$('tkopf').textContent=s.n;$('tliste').innerHTML=s.info().map(([a,b])=>`<p><b>${a}</b>${/^[a-zäöü]/.test(b)?' ':/[.!?]$/.test(a)?' ':': '}${b}</p>`).join('');$('tok').textContent=ende?'Zum Hauptmenü':'Weiter';$('tutneu').hidden=!ende||!!tut.G.lauf;zeig('tutor');$('tutor').scrollTop=0}
+  else{if(modus!=='spiel')zeig('spiel');s.an?.();if(a)klang('tipp')}
+}
+function tutTakt(dt){
+  const s=TUTS[tut.i],k=$('tutk');if(S.herd<30)S.herd=30;
+  const in_=!vorn(),still=s.info||modus==='halt'||modus==='lernen';document.body.classList.toggle('tuth',in_&&!still);
+  if(modus==='lernen')s.takt?.(dt);if(still){k.hidden=true;tut.txt='';return}
+  if(!tut.gut){if(modus!=='halt')s.takt?.(dt);if(s.fertig()){tut.gut=.9;klang('weihe')}}
+  else if((tut.gut-=dt)<=0){tutNaechster();return}
+  // In den Fenstern gleich das Richtige ins Bild holen
+  const wo=!in_?'':modus==='inventar'?wahl?'anl':'beutel':modus==='ahnbaum'&&$('awecken')?'awecken':'';if(wo!==tut.wo){tut.wo=wo;if(wo)$(wo)?.scrollIntoView({block:'center'})}
+  const t=in_?s.innen?.()||'Schließ dieses Fenster, um weiterzumachen.':tut.gut?'Gut gemacht!':s.t(),z=[tut.i,in_,t,!!tut.gut].join();
+  if(z===tut.txt)return;tut.txt=z;k.hidden=false;k.classList.toggle('unten',in_);k.classList.toggle('gut',!!tut.gut);$('tutn').textContent=`${tut.gut?'✓ ':''}${tut.i+1}/${TUTS.length} ${s.n}`;$('tutt').textContent=t;
+}
+// Pfeil und Ring im Spielfeld. Liegt das Ziel in einem anderen Raum, zeigt der Pfeil auf die Tuer dorthin
+function tutMarke(){
+  if(modus!=='spiel'||tut.gut)return;let q=TUTS[tut.i].ziel?.();if(!q)return;
+  if(q.r!==S.raum){if(S.raum===DG)return;q=S.raum!==null?{x:RW/2,y:RH-2,h:16}:{x:HAUS[q.r].tx,y:HAUS[q.r].ty,h:30}}
+  const w=ruhig?0:Math.sin(zeit*5)*2.5;
+  if(q.ring){g.strokeStyle='#1b1430';g.lineWidth=4;for(const c of['#1b1430','#ffd23d']){g.strokeStyle=c;g.lineWidth=c==='#ffd23d'?2:4;g.beginPath();g.ellipse(q.x,q.y+2,13+w*.5,7+w*.3,0,0,TAU);g.stroke()}}
+  const X=q.x,Y=q.y-(q.h??20)+w;g.fillStyle='#1b1430';g.beginPath();g.moveTo(X-9,Y-11);g.lineTo(X+9,Y-11);g.lineTo(X,Y+3);g.fill();g.fillStyle='#ffd23d';g.beginPath();g.moveTo(X-6,Y-9);g.lineTo(X+6,Y-9);g.lineTo(X,Y);g.fill();
+  randpfeil(q.x,q.y,'#ffd23d');
+}
 klick('neu',frisch);klick('nochmal',()=>netz.rolle==='gast'||sturm?zeig('titel'):frisch());
 klick('weiter',()=>{const l=G.lauf;S=neu();Object.assign(S,{welle:l.welle,glut:l.glut,herd:l.herd,sieg:!!l.sieg,truhe:!!l.truhe,bank:(l.bank||[]).map(b=>[...b]),tief:l.tief|0,lernHeute:{...l.lernHeute},grad:clamp(l.grad|0,0,3)});Object.assign(S.lv,l.lv);S.bau=S.bau.map((b,k)=>{let a=l.bau?.[k]||[];if(a.length===3)a=[a[0],a[2],a[1],a[1]>2?1:0];return b.map((_,i)=>clamp(a[i]|0,0,i>2&&i%2?4:999))});bauHeil();tagen('Willkommen zurück. Läute die Glocke am Feuer, wenn du bereit bist.')});
+klick('tutb',tutStart);klick('tutx',()=>zeig('titel'));$('tutw').onclick=()=>{weck();tutNaechster()};klick('tok',()=>tut?.i>=TUTS.length-1?zeig('titel'):tutNaechster());klick('tutneu',()=>{zeig('titel');frisch()});
 klick('endlos',()=>tagen('Ab jetzt endlos: Läute die Glocke, wenn du bereit bist.'));
 klick('fort',()=>zeig('spiel'));let aufT=0;klick('auf',()=>{if(sturm&&zeit>aufT){aufT=zeit+4;$('auf').textContent='Wirklich aufgeben?';setTimeout(()=>$('auf').textContent='Zum Titel',4000);return}aufT=0;$('auf').textContent='Zum Titel';zeig('titel')});
 $('krieg').onclick=kriegKlick;klick('kzu',()=>zeig('spiel'));klick('bzu',()=>zeig('spiel'));$('bliste').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled&&performance.now()>=bereit-350){const[i,a]=b.dataset.b.split('-');bauen(bauK,+i,false,a|0);bauZeichnen();hud()}};klick('pzu',()=>zeig('spiel'));klick('azu',()=>zeig('spiel'));$('ahnbaum').onclick=e=>{if(performance.now()<bereit-350)return;const b=e.target.closest('[data-a]');if(b){ahnWahl=b.dataset.a;klang('tipp');ahnZeichnen()}else if(e.target.closest('#awecken:not(:disabled)'))ahnKauf(ahnWahl)};$('plan').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled&&performance.now()>=bereit-350)planKauf(b.dataset.p)};$('kbereit').onclick=()=>{sturmBereit();if(modus==='krieg')kriegZeichnen()};
@@ -1726,7 +1926,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&modus==='s
 const LAUF={KeyW:[0,-1],ArrowUp:[0,-1],KeyS:[0,1],ArrowDown:[0,1],KeyA:[-1,0],ArrowLeft:[-1,0],KeyD:[1,0],ArrowRight:[1,0]},HIEB=['Space','KeyJ','KeyK'],ROLLE=['KeyL','KeyC'],RENN=['ShiftLeft','ShiftRight'],SCHILD=['KeyE','KeyF'],SPRUNG=['KeyX','KeyV'];
 addEventListener('keydown',e=>{
   weck();
-  if(e.code==='Escape'||e.code==='KeyP'){if(modus==='spiel')zeig('halt');else if(modus==='halt')zeig('spiel');else if(modus==='koop'&&e.code==='Escape')zeig(koopVon);else if(modus==='lernen'&&e.code==='Escape')lernAbbruch();else if(modus==='inventar'||modus==='quests'||modus==='krieg'||modus==='bau'||modus==='plan'||modus==='ahnbaum')zeig('spiel');if(modus!=='koop'||e.code==='Escape')return}
+  if(e.code==='Escape'||e.code==='KeyP'){if(modus==='spiel')zeig('halt');else if(modus==='halt')zeig('spiel');else if(modus==='koop'&&e.code==='Escape')zeig(koopVon);else if(modus==='online'&&e.code==='Escape')zeig('titel');else if(modus==='lernen'&&e.code==='Escape')lernAbbruch();else if(modus==='inventar'||modus==='quests'||modus==='krieg'||modus==='bau'||modus==='plan'||modus==='ahnbaum')zeig('spiel');if(modus!=='koop'||e.code==='Escape')return}
   if(e.code==='KeyQ'&&!e.repeat){if(modus==='spiel'){questAuf();return}if(modus==='quests'){zeig('spiel');return}}
   if((e.code==='KeyI'||e.code==='KeyB')&&!e.repeat){if(modus==='spiel'){invAuf();return}if(modus==='inventar'){zeig('spiel');return}}
   if(modus==='lernen'&&/^(Digit|Numpad)[1-4]$/.test(e.code)){lernAntwort(+e.code.slice(-1)-1);return}
@@ -1940,12 +2140,47 @@ function truheKlick(art){
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eigText=([k,v])=>`${k==='deckung'?'':'+'}${zf(v)}${EIG[k].t}`;
 const invTeil=w=>!w?null:w.o==='inv'?G.inv[w.i]:w.o==='truhe'?TT.l.find(x=>x.id===w.i)?.t:G.trage[w.i];
-function invAuf(){wahl=null;TT.neu=false;schmelz=false;zeig('inventar');invZeichnen();for(const t of G.inv)delete t.neu;sichern()}
+let invTab='a';
+function invAuf(){invTab='a';wahl=null;TT.neu=false;schmelz=false;zeig('inventar');invZeichnen();for(const t of G.inv)delete t.neu;sichern()}
 function kachel(t,o,i,leer){
   const an=wahl&&wahl.o===o&&wahl.i===i;
   return t?`<button class="teil" data-o="${o}" data-i="${i}" aria-pressed="${an}" style="--r:${RANG[t.r].c}" aria-label="${esc(t.n)}, ${RANG[t.r].n}${t.ko?', mit Superangriff':''}"><img alt="" src="${teilUrl(t)}">${t.neu?'<i>neu</i>':''}${t.ko?'<s aria-hidden="true">★</s>':''}${t.s==='waffe'&&t.kl!==G.held?'<u></u>':''}</button>`:`<div class="teil leer">${leer||''}</div>`;
 }
+// Alle Werte mit ihren Quellen. Zeile: Name, Ergebnis, Quellen [Text, Beitrag], Hinweis
+function werteSeite(){
+  const pz=v=>`+${zk(v)} %`,l=S.lv,B='Ahnenbaum',baum=v=>[B,fair()?0:v],aus=(k,f=pz)=>getragen().flatMap(t=>{const v=t.a.filter(x=>x[0]===k).reduce((n,x)=>n+x[1],0);return v?[[t.n,f(v)]]:[]}),
+    voll=k=>getragen().flatMap(t=>t.a).filter(x=>x[0]===k).reduce((n,x)=>n+x[1],0)>EIG[k].max?`Mehr als ${EIG[k].max}${EIG[k].t.startsWith(' %')?' %':''} zählt aus Ausrüstung nicht.`:'',
+    plus=(q)=>q.filter(x=>typeof x[1]==='string'||x[1]).map(([a,b])=>[a,typeof b==='string'?b:pz(b)]),
+    // einfacher Wert: Ausruestung, Baum und weitere Quellen addiert
+    e=(n,k,mehr=[],hin='')=>{const m=mehr.reduce((a,x)=>a+x[1],0),v=wert(k)+m;return[n,pz(v),plus([...aus(k),baum(AHNW[k]?.()||0),...mehr]),[voll(k),hin].filter(Boolean).join(' '),v]};
+  const fu=FUNKB*100*funkW(),kn=5*kundW('gegner'),lu=10*kundW('luft'),nah_=G.held==='wache',rw=nah_?(reichweite()/25-1)*100:2.5*astW('weite'),br=1.3**l.klinge,
+    he=kundW('heil')*25,tu=(turmBonus(0)-1)*100,pa=(palBonus()-1)*100,hm=herdMax();
+  const teile=[
+    ['Kampf',[
+      ['Schaden je Treffer',String(Math.round(schaden())),plus([['Grundwert','10'],...(l.klinge?[[`Waffenschliff, Stufe ${l.klinge}`,'× '+zk(Math.round(br*100)/100)]]:[]),...aus('schaden'),baum(AHNW.schaden()),['Ahnenfunken',fu],['Gegnerkunde',kn]]),[voll('schaden'),macht('herz')&&S.p.hp===1?'Gerade verdoppelt, weil du nur noch 1 Leben hast.':'','Meisterschlag, Funkenkraft und Superangriffe rechnen mit diesem Wert.'].filter(Boolean).join(' '),1],
+      ['Wucht gegen andere Helden',`${zk(Math.round(wuchtH()*1000)/10)} %`,[],'Chance in „Stürme das Dorf“, dass dein Treffer ein Leben mehr kostet. Sie steigt mit deinem Schaden, bis 50 %.',wuchtH()],
+      e('Chance auf doppelten Schaden','krit'),e('Angriffstempo','eile'),
+      ['Reichweite',pz(Math.round(rw*10)/10),plus([...(nah_&&l.klinge?[[`Waffenschliff, Stufe ${l.klinge}`,8*Math.min(6,l.klinge)]]:[]),[B,(nah_?2:2.5)*astW('weite')]]),'',rw],
+      e('Chance je Treffer, 1 Leben zu heilen','raub')]],
+    ['Schutz',[
+      ['Leben',String(maxHp()),plus([[KLASSE[G.held].n,String(KLASSE[G.held].hp)],...aus('leben',v=>'+'+zk(v)),...(astW('leben')>>2?[[B,'+'+(astW('leben')>>2)]]:[]),...(imZug()?[['Heldenangriff','+'+HELDW.leben]]:[])]),voll('leben'),1],
+      e('Chance, Treffer abzuwehren','block'),e('Weniger Ausdauer je Schildtreffer','deckung'),['Schneller wieder auf den Beinen',pz(he),plus([['Heilkunde',he]]),'',he]]],
+    ['Bewegung',[e('Lauftempo','tempo'),e('Ausdauer','ausdauer',[['Atemlehre',lu]]),e('Erholung der Ausdauer','erholung',[['Atemlehre',lu]])]],
+    ['Lohn',[e('Glut beim Aufsammeln','glut'),['Glut von Gegnern und am Morgen',pz(fu),plus([['Ahnenfunken',fu]]),'',fu],e('Lohn in der Lernstube','wissen'),
+      ['Zinsen am Morgen',`${zk(10+.5*fo('sparer'))} %`,plus([['Grundwert','10 %'],[B,.5*fo('sparer')]]),`Höchstens ${zinsMax()} Glut je Nacht.`,1]]],
+    ['Dein Dorf',[
+      ['Herdfeuer hält aus',String(Math.round(hm)),plus([['Grundwert','100'],...(l.mauer?[[`Herdstein, Stufe ${l.mauer}`,'+'+40*l.mauer]]:[]),...(fo('herd')?[[B,'+'+zk(2.5*fo('herd'))]]:[])]),'',1],
+      ['Schaden aller Türme',pz(Math.round(tu*10)/10),plus([['Bauhütte',10*fo('ziel')],[B,1.5*fo('waechter')]]),'',tu],['Palisaden halten mehr aus',pz(Math.round(pa*10)/10),plus([['Bauhütte',20*fo('eisen')],[B,2.5*fo('eisenholz')]]),'',pa]]]
+  ];
+  const kraft=[];
+  if(l.wirbel)kraft.push([`Meisterschlag, Stufe ${l.wirbel}`,'Laternenhaus','Angriff halten und loslassen.']);if(l.funke)kraft.push([`Funkenkraft, Stufe ${l.funke}`,'Laternenhaus','']);
+  for(const t of getragen()){if(t.r===3)kraft.push([MACHT[t.s].t,t.n,'']);if(t.ko)kraft.push([`Superangriff: ${SUPER[t.su].n}`,t.n,`${folgeText(t.ko)}.`])}
+  for(const id of['schlag','rolle','atem','quelle','gunst'])if(astW(id))kraft.push([ahn(id).n,B,ahn(id).t(astW(id))]);if(fo('zorn'))kraft.push([ahn('zorn').n,B,ahn('zorn').t(1)]);
+  $('wdetail').innerHTML=`<p>${fair()?'Im Sturm zählen nur Käufe und Funde aus dieser Partie. Ahnenbaum, Ahnenfunken und Kunden wirken erst danach wieder.':'Hier siehst du jeden Wert und woher er kommt.'}</p>`+teile.map(([n,z])=>`<h3>${n}</h3><dl>${z.map(([a,b,q,h,v])=>`<div><dt>${a}</dt><dd class="w${v?'':' null'}">${v?b:'kein Bonus'}</dd>${v&&(q.length||h)?`<dd class="q">${q.map(([x,y])=>`<span>${esc(x)} <b>${y}</b></span>`).join('')}${h}</dd>`:''}</div>`).join('')}</dl>`).join('')+
+    `<h3>Besondere Kräfte</h3>${kraft.length?`<dl>${kraft.map(([a,b,c])=>`<div><dt>${esc(a)}</dt><dd class="q">${esc(b)}${c?`: ${esc(c)}`:''}</dd></div>`).join('')}</dl>`:'<p>Noch keine. Sie kommen aus dem Laternenhaus, dem Ahnenbaum und von legendären Stücken.</p>'}`;
+}
 function invZeichnen(){
+  for(const b of $('itabs').children)b.setAttribute('aria-pressed',b.dataset.t===invTab);$('ihalb').hidden=invTab!=='a';$('wdetail').hidden=invTab!=='w';if(invTab==='w'){rechne();werteSeite();return}
   rechne();const pl=p=>{const k=p==='waffe'?'waffe-'+G.held:p;return kachel(G.trage[k],'trage',k,PLATZ[p])};
   $('puppe').innerHTML=`<div>${['waffe','schild','ring'].map(pl).join('')}</div><figure><img alt="" src="${heldFigur(G.held,G.farbe,LOOK).d[0].c.toDataURL()}"><figcaption>${KLASSE[G.held].n}</figcaption></figure><div>${['kopf','ruestung','stiefel','amulett'].map(pl).join('')}</div>`;
   $('werte').innerHTML=[['Leben',maxHp()],['Schaden',Math.round(schaden())],['Doppelt',zk(wert('krit'))+' %'],['Abwehr',zk(wert('block'))+' %'],['Schild','+'+zk(wert('deckung'))+' %'],['Tempo','+'+zk(wert('tempo'))+' %'],['Angriff','+'+zk(wert('eile'))+' %'],['Ausdauer','+'+zk(wert('ausdauer')+10*kundW('luft'))+' %'],['Erholung','+'+zk(wert('erholung')+10*kundW('luft'))+' %'],['Glut','+'+zk(wert('glut'))+' %']].map(([a,b])=>`<span>${a} <b>${String(b).replace(' %','%')}</b></span>`).join('');
@@ -1968,7 +2203,7 @@ function invZeichnen(){
 function verkauf(g){if(netz.rolle==='gast'){tat('v',g);sichern()}else{S.glut+=g;sichern(true)}klang('schmelz');hud()}
 function lebenAnpassen(vor){const m=maxHp();S.p.hp=S.nacht||S.raum===DG?Math.min(S.p.hp,m):m}
 function invKlick(e){
-  const b=e.target.closest('button');if(!b)return;
+  const b=e.target.closest('button');if(!b)return;if(b.dataset.t){invTab=b.dataset.t;klang('tipp');invZeichnen();$('inventar').scrollTop=0;return}
   if(b.classList.contains('teil')){const i=b.dataset.o!=='trage'?+b.dataset.i:b.dataset.i,doppelt=wahl&&wahl.o===b.dataset.o&&wahl.i===i;schmelz=false;if(!doppelt){wahl={o:b.dataset.o,i};invZeichnen();$('inventar').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});$('tinfo').scrollIntoView({block:'nearest'})}return}
   if(TT.pend)return;const t=invTeil(wahl);
   if(b.id==='tleg'||b.id==='tnimm')truheKlick(b.id==='tleg'?'ti':'to');
@@ -2177,6 +2412,7 @@ function ahnNacht(dt){
     if(netz.rolle!=='gast')for(const e of[...S.e])if(dist(e,{x:HX,y:HY})<150)treffer(e,7.5*1.17**(S.welle-1)*grad().hp,Math.atan2(e.y-HY,e.x-HX),320)}
 }
 function schritt(dt){
+  if(netz.mon){monSchritt(dt);return}
   zeit+=dt;folgeLesen();if(eigenWirbel()){ein.x=ein.y=0;ein.hieb=ein.rolle=ein.schild=ein.sprung=false}if(stopp>0){stopp-=dt;return}
   if(imZug()){zugLauf(dt);if(!imZug())return}else{if(S.nacht)ahnNacht(dt);questTakt()}wackel=Math.max(0,wackel-dt);hinwT-=dt;const p=S.p;suche();
   // Spieler
@@ -2254,6 +2490,7 @@ function weltSchritt(dt){
   for(const e of S.e){
     if(!S.nacht&&!e.wach){const o=opfer(e,DG);if(o&&(dgZelle(o)===dgZelle(e)||dist(o,e)<62&&sicht(e,o)))e.wach=true;else{e.t+=dt;e.blitz-=dt;if(Math.hypot(e.kx,e.ky)>1){e.wach=true}continue}}
     e.t+=dt;e.blitz-=dt;e.cd-=dt;const stoss=Math.hypot(e.kx,e.ky);
+    if(e.mon&&monLauf(e,dt,fernab))continue;
     if(e.typ==='irrlicht')irrlicht(e,dt);
     else if(e.typ==='geist')geist(e,dt);
     else if(ART[e.typ].flug){
@@ -2283,7 +2520,7 @@ function weltSchritt(dt){
     e.kx*=.88;e.ky*=.88;if(!S.nacht&&ART[e.typ].flug){const u=(e.et??=etage(e.y))*EH;e.x=clamp(e.x,20,TW*KA-20);e.y=clamp(e.y,u+24,u+376)}
   }
   giftLauf(dt);stumm=false;if(fernab){S.part.length=Math.min(nP,S.part.length);S.zahl.length=Math.min(nZ,S.zahl.length);wackel=wk}
-  S.e=S.e.filter(e=>e.hp>0);S.e.push(...S.neu);S.neu=[];S.schuss=S.schuss.filter(s=>s.t>0);
+  S.e=S.e.filter(e=>e.hp>0);S.e.push(...S.neu);S.neu=[];if(netz.mons.size)monPruefen();S.schuss=S.schuss.filter(s=>s.t>0);
   // Glut einsammeln
   for(const d of S.drop){
     d.t+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.vx*=.9;d.vy*=.9;const p=opfer(d,d.ra);if(!p)continue;const q=dist(d,p);
@@ -2328,7 +2565,7 @@ function taten(m,l){
     else if(S.st)continue;
     else if(art==='b'){const u=BUSCH[a];if(u&&!u.ab){u.ab=true;if(R()<.6)S.drop.push({ra:null,x:u.x,y:u.y,vx:0,vy:-30,t:0,w:1+(S.welle>>2)})}}
     else if(art==='u'){if(/^\d{1,2}-\d{1,2}$/.test(a)&&!S.krug.has(a)){S.krug.add(a);if(R()<.6)S.glut+=1+(S.welle>>2)}}
-    else if(art==='W'){const z=netz.mit.get(a);if(z?.feind&&S.nacht)wund(z,zahl(b,0,2),m.x,m.y)}
+    else if(art==='W'){const z=netz.mit.get(a);if(z?.feind&&S.nacht)wund(z,zahl(b,0,6),m.x,m.y)}
     else if(art==='sf'){if(sturm?.fort.has(m.peer))sturmSchluss(false,false,namen2(a),m.n)}
     else if(art==='sr'){if(sturm?.fort.has(m.peer)){sturm.fort.delete(m.peer);const pr=S.glut>=wbPreis()?wbPreis():zahl(b,HELDW.wieder*heldPreis(),wbPreis()); // stehen zwei fast zugleich auf, gilt der Preis, den der Spieler gesehen hat
       if(sturm.an.wb&&S.glut>=pr){S.glut-=pr;sturm.wbN++;hinweis(`${m.n} ist wieder aufgestanden. Das hat ${gross(pr)} Glut gekostet.`,6)}else sturmSchluss(false,false,namen2(a),m.n)}}
@@ -2352,20 +2589,22 @@ function taten(m,l){
 function empfang(){
   if(!netz.rolle)return;
   const da=new Set(),alle=netz.ch.peers();
+  const md=new Set();
   for(const q of alle){
-    if(q.sameTab||q.kind!=='viewer'||q.presence.h!==netz.wirt)continue;if(q.presence.ex){if(q.peer===netz.wirt)netz.zu=true;continue}
+    if(q.sameTab||q.kind!=='viewer'||q.presence.h!==netz.wirt)continue;if(q.presence.mo){if(netz.rolle==='wirt'&&!sturm&&!q.presence.ex&&(netz.mons.has(q.peer)||netz.mons.size<6)){md.add(q.peer);monDa(q)}continue}if(q.presence.ex){if(q.peer===netz.wirt)netz.zu=true;continue}
     const an=!!netz.wehr&&netz.soll.has(q.peer);if(netz.rolle==='wirt'&&(sturm?!an&&!(netz.team&&mitgl(sturm.ich).includes(q.peer)):!netz.mit.has(q.peer)&&netz.mit.size>=MAXSP-1))continue;if(an&&netz.mit.has(q.peer)&&performance.now()-netz.soll.get(q.peer).t>8000&&sturm.da.get(q.peer)&&!sturm.da.get(q.peer).zg)continue;if(an)Object.assign(netz.soll.get(q.peer),{da:true,weg:false});
     const m=mitLesen(q);if(!m)continue;da.add(q.peer);
     if(netz.rolle==='wirt')taten(m,q.presence.a);
     else if(q.peer===netz.wirt&&q.presence.w&&q.presence.w.v!==netz.v){if(netz.zug){zugWelt(q.presence.w);if(!netz.zug)return}else weltLesen(q.presence.w)}
   }
+  for(const[k,m]of netz.mons)if(!md.has(k)){netz.mons.delete(k);monFrei(m);if(m.ok>0)hinweis(`${m.n} steuert keine Monster mehr.`,3);monListe()}
   for(const[k,m]of netz.mit)if(!da.has(k)){netz.mit.delete(k);if(netz.rolle==='wirt'&&!m.feind)truheWeg(k,m.tv);if(m.feind){if(netz.wehr&&netz.soll.has(k))netz.soll.get(k).weg=true}else if(!sturm||netz.team&&!S.st)hinweis(`${m.n} ist gegangen.`,3)}
 }
 function weltLesen(w){
   const erst=netz.v===undefined;netz.v=w.v;netz.gehoert=performance.now();netz.warte=false;
-  const nr=w.ak?.[netz.ich];if(nr!==undefined){netz.drin=true;netz.log=netz.log.filter(t=>t[0]>nr)}
+  if(netz.mon)monLesen(w);else S.mo=Array.isArray(w.mo)?w.mo.slice(0,6):[];const nr=w.ak?.[netz.ich];if(nr!==undefined){netz.drin=true;netz.log=netz.log.filter(t=>t[0]>nr)}
   const altN=S.nacht,altSt=S.st,altG=S.glut;
-  if(netz.team)for(const t of Array.isArray(w.tt)?w.tt:[])if(Array.isArray(t)&&t[0]>netz.trg){netz.trg=t[0];if(!erst&&t[1]===netz.ich&&S.raum===null)autsch(zahl(t[2],1,2)|0,zahl(t[3],X0,X1),zahl(t[4],Y0,Y1))}
+  if(netz.team)for(const t of Array.isArray(w.tt)?w.tt:[])if(Array.isArray(t)&&t[0]>netz.trg){netz.trg=t[0];if(!erst&&t[1]===netz.ich&&S.raum===null)autsch(zahl(t[2],1,3)|0,zahl(t[3],X0,X1),zahl(t[4],Y0,Y1))}
   S.welle=zahl(w.n,1,9999)|0;S.glut=zahl(w.g,0,1e12);WARE.forEach((x,i)=>S.lv[x.id]=zahl(w.lv?.[i],0,99)|0);
   if(Array.isArray(w.bt)&&w.bt.length===32)S.bau=[0,8,16,24].map(i=>w.bt.slice(i,i+8).map((v,j)=>zahl(v,0,j>2&&j%2?4:999)|0));S.fo=foLesen(w.fo);S.bhp=S.bhp.map((_,i)=>zahl(w.bh?.[i],0,1e12));
   S.herd=zahl(w.h,0,herdMax());S.nacht=!!w.na;S.truhe=!!w.tr;S.laeut=zahl(w.l,0,9);S.sieg=!!w.sg;S.grad=zahl(w.gr,0,3)|0;S.zins=zahl(w.zi,0,1e9)|0;S.bankaus=zahl(w.ba,0,1e9)|0;S.bank=(Array.isArray(w.bk)?w.bk:[]).slice(0,FACH).filter(b=>Array.isArray(b)&&PAKET[b[0]]).map(b=>[b[0]|0,zahl(b[1],0,1e9),zahl(b[2],0,1e9),zahl(b[3],1,9)|0]);S.rest=zahl(w.r,0,9999)|0;
@@ -2378,16 +2617,17 @@ function weltLesen(w){
     const e=alt.get(q[0])||{id:q[0],typ,x,y,t:R()*3,blitz:0,cd:0,hp:1,r:ART[typ].r,dmg:ART[typ].dmg};alt.delete(q[0]);
     e.tx=x;e.ty=y;if(q[4]!==e.phase)e.cd=q[4]===3?1.2:.45;e.phase=q[4];{const z=zahl(q[5],0,63)|0;e.elite=z&1;e.lp=1-(z>>1)/31}S.e.push(e);
   }
-  if(!erst&&S.raum===ort())for(const e of alt.values()){staub(e.x,e.y,12,spritz(e),80);klang(ART[e.typ].dmg===2?'grosstod':'tod',{x:e.x,y:e.y,typ:e.typ});if((w.na?1:0)===(altN?1:0)&&(altN||w.dg&&!w.dg[8])){if(!imZug()){erlegt(e);beuteWurf(e.typ,e.x,e.y,e.elite)}}}
-  S.tief=zahl(w.tf,0,999)|0;if(!netz.zug&&(!sturm||netz.team))truheLesen(w.tk);
+  if(!erst&&S.raum===ort())for(const e of alt.values()){staub(e.x,e.y,12,spritz(e),80);klang(ART[e.typ].dmg===2?'grosstod':'tod',{x:e.x,y:e.y,typ:e.typ});if((w.na?1:0)===(altN?1:0)&&(altN||w.dg&&!w.dg[8])){if(!imZug()&&!netz.mon){erlegt(e);beuteWurf(e.typ,e.x,e.y,e.elite)}}}
+  S.tief=zahl(w.tf,0,999)|0;if(!netz.zug&&!netz.mon&&(!sturm||netz.team))truheLesen(w.tk);
   if(Array.isArray(w.dg)){const[seed,t,m,ziel,stand,z,gr,maske,fe,lohn,fk,sz]=w.dg.map(x=>zahl(x,-1,2.2e9)),rz=[0,1,2].map(i=>{const v=w.dg[12]?.[i];return Array.isArray(v)?[zahl(v[0],0,15)|0,v[1]?1:0,zahl(v[2],0,999)|0]:0}),altD=S.dg?.seed===seed?S.dg:null;if(S.dg?.seed!==seed)RAUM[DG]=baueDungeon(Math.max(1,seed|0),clamp(t|0,0,999),clamp(m|0,0,4));const vor=S.dg?.fertig;S.dg={seed,t:t|0,m:clamp(m|0,0,4),ziel,stand,zeit:z,grenze:gr,maske:maske|0,sz:sz|0,rz,fertig:fe,lohn,fk,tipp1:altD?.tipp1,tipp2:altD?.tipp2};if(altD)rz.forEach((v,i)=>{const a=altD.rz[i];if(v&&a){if(v[1]&&!a[1])gitterAuf(i);if(v[2]>a[2])raetselFalsch(i)}});if(altD&&altD.zeit>=0&&z<0&&S.dg.m===3&&!fe&&S.raum===DG)hinweis('Die Schalen sind erloschen. Versuch es noch einmal.',5);if(fe&&!vor&&S.raum===DG)ruf('Auftrag erfüllt',2200)}else S.dg=null;
-  if(Array.isArray(w.de)&&w.de[0]!==netz.de){if(!erst)dgRaus({ok:!!w.de[1],lohn:zahl(w.de[2],0,1e9),fk:zahl(w.de[3],0,3)|0,g:['Die Zeit ist um.','Auftrag aufgegeben.','Du wurdest niedergeschlagen.'].includes(w.de[4])?w.de[4]:''});netz.de=w.de[0]}
+  if(Array.isArray(w.de)&&w.de[0]!==netz.de){if(!erst&&!netz.mon)dgRaus({ok:!!w.de[1],lohn:zahl(w.de[2],0,1e9),fk:zahl(w.de[3],0,3)|0,g:['Die Zeit ist um.','Auftrag aufgegeben.','Du wurdest niedergeschlagen.'].includes(w.de[4])?w.de[4]:''});netz.de=w.de[0]}
   if(!S.dg&&S.raum===DG)geh(null,TOR.x,TOR.y+24,'d');
   const ag=new Map(S.gift.map(g=>[g.id,g]));S.gift=(Array.isArray(w.gi)?w.gi:[]).slice(0,40).map(q=>{const x=zahl(q?.[1],X0,X1),y=zahl(q?.[2],Y0,NY),g=ag.get(q?.[0])||{id:q?.[0],x,y};if(q?.[3]!==undefined){g.art=1;g.a=zahl(q[3],-99,99)}g.tx=x;g.ty=y;g.t=1;return g});
   S.drop=(Array.isArray(w.d)?w.d:[]).slice(0,60).map(d=>({x:zahl(d?.[0],X0,X1),y:zahl(d?.[1],Y0,NY),ra:d?.[2]?DG:null}));
   if(!erst&&S.glut>altG)klang('glut');
   // Wechsel zwischen Tag, Nacht und Ende
   const st=['s','a'].includes(w.st)?w.st:'';
+  if(netz.mon){monWechsel(altN,altSt,st,erst);return}
   if(S.nacht&&!altN){if(modus==='lernen')lernZu();else if(['inventar','quests','krieg','bau','plan','ahnbaum'].includes(modus))zeig('spiel');S.atem=false;if(S.raum!==null)hinaus();Object.assign(S.p,{hp:maxHp(),ko:0,inv:1});S.gift=[];ansage();klang('nacht')}
   if(!S.nacht&&altN&&!erst&&st!=='a'&&altSt!=='a'){S.lernHeute={};beuteAlle(null);Object.assign(S.p,{hp:maxHp(),ko:0});G.funken+=grad().a;S.neuGrad=!sturm&&S.welle===11&&gradFrei();sichern();if(!st){ruf('Der Morgen graut');hinweis(`Nacht überstanden${S.zins?`, ${S.zins} Glut Zinsen`:''}${S.bankaus?`, ${S.bankaus} Glut von der Bank`:''}. Du bekommst ${funkenText(grad().a)} für den Ahnenbaum. ${sturm?'Plant im Kriegshaus den nächsten Angriff und meldet euch dann alle an der Glocke bereit.':'Kauft in den Häusern ein und läutet dann die Glocke.'}`,8)}}
   if(sturm){if(st&&!S.st)sturmSchluss(st==='s',false,Array.isArray(w.sh)?namen2(w.sh[1]):'',Array.isArray(w.sh)?namen(w.sh[0]):'')}
@@ -2408,6 +2648,120 @@ function gastWelt(dt){
   S.schuss=S.schuss.filter(s=>s.t>0);
 }
 let vnr=0;
+/* ---------- Monsterspieler. Gast: netz.mon {will gewuenschtes Monster, id gelenktes, ix/iy Richtung, nr Zaehler fuer Angriffe}.
+   Gastgeber: netz.mons {ok 0 fragt, 1 zugelassen, -1 abgelehnt, id, sch Schaden am Feuer}. Bosse, Tag und Dungeon bleiben tabu. ---------- */
+const MONN={moor:['Moorling','Sprung nach vorn'],krahe:['Nachtkrähe','Sturzflug'],mini:['Kleiner Moorling','Sprung nach vorn'],blase:['Moorblase','Sprung nach vorn'],keiler:['Dornkeiler','Losstürmen'],kroete:['Sumpfkröte','Gift spucken'],kaefer:['Panzerkäfer','Sprung nach vorn'],irrlicht:['Irrlicht','Monster in der Nähe heilen']},MONSP=2;
+const monFrei=m=>{const e=m.id&&S.e.find(e=>e.id===m.id);if(e){e.mon=null;if(e.phase===1&&e.typ!=='keiler')e.phase=0}m.id=0};
+function monDa(q){
+  const[will,ix,iy,nr]=q.presence.mo;let m=netz.mons.get(q.peer);
+  if(!m){m={peer:q.peer,n:namen(q.presence.n),ok:vorabDa(namen(q.presence.n))&&[...netz.mons.values()].filter(x=>x.ok>0).length<MONSP?1:0,id:0,ix:0,iy:0,nr,druck:0,ab:0,sch:0,z:zeit,rest:0};netz.mons.set(q.peer,m);hinweis(m.ok?`${m.n} ist als Monster dabei.`:`${m.n} möchte Monster steuern. Du kannst es in der Pause erlauben.`,8);klang('warn');monListe()}
+  m.n=namen(q.presence.n);const x=zahl(ix,-1,1),y=zahl(iy,-1,1),l=Math.max(1,Math.hypot(x,y));if(Math.hypot(x-m.ix,y-m.iy)>.04||x||y)m.z=zeit;m.ix=x/l;m.iy=y/l;if(nr!==m.nr){m.nr=nr;m.druck=zeit+.45;m.z=zeit}
+  if(m.ok<1||!S.nacht||S.st)return;
+  if(m.id&&will!==m.id)monFrei(m);
+  if(!m.id&&will&&zeit>m.ab){const e=S.e.find(e=>e.id===will);if(e&&!e.mon&&MONN[e.typ]&&e.hp>0){e.mon=m.peer;e.phase=0;e.cd=Math.max(e.cd,.5);e.herd=false;m.id=e.id;m.z=zeit;m.rest=0;if(!m.sag||zeit-m.sag>12){m.sag=zeit;hinweis(`${m.n} steuert jetzt: ${MONN[e.typ][0]}.`,3)}}}
+}
+// Nach jedem Schritt: gefallene Monster, Untaetige und Nachzuegler
+function monPruefen(){
+  const offen_=S.plan.length||S.e.some(e=>!e.mon);
+  for(const m of netz.mons.values())if(m.id){const e=S.e.find(e=>e.id===m.id);
+    if(!e){m.id=0;m.ab=zeit+2}else{m.rest=offen_?0:m.rest+1/60;if(zeit-m.z>9||m.rest>25){e.mon=null;e.phase=0;m.id=0;m.ab=zeit+(m.rest>25?999:1)}}}
+}
+// Ein gelenktes Monster. Rueckgabe wahr: die uebliche Steuerung entfaellt
+function monLauf(e,dt,fernab){
+  const m=netz.mons.get(e.mon);if(!m||m.id!==e.id||!S.nacht){e.mon=null;return false}
+  const p=S.p,flug=ART[e.typ].flug,l=Math.hypot(m.ix,m.iy),r=e.typ==='mini'?3:5,stoss=Math.hypot(e.kx,e.ky),q=Math.hypot(HX-e.x,HY-e.y),brems=e.kalt>zeit?.45:e.lahm>zeit?.6-.06*Math.min(4,fo('pech')):1,v=Math.min(95,e.v*1.8)*brems;
+  if(l>.1)e.ma=Math.atan2(m.iy,m.ix);e.ma??=Math.atan2(HY-e.y,HX-e.x);
+  // Zielhilfe: ein Held oder das Feuer ungefaehr in Blickrichtung
+  const ziel=(w,k)=>{let a=e.ma,b=k;for(const h of[p,...freunde(),{x:HX,y:HY,ko:0}]){if(h.ko>0||h!==p&&h.raum!==undefined&&h.raum!==null)continue;const d=dist(e,h),c=Math.atan2(h.y-e.y,h.x-e.x);let u=Math.abs(c-e.ma)%TAU;if(u>Math.PI)u=TAU-u;if(u<w&&d<b){b=d;a=c}}return a};
+  const feuer=(d,laut)=>{const h=S.herd;herdWeg(grad().f*d,e);m.sch+=Math.max(0,h-Math.max(0,S.herd));wackel=Math.max(wackel,.12);staub(HX,HY-6,7,'#ff9a3d',80);klang(laut,{x:HX,y:HY})};
+  const druck=m.druck>zeit&&e.cd<=0&&e.phase===0&&stoss<30;if(druck)m.druck=0;
+  if(flug){
+    e.x+=e.kx*dt;e.y+=e.ky*dt;
+    if(e.typ==='irrlicht'){
+      e.x+=m.ix*v*dt;e.y+=m.iy*v*dt;
+      if(e.phase===1&&e.cd<=0){e.phase=0;e.cd=1.6}
+      else if(druck){let n=0;for(const o of S.e)if(o!==e&&o.hp>0&&o.hp<o.max&&dist(o,e)<70){const h=Math.min(o.max-o.hp,Math.min(o.max*.3,60*1.17**S.welle));o.hp+=h;n++;S.zahl.push({x:o.x,y:o.y-o.r-4,t:.6,n:'+'+Math.max(1,Math.round(h)),c:'#a8ffb0'})}if(q<24){feuer(1+S.welle*.4,'herdtreffer');n++}e.phase=1;e.cd=n?.45:.2;klang('feindheil',{x:e.x,y:e.y})}
+    }else{
+      if(e.phase===0){e.x+=m.ix*v*dt;e.y+=m.iy*v*dt;if(druck){e.phase=1;e.cd=.28;klang('kraehe',{x:e.x,y:e.y,g:false})}}
+      else if(e.phase===1){if(e.cd<=0){const a=ziel(.7,130);e.phase=2;e.cd=.6;e.vx=Math.cos(a)*180;e.vy=Math.sin(a)*180;e.biss=false}}
+      else{e.x+=e.vx*dt;e.y+=e.vy*dt;if(!e.biss&&q<20){e.biss=true;feuer(1.5+S.welle*.9,'herdschlag')}if(e.cd<=0){e.phase=0;e.cd=1}}
+    }
+    e.x=clamp(e.x,X0+8,X1-8);e.y=clamp(e.y,Y0+8,Y1-8);
+    if(!fernab&&dist(e,p)<(e.typ==='irrlicht'?9:10))autsch(e.dmg,e.x,e.y);
+  }else{
+    if(e.typ==='keiler'&&e.phase>0){if(e.phase===1&&e.cd<=dt)e.a=ziel(.6,120);keiler(e,dt)}
+    else if(e.phase===1){schieb(e,e.kx*dt,e.ky*dt,r);if(e.cd<=0){const a=ziel(.7,170);e.phase=0;e.cd=1.5;S.gift.push({id:++eid,wer:m.peer,x:e.x+Math.cos(a)*9,y:e.y+Math.sin(a)*9,a,t:1.9});klang('spucken',{x:e.x,y:e.y})}}
+    else if(stoss>15)schieb(e,e.kx*dt,e.ky*dt,r);
+    else if(e.satz>0){e.satz-=dt;schieb(e,Math.cos(e.sa)*165*dt,Math.sin(e.sa)*165*dt,r)}
+    else{
+      if(l>.1&&!schieb(e,m.ix*v*dt,m.iy*v*dt,r)&&q>30){e.fest=(e.fest||0)+dt;if(e.fest>2){e.fest=0;e.x+=m.ix*6;e.y+=m.iy*6}}
+      if(druck){
+        if(q<e.r+20&&e.typ!=='kroete'){e.cd=1.2;feuer((1+S.welle*.6)*(e.typ==='mini'?.5:1),'herdtreffer')}
+        else if(e.typ==='keiler'){e.phase=1;e.cd=.4;e.a=ziel(.6,120);klang('schnauben',{x:e.x,y:e.y})}
+        else if(e.typ==='kroete'){e.phase=1;e.cd=.3}
+        else{e.satz=.26;e.sa=ziel(.7,90);e.cd=1.3;staub(e.x,e.y,5,'#e6c080',40);klang('sprung',{x:e.x,y:e.y})}
+      }
+    }
+    if(Math.abs(m.ix)>.1)e.links=m.ix<0;bauHalt(e,dt);e.x=clamp(e.x,X0+6,X1-6);e.y=clamp(e.y,Y0+6,Y1-6);
+    if(!fernab&&!hoch(p)&&dist(e,p)<reicht(e))autsch(stark(e),e.x,e.y);
+  }
+  e.kx*=.88;e.ky*=.88;return true;
+}
+// Pause des Gastgebers: wer darf, wer fliegt raus
+function monListe(){
+  const l=netz.rolle==='wirt'?[...netz.mons.values()]:[];$('monl').hidden=!l.length;
+  $('monl').innerHTML=l.length?`<h3>Monsterspieler</h3>${l.map(m=>`<div><span>${esc(m.n)}<small>${['ist abgelehnt','möchte Monster steuern','darf Monster steuern'][m.ok+1]}</small></span>${m.ok<1?`<button data-m="${esc(m.peer)}" data-w="1">Erlauben</button>`:''}${m.ok>-1?`<button class="leise" data-m="${esc(m.peer)}" data-w="-1">${m.ok?'Rauswerfen':'Ablehnen'}</button>`:''}</div>`).join('')}`:'';
+}
+/* Gast */
+function monAn(){
+  netz.mon={will:0,id:0,ix:0,iy:0,nr:0,ok:0,sch:0,alt:false,ralt:false,ab:0};document.body.classList.add('monsp');S=neu();Object.assign(S.p,{x:HX,y:HY+70});S.mo=[];zeig('spiel');bereit=0;hudAlt=boxAlt='';hinweis('Du bist als Monster dabei. Sobald der Gastgeber dich zulässt, kannst du nachts Monster lenken.',7);
+}
+function monAus(){if(!netz.mon)return;document.body.classList.remove('monsp');S=neu();hudAlt=boxAlt=ausAlt=''}
+const monE=()=>netz.mon?.id?S.e.find(e=>e.id===netz.mon.id):null,monWahl=(x,y,m0=1e9,ohne=0)=>{let z=null,m=m0;for(const e of S.e){if(!MONN[e.typ]||e.id===ohne||S.mo?.some(q=>q?.[2]===e.id&&q[0]!==netz.ich))continue;const d=Math.hypot(e.x-x,e.y-y);if(d<m){m=d;z=e}}return z};
+function monLesen(w){
+  const M=netz.mon;S.mo=Array.isArray(w.mo)?w.mo.slice(0,6):[];const q=S.mo.find(q=>q?.[0]===netz.ich);if(!q)return;netz.drin=true;const ok=q[1]|0,id=q[2]|0;
+  if(ok>0&&M.ok<1){ruf('Zugelassen!',1800);hinweis(S.nacht?'Tipp ein Monster an, um es zu lenken.':'Sobald es Nacht wird, tippst du ein Monster an, um es zu lenken.',7);klang('kauf')}
+  M.ok=ok;M.sch=zahl(q[3],0,1e9);if(ok<0){M.raus=true;return}
+  if(M.id&&!id){const e=S.e.find(e=>e.id===M.id);if(M.will===M.id){M.will=0;hinweis(e&&(w.e||[]).some(x=>x?.[0]===M.id)?'Dein Monster läuft jetzt von allein weiter.':'Dein Monster ist gefallen. Wähl das nächste!',4);if(!e)klang('autsch')}}
+  M.id=id;
+}
+function monWechsel(altN,altSt,st,erst){
+  if(S.nacht&&!altN){S.gift=[];ruf(`Welle ${S.welle}`,2000);klang('nacht');if(netz.mon.ok>0)hinweis('Die Nacht beginnt! Tipp ein Monster an, um es zu lenken.',6)}
+  if(!S.nacht&&altN&&!erst&&!st){netz.mon.will=0;ruf('Der Morgen graut');hinweis('Die Helden haben überstanden. In der nächsten Nacht bist du wieder dran.',7)}
+  if(st!==altSt&&!erst){if(st==='a'){ruf('Das Feuer ist aus!',3500);hinweis(`Die Monster haben gewonnen! Du hast dem Herdfeuer ${ganz(netz.mon.sch)} Schaden gemacht.`,12);klang('sieg')}S.st=st}
+}
+function monNimm(e){const M=netz.mon;if(!e||!MONN[e.typ]||!S.nacht||M.ok<1)return;M.will=e.id;M.ab=zeit+3.2;klang('tipp')}
+function monSchritt(dt){
+  const M=netz.mon,p=S.p;zeit+=dt;wackel=Math.max(0,wackel-dt);hinwT-=dt;nah=null;
+  if(M.raus){netzEnde();zeig('titel');ruf('Du wurdest abgelehnt',3500);return}
+  M.ix=ein.x;M.iy=ein.y;const e=monE(),druck=ein.hieb&&!M.alt,wechsel=ein.rolle&&!M.ralt;M.alt=ein.hieb;M.ralt=ein.rolle;
+  if(M.will&&!M.id&&zeit>M.ab)M.will=0;
+  if(wechsel)monNimm(monWahl(p.x,p.y,1e9,M.id));else if(druck)e?M.nr++:monNimm(monWahl(p.x,p.y,190));
+  if(e){const k=Math.min(1,dt*9);p.x+=(e.x-p.x)*k;p.y+=(e.y-p.y)*k}
+  else{const l=Math.hypot(ein.x,ein.y);if(l>.1){p.x=clamp(p.x+ein.x*210*dt,X0+20,X1-20);p.y=clamp(p.y+ein.y*210*dt,Y0+20,Y1-20)}}
+  p.inv=9;p.hp=maxHp();
+  for(const s of S.schuss){s.t-=dt;s.x+=Math.cos(s.a)*s.v*dt;s.y+=Math.sin(s.a)*s.v*dt;if(s.art==='kugel'&&s.t<=0)explodieren(s)}
+  superLauf(dt);for(const m of netz.mit.values())mitlaufen(m,dt);gastWelt(dt);tuerme(dt);
+}
+function monBox(){
+  const M=netz.mon,e=monE();if(netz.warte)return['','Warte auf den Gastgeber ...','','Angriff'];
+  if(M.ok<1)return['Monsterspieler','Warte, bis der Gastgeber dich in seiner Pause zulässt.','','Angriff'];
+  if(S.st==='a')return['Das Feuer ist aus','Die Monster haben gewonnen. Der Gastgeber entscheidet, wie es weitergeht.','','Angriff'];
+  if(!S.nacht)return['Tag '+S.welle,'Die Helden bereiten sich vor. Schau dich mit dem Joystick um, bis die Glocke läutet.','','Angriff'];
+  if(e)return null;if(M.will)return['','Du schlüpfst gleich in dein Monster ...','','Angriff'];
+  return['Such dir ein Monster aus',S.e.some(e=>MONN[e.typ])?'Tipp ein Monster an. Der große Knopf nimmt das nächste. Bosse lassen sich nicht lenken.':'Gleich kommen die ersten Monster aus dem Moor.','','Nehmen'];
+}
+// Namen ueber gelenkten Monstern, fuer alle sichtbar; das eigene bekommt einen Ring
+function monNamen(){
+  const l=netz.rolle==='wirt'?[...netz.mons.values()].map(m=>[m.peer,m.ok,m.id,0,m.n]):S.mo||[];if(!l.length&&!netz.mon||!S.nacht||S.raum!==null)return;
+  g.font='700 8px "Pixelify Sans",monospace';g.textAlign='center';g.lineWidth=2.5;g.strokeStyle='#1b1430';
+  for(const q of l){const e=q?.[2]&&S.e.find(e=>e.id===q[2]);if(!e)continue;const y=e.y-(SCHEITEL[e.typ]??e.r*2+3)-12,t=namen(q[4]);if(q[0]===netz.ich&&netz.mon){g.strokeStyle='#ffd23d';g.lineWidth=1.5;g.beginPath();g.ellipse(e.x,e.y+3,e.r+7+Math.sin(zeit*5),(e.r+7)*.55,0,0,TAU);g.stroke();g.strokeStyle='#1b1430';g.lineWidth=2.5}g.strokeText(t,e.x,y);g.fillStyle='#ff9ab0';g.fillText(t,e.x,y)}
+  if(netz.mon&&!netz.mon.id&&netz.mon.ok>0){const e=monWahl(S.p.x,S.p.y,190);if(e){g.strokeStyle='#ffd23d';g.lineWidth=1.5;g.setLineDash([3,3]);g.beginPath();g.ellipse(e.x,e.y+3,e.r+8,(e.r+8)*.55,0,0,TAU);g.stroke();g.setLineDash([])}}
+}
+$('c').addEventListener('pointerdown',e=>{if(!netz.mon||modus!=='spiel')return;const b=$('c').getBoundingClientRect();monNimm(monWahl(cx+(e.clientX-b.left)/b.width*vw,cy+(e.clientY-b.top)/b.height*vh,34,netz.mon.id))});
+$('monl').onclick=e=>{const b=e.target.closest('[data-m]'),m=b&&netz.mons.get(b.dataset.m);if(!m)return;const w=+b.dataset.w;
+  if(w>0&&[...netz.mons.values()].filter(x=>x.ok>0).length>=MONSP){hinweis('Mehr als zwei Monsterspieler gehen nicht.',4);klang('nein');return}
+  m.ok=w;if(w<0)monFrei(m);klang('tipp');monListe()};
 function senden(dt){
   if(!netz.rolle)return;const jetzt=performance.now();
   if(!netz.ch)return;
@@ -2417,6 +2771,7 @@ function senden(dt){
     else if(!netz.drin&&jetzt-netz.los>(ZUR.warten?70000:9000)){netzEnde();zeig('titel');ruf('Das Dorf ist voll oder nicht erreichbar',3500);return}
   }
   netz.takt+=dt;if(netz.takt<(netz.rolle==='wirt'&&netz.mit.size>3?.08:.05))return;netz.takt=0;const p=S.p;
+  if(netz.mon){const M=netz.mon;netz.ch.presence({h:netz.wirt,o:netz.nonce,n:namen(G.name),mo:[M.will,ganz(M.ix*20)/20,ganz(M.iy*20)/20,M.nr]}).catch(()=>{});return}
   const u={h:netz.wirt,o:netz.nonce,n:namen(G.name),c:G.farbe,p:[ganz(p.x),ganz(p.y),p.dir,p.ko>0?1:p.sch?2:p.hop>0?p.hopA===null?4:3:0,S.raum??-1,netz.sz|0,p.wi?1:0,ganz((netz.sa||0)*100)/100,KL.indexOf(G.held),wert('glut'),LOOK,eigFo(),S.p.hp,maxHp()],...(netz.zug?{x:1}:{}),...((sturm?.zug||S.wied)&&!netz.zug?{zz:1}:{})};
   if(netz.su&&jetzt-netz.suT<2500)u.su=netz.su;
   if(netz.rolle==='gast'){u.a=netz.log.slice(0,60);if(!netz.zug)u.tv=TT.rev}
@@ -2424,7 +2779,7 @@ function senden(dt){
     const w=u.w={v:++vnr,st:S.st,n:S.welle,g:S.glut,lv:WARE.map(x=>S.lv[x.id]),h:ganz(S.herd*10)/10,na:S.nacht?1:0,tr:S.truhe?1:0,l:ganz(S.laeut*10)/10,sg:S.sieg?1:0,gr:S.grad,zi:S.zins|0,ba:S.bankaus|0,bk:S.bank,tf:S.tief,bt:S.bau.flat(),bh:S.bhp.map(Math.ceil),fo:FO.map(fo).join('.'),dg:S.dg&&[S.dg.seed,S.dg.t,S.dg.m,S.dg.ziel,S.dg.stand,ganz(S.dg.zeit*10)/10,S.dg.grenze,S.dg.maske,S.dg.fertig>0?1:0,S.dg.lohn,S.dg.fk,S.dg.sz,S.dg.rz],de:S.dgEnd&&[S.dgEnd.nr,S.dgEnd.ok,S.dgEnd.lohn,S.dgEnd.fk,S.dgEnd.g],r:S.plan.length,
       bu:BUSCH.reduce((a,b,i)=>a|(b.ab?1<<i:0),0),k:[...S.krug],b:[ganz(S.b.x),ganz(S.b.y),S.b.links?1:0,S.b.hau>0?1:0],
       ak:Object.fromEntries([...netz.mit].map(([k,m])=>[k,m.letzt])),
-      e:S.e.map(e=>[e.id,TYP.indexOf(e.typ),ganz(e.x),ganz(e.y),e.phase,...(e.elite||e.hp<e.max?[(e.elite?1:0)+2*(e.hp<e.max?clamp(Math.ceil((1-e.hp/e.max)*31),1,30):0)]:[])]),gi:S.gift.slice(0,40).map(g=>[g.id,ganz(g.x),ganz(g.y),...(g.art?[ganz(g.a*100)/100]:[])]),d:S.drop.filter(d=>d.ra==null||d.ra===DG).slice(0,50).map(d=>[ganz(d.x),ganz(d.y),d.ra===DG?1:0])};
+      ...(netz.mons.size?{mo:[...netz.mons].map(([k,m])=>[k,m.ok,m.id,ganz(m.sch),m.n])}:{}),e:(netz.mons.size?[...S.e].sort((a,b)=>(b.mon?1:0)-(a.mon?1:0)):S.e).map(e=>[e.id,TYP.indexOf(e.typ),ganz(e.x),ganz(e.y),e.phase,...(e.elite||e.hp<e.max?[(e.elite?1:0)+2*(e.hp<e.max?clamp(Math.ceil((1-e.hp/e.max)*31),1,30):0)]:[])]),gi:S.gift.slice(0,40).map(g=>[g.id,ganz(g.x),ganz(g.y),...(g.art?[ganz(g.a*100)/100]:[])]),d:S.drop.filter(d=>d.ra==null||d.ra===DG).slice(0,50).map(d=>[ganz(d.x),ganz(d.y),d.ra===DG?1:0])};
     while(JSON.stringify(u).length>3900&&(w.d.length||w.e.length))w.d.length?w.d.length=w.d.length>>1:w.e.pop();
     if(netz.wehr||netz.team)w.tt=netz.tr=netz.tr.filter(t=>jetzt-t.z<2500);if(S.sh)w.sh=S.sh;if(!sturm||netz.team)truheSenden(u);
     const sch=`${S.welle}/${netz.mit.size}/${u.n}`;
@@ -2437,7 +2792,7 @@ function netzEnde(){
   if(!netz.rolle||netz.wehr||netz.zug)return;truheNeu();const ch=netz.ch;netz.ab?.();
   if(netz.rolle==='wirt'&&!netz.team)netz.room?.presence({dorf:null}).catch(()=>{});
   tschuess(ch);
-  Object.assign(netz,{zu:false,team:false,tr:null,rolle:null,ch:null,wirt:null,schild:'',warte:false,v:undefined});netz.mit.clear();
+  monAus();Object.assign(netz,{mon:null,zu:false,team:false,tr:null,rolle:null,ch:null,wirt:null,schild:'',warte:false,v:undefined});netz.mit.clear();netz.mons.clear();monListe();
 }
 async function verbinden(rolle,code,wirt){
   const ch=await netz.room.join('dorf-'+code),ich=netz.room.peers().find(q=>q.sameTab)?.peer;
@@ -2446,27 +2801,179 @@ async function verbinden(rolle,code,wirt){
   truheNeu();netz.mit.clear();netz.ab=ch.onPeers(empfang,()=>{if(netz.ch===ch){const g=netz.rolle==='gast';if(g)halten();netzEnde();if(g)zeig('titel');ruf('Verbindung verloren',3000)}});
 }
 const raumWeg=()=>NETZ.sucht,raumStand=()=>NETZ.stand();
-NETZ.lage=da=>{if(spielt())hinweis(da?'Die Verbindung steht wieder.':'Die Verbindung ist weg. Ich versuche, sie wiederherzustellen ...',da?4:12)};
+NETZ.lage=da=>{if(spielt()||netz.mon)hinweis(da?'Die Verbindung steht wieder.':'Die Verbindung ist weg. Ich versuche, sie wiederherzustellen ...',da?4:12)};
 async function raumZurueck(st){if(netz.room)return;if(!st?.code)throw{code:'platz'};raumDa(await(st.rolle==='wirt'?NETZ.oeffnen(st):NETZ.beitreten(st.code,()=>{},st)))}
 // RAUM-ENDE
+/* ---------- Gerade online: Liste ohne eigenen Server ----------
+   Wer zuerst da ist, meldet sich unter einer festen Kennung an und fuehrt die Liste. Alle anderen melden sich bei ihm.
+   Ist er weg, uebernimmt der Naechste. Anfragen gehen direkt von Geraet zu Geraet, der Spielcode steht nie in der Liste. */
+const ONLINE=(()=>{
+  const FEST='glutwacht-online-1',VOLL=50,ARTEN=['menu','solo','koop','sturmw','sturm','gast','mon','tut'],OFFEN=['solo','koop','sturmw'];
+  let p=null,q=null,chef=null,lauf=0,an=false,zustand='aus',liste=[],eintrag=null,uhr=0,gesendet='',sendeT=0,neuT=0,dreckig=false,gaeste=new Map(),warten=new Map(),gesperrt=new Map(),melder=()=>{},frager=null;
+  const jetzt=()=>performance.now(),nr=(x,a,b)=>Number.isFinite(x)?Math.min(b,Math.max(a,x|0)):a,schlaf=ms=>new Promise(f=>setTimeout(f,ms)),fehler=c=>Object.assign(new Error(c),{code:c});
+  const roh=(c,o)=>{try{if(c.open)c.send(JSON.stringify(o))}catch{}},lies=d=>{if(typeof d!=='string'||d.length>30000)return null;try{const m=JSON.parse(d);return m&&typeof m==='object'?m:null}catch{return null}};
+  const sauber=e=>e&&typeof e==='object'&&ARTEN.includes(e.a)?{n:namen(e.n),a:e.a,w:nr(e.w,0,9999),z:nr(e.z,1,8),m:nr(e.m,0,2),v:String(e.v||'').slice(0,8)}:null;
+  const offen=e=>!!e&&OFFEN.includes(e.a);
+  const setz=(z,l)=>{zustand=z;if(l)liste=l;melder()};
+  const zu=x=>{try{x?.destroy?x.destroy():x?.close()}catch{}};
+  // Eigene Anmeldung beim Vermittlungsdienst. Reisst sie ab, neu anmelden
+  function anmelden(id){
+    const x=new peerjs.Peer(id,{debug:0,...(window.GLUTNETZ||{})});
+    x.on('disconnected',()=>setTimeout(()=>{if(!x.destroyed&&x.disconnected&&(x===p||x===q))try{x.reconnect()}catch{zu(x)}},2500));
+    return new Promise((ja,nein)=>{
+      const t=setTimeout(()=>{zu(x);nein(fehler('netz'))},15000);x.on('open',()=>{clearTimeout(t);ja(x)});
+      x.on('error',e=>{
+        if(e.type==='peer-unavailable'){for(const[i,f]of warten)if(String(e.message).includes(i))f(fehler('leer'));return}
+        clearTimeout(t);nein(fehler(e.type==='unavailable-id'?'id':'netz'));if(e.type==='unavailable-id'||e.type==='invalid-id')zu(x)});
+    });
+  }
+  function rufen(id,ms){
+    return new Promise((ja,nein)=>{
+      const c=p.connect(id,{serialization:'raw',reliable:true});if(!c){nein(fehler('netz'));return}
+      const ende=()=>{clearTimeout(t);warten.delete(id)},t=setTimeout(()=>{ende();zu(c);nein(fehler('still'))},ms);
+      warten.set(id,e=>{ende();nein(e)});c.on('open',()=>{ende();ja(c)});c.on('error',()=>{});c.on('close',()=>{ende();nein(fehler('still'))});
+    });
+  }
+  // Als Erster die Liste fuehren
+  function gast(c){
+    if(gaeste.size>=VOLL){c.on('open',()=>{roh(c,{t:'voll'});setTimeout(()=>zu(c),400)});return}
+    const g={e:null,z:jetzt()};gaeste.set(c,g);const weg=()=>{if(gaeste.delete(c))dreckig=true};
+    c.on('data',d=>{const m=lies(d);if(!m)return;g.z=jetzt();if(m.t==='weg'){weg();zu(c)}else if(m.t==='ich'){const e=sauber(m.e);if(JSON.stringify(e)!==JSON.stringify(g.e)||!g.war){g.e=e;g.war=dreckig=true}}});
+    c.on('close',weg);c.on('error',()=>{});
+  }
+  function fuehren(){
+    const t=jetzt();for(const[c,g]of[...gaeste])if(t-g.z>15000){gaeste.delete(c);zu(c);dreckig=true}
+    if(!dreckig&&t-neuT<4000)return;dreckig=false;neuT=t;const l=[...gaeste].filter(([,g])=>g.e).map(([c,g])=>({i:c.peer,...g.e}));
+    liste=l;melder();const mit=eintrag&&p?[{i:p.id,...eintrag},...l]:l;for(const c of gaeste.keys())roh(c,{t:'liste',l:mit});
+  }
+  function takt(){
+    const s=JSON.stringify(eintrag),t=jetzt();
+    if(q){if(s!==gesendet){gesendet=s;dreckig=true}fuehren()}
+    else if(chef){if(t-chef.z>13000){zu(chef.c);chef.aus()}else if(s!==gesendet||t-sendeT>4000){gesendet=s;sendeT=t;roh(chef.c,{t:'ich',e:eintrag})}}
+  }
+  const beimChef=c=>new Promise(f=>{
+    chef={c,z:jetzt(),aus:f};gesendet='';c.on('close',f);
+    c.on('data',d=>{const m=lies(d);if(!m)return;if(chef)chef.z=jetzt();if(m.t==='voll')f('voll');if(m.t==='weg'){zu(c);f()}
+      if(m.t==='liste'&&Array.isArray(m.l))setz('da',m.l.slice(0,VOLL+1).map(x=>{const e=sauber(x);return e&&typeof x.i==='string'&&/^[\w-]{1,64}$/.test(x.i)&&x.i!==p?.id?{i:x.i,...e}:null}).filter(Boolean))});
+    takt();
+  });
+  async function schleife(n){
+    let mal=0;const da=()=>n===lauf;
+    while(da()){
+      try{
+        if(!p||p.destroyed){const x=await anmelden();if(!da()){zu(x);return}p=x;p.on('connection',anfrage)}
+        const c=await rufen(FEST,9000);if(!da()){zu(c);return}mal=0;const g=await beimChef(c);chef=null;if(!da())return;if(g==='voll'){setz('voll',[]);await schlaf(15000)}else await schlaf(200+Math.random()*900);
+      }catch(e){
+        chef=null;if(!da())return;
+        if(e.code==='leer')try{
+          const x=await anmelden(FEST);if(!da()){zu(x);return}q=x;gaeste=new Map();gesendet='';dreckig=true;mal=0;x.on('connection',gast);setz('da',[]);
+          await new Promise(f=>{x.on('close',f);if(x.destroyed)f()});if(q===x)q=null;for(const c of gaeste.keys())zu(c);gaeste=new Map();continue;
+        }catch(e2){if(!da())return;if(e2.code==='id'){await schlaf(400+Math.random()*600);continue}}
+        mal++;if(e.code!=='still'||mal>2)setz(e.code==='still'?'still':'netz',[]);if(p?.disconnected){zu(p);p=null}await schlaf(Math.min(15000,1500*mal));
+      }
+    }
+  }
+  /* Anfragen: nur wenn der eigene Eintrag offen ist, eine nach der anderen, nach einem Nein fuenf Minuten Ruhe */
+  let laufend=null;
+  function anfrage(c){
+    const nein=t=>{roh(c,{t});setTimeout(()=>zu(c),600)};let einmal=false;const frist=setTimeout(()=>zu(c),60000);
+    c.on('error',()=>{});c.on('close',()=>{clearTimeout(frist);if(laufend?.c===c){laufend=null;frager?.(null)}});
+    c.on('data',d=>{
+      const m=lies(d);if(m?.t!=='frage'||einmal)return;einmal=true;const mon=m.a==='mon';
+      if(!offen(eintrag)||!frager||(gesperrt.get(c.peer)||0)>jetzt()||mon&&(eintrag.a==='sturmw'||!eintrag.m))return nein('nein');if(laufend)return nein('besetzt');
+      const l=laufend={c};frager({n:namen(m.n),mon},async ja=>{
+        if(laufend!==l)return;laufend=null;if(!ja){gesperrt.set(c.peer,jetzt()+300000);return nein('nein')}
+        try{const code=await ja();roh(c,{t:'ja',c:code});setTimeout(()=>zu(c),3000)}catch{nein('weg')}});
+    });
+  }
+  function frage(id,was){
+    let c=null,stopp;const ab=new Promise((_,n)=>stopp=n);ab.catch(()=>{});
+    const f=(async()=>{
+      if(!p||p.destroyed)throw fehler('netz');c=await Promise.race([rufen(id,12000),ab]);
+      return Promise.race([ab,new Promise((ja,nein)=>{const t=setTimeout(()=>nein(fehler('keine')),50000);
+        c.on('data',d=>{const m=lies(d);if(!m)return;clearTimeout(t);if(m.t==='ja'&&/^[A-Z0-9]{5}$/.test(m.c))ja(m.c);else nein(fehler(['nein','besetzt'].includes(m.t)?m.t:'weg'))});c.on('close',()=>nein(fehler('weg')));roh(c,{t:'frage',n:was.n,a:was.a})})]);
+    })();
+    return{antwort:f.finally(()=>zu(c)),ab:()=>stopp(fehler('ab'))};
+  }
+  function start(){if(an||!window.RTCPeerConnection)return;an=true;zustand='sucht';liste=[];lauf++;uhr=setInterval(takt,1000);schleife(lauf);melder()}
+  function stopp(){
+    if(!an)return;an=false;lauf++;clearInterval(uhr);if(laufend){laufend=null;frager?.(null)}
+    if(chef)roh(chef.c,{t:'weg'});for(const c of gaeste.keys())roh(c,{t:'weg'});const a=p,b=q,c=chef;p=q=chef=null;gaeste=new Map();zustand='aus';liste=[];c?.aus();zu(b);setTimeout(()=>zu(a),200);melder();
+  }
+  addEventListener('pagehide',stopp);
+  return{start,stopp,frage,offen,set eintrag(e){eintrag=e},get eintrag(){return eintrag},get liste(){return liste},get zustand(){return zustand},get fuehrt(){return!!q},set melder(f){melder=f},set frager(f){frager=f}};
+})();
+/* ---------- Oberflaeche dazu ---------- */
+let zeigMich=true,frageL=null,fragT=0,vorab=new Map(),onlAlt='';try{zeigMich=localStorage.getItem('glutwacht-sicht')!=='0'}catch{}
+const MEINV='9b6ca503';
+const vorabDa=n=>{const t=vorab.get(n)||0;vorab.delete(n);return t>performance.now()};
+function meinEintrag(){
+  const e={n:namen(G.name),a:'menu',w:0,z:1,m:0,v:MEINV},frei=Math.max(0,MONSP-[...netz.mons.values()].filter(m=>m.ok>0).length);
+  if(tut)e.a='tut';
+  else if(sturm){e.a=sturm.phase==='lobby'&&sturm.chef===sturm.ich?'sturmw':'sturm';e.z=1+(sturm.da?.size||0);if(e.a==='sturm')e.w=S.welle|0;if(e.z>=MAXSP&&e.a==='sturmw')e.a='sturm'}
+  else if(netz.mon)Object.assign(e,{a:'mon',w:S.welle|0});
+  else if(netz.rolle)Object.assign(e,{a:netz.rolle==='wirt'?'koop':'gast',w:S.welle|0,z:1+netz.mit.size,m:frei});
+  else if(!['titel','ende','online'].includes(modus)&&!(modus==='koop'&&koopVon==='titel'))Object.assign(e,{a:'solo',w:S.welle|0,m:MONSP});
+  return e;
+}
+const TAT={menu:e=>'ist im Menü',solo:e=>`spielt allein, Welle ${e.w}`,koop:e=>`verteidigt ein Dorf, Welle ${e.w}, ${e.z} von ${MAXSP} Spielern`,sturmw:e=>`Stürme das Dorf, wartet auf Mitspieler, ${e.z} von ${MAXSP}`,sturm:e=>`spielt Stürme das Dorf${e.w?`, Welle ${e.w}`:''}`,tut:()=>'spielt das Tutorial',gast:e=>`spielt bei jemandem mit, Welle ${e.w}`,mon:e=>`spielt als Monster, Welle ${e.w}`};
+function onlineZeichnen(){
+  const l=ONLINE.liste,z=ONLINE.zustand;$('onl').textContent='Gerade online'+(z==='da'&&l.length?` (${l.length})`:'');$('sichtb').textContent=zeigMich?'Online sichtbar: an':'Online sichtbar: aus';$('osicht').checked=zeigMich;$('onzeile').hidden=!zeigMich;$('onzeile').textContent=`Andere sehen dich online als „${namen(G.name)}“. Ausschalten kannst du das unter „Gerade online“.`;
+  if(modus!=='online')return;
+  if(!frageL&&performance.now()>fragT)$('oinfo').textContent={aus:'',sucht:'Suche andere Spieler ...',netz:FEHLER.netz,still:'Die Liste antwortet gerade nicht. Neuer Versuch ...',voll:'Gerade sind zu viele Spieler online. Neuer Versuch gleich.',da:l.length?'':'Im Moment ist niemand sichtbar. Die Liste aktualisiert sich von selbst.'}[z]||'';
+  const k=JSON.stringify([l,!!frageL]);if(k===onlAlt)return;onlAlt=k;const ord=e=>ONLINE.offen(e)?0:e.a==='menu'?2:1;
+  $('oliste').replaceChildren(...[...l].sort((a,b)=>ord(a)-ord(b)||a.n.localeCompare(b.n)).map(e=>{
+    const d=document.createElement('div'),t=document.createElement('p'),b=document.createElement('b');b.textContent=e.n;t.append(b,TAT[e.a](e));d.append(t);
+    if(ONLINE.offen(e)){if(e.v!==MEINV){const s=document.createElement('small');s.textContent='Andere Spielversion. Ladet beide die Seite neu.';d.append(s)}
+      else{const r=document.createElement('div');for(const[a,x]of[['held','Mitspielen'],['mon','Als Monster']]){if(a==='mon'&&(e.a==='sturmw'||!e.m)||e.z>=MAXSP)continue;const k=document.createElement('button');k.textContent=x;k.disabled=!!frageL;if(a==='mon')k.className='leise';k.onclick=()=>{weck();if(performance.now()>=bereit)onlineFragen(e,a)};r.append(k)}d.append(r)}}
+    return d}));
+}
+const onlName=()=>{G.name=namen($('oname').value);$('oname').value=G.name;sichern()};
+async function onlineFragen(e,a){
+  if(frageL)return;onlName();const f=frageL=ONLINE.frage(e.i,{n:G.name,a});$('oinfo').textContent=`Anfrage an ${e.n} ist unterwegs. Warte auf die Antwort ...`;$('oab').hidden=false;onlineZeichnen();let code=null;
+  try{code=await f.antwort}catch(x){fragT=performance.now()+6000;$('oinfo').textContent={nein:`${e.n} möchte gerade nicht.`,besetzt:`${e.n} hat gerade schon eine andere Anfrage. Versuch es gleich noch einmal.`,keine:`${e.n} hat nicht geantwortet.`,ab:'Anfrage zurückgezogen.'}[x?.code]||`${e.n} ist nicht erreichbar.`}
+  frageL=null;$('oab').hidden=true;onlineZeichnen();if(!code||modus!=='online')return;
+  if(netz.room){NETZ.trennen();netz.room=null}koopStart('titel');$('code').value=code;codeRein(a==='mon');
+}
+/* Beim Gastgeber: Leiste oben im Bild. Ein Ja oeffnet ein Einzelspiel von selbst */
+let frageT=0,frageAntw=null,frageSp=0;
+const frageZu=ja=>{if(!frageAntw)return;const f=frageAntw;frageAntw=null;clearTimeout(frageT);$('frage').hidden=true;f(ja)};
+async function dorfAuf(n,mon){
+  if(koopLaeuft)throw{code:'weg'};
+  if(!netz.rolle&&!sturm){koopLaeuft=true;try{if(netz.room){NETZ.trennen();netz.room=null}await raumAuf();await verbinden('wirt',Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[R()*31|0]).join(''))}finally{koopLaeuft=false}}
+  if(!netz.room||netz.rolle!=='wirt'&&sturm?.phase!=='lobby')throw{code:'weg'};if(mon)vorab.set(n,performance.now()+90000);hinweis(`${n} kommt gleich dazu.`,5);return NETZ.code;
+}
+ONLINE.frager=(w,antw)=>{
+  if(!w){frageAntw=null;clearTimeout(frageT);$('frage').hidden=true;return}
+  frageAntw=ja=>antw(ja&&(()=>dorfAuf(w.n,w.mon)));$('fraget').textContent=`${w.n} möchte ${w.mon?'nachts ein Monster steuern':'mitspielen'}.`;$('frage').hidden=false;frageSp=performance.now()+700;klang('warn');frageT=setTimeout(()=>frageZu(false),40000);
+};
+ONLINE.melder=()=>onlineZeichnen();
+function onlineTakt(){if(!document.hidden&&(zeigMich||modus==='online'))ONLINE.start();else ONLINE.stopp();ONLINE.eintrag=zeigMich?meinEintrag():null;if(frageAntw&&!ONLINE.offen(ONLINE.eintrag))frageZu(false);if(frageL&&modus!=='online')frageL.ab()}
+const sichtSetzen=x=>{zeigMich=x;try{localStorage.setItem('glutwacht-sicht',x?'1':'0')}catch{}klang('tipp');onlineTakt();onlineZeichnen()};
+function onlineStart(){
+  $('fja').onclick=()=>{weck();if(performance.now()>frageSp)frageZu(true)};$('fnein').onclick=()=>{if(performance.now()>frageSp)frageZu(false)};
+  klick('onl',()=>{onlAlt='';zeig('online');$('oname').value=G.name;onlineTakt();onlineZeichnen()});klick('ozu',()=>zeig('titel'));klick('oab',()=>frageL?.ab());klick('sichtb',()=>sichtSetzen(!zeigMich));
+  $('osicht').onchange=()=>{onlName();sichtSetzen($('osicht').checked)};$('oname').onchange=onlName;let tt=0;$('oname').oninput=()=>{clearTimeout(tt);tt=setTimeout(()=>{if(modus==='online'){G.name=namen($('oname').value);sichern()}},800)};
+  setInterval(onlineTakt,1000);document.addEventListener('visibilitychange',onlineTakt);onlineTakt();onlineZeichnen();
+}
 let koopVon='titel',koopLaeuft=false,doerferAlt='';
 const FEHLER={'kein-spiel':'Unter diesem Code ist kein Spiel offen. Prüf den Code und ob das Spiel beim Gastgeber noch läuft.',netz:'Der Vermittlungsdienst (0.peerjs.com) ist nicht erreichbar. Entweder fehlt das Internet, oder eine Kindersicherung oder ein Filter sperrt ihn.',still:'Das Spiel wurde gefunden, aber das andere Gerät antwortet nicht. Dort muss Glutwacht offen auf dem Bildschirm sein.',zeit:'Die Geräte finden keinen Weg zueinander. Geht am besten ins selbe WLAN und versucht es noch einmal.',voll:'In diesem Spiel sind schon acht Spieler.',version:'Ihr habt verschiedene Spielversionen. Alle brauchen dieselbe Datei.',browser:'Dieser Browser kann keine Direktverbindung aufbauen. Nimm eine aktuelle Fassung von Chrome, Safari oder Firefox.',not_permitted:'Du hast hier keine Berechtigung für gemeinsame Räume.',limit_reached:'Gerade ist kein Platz für einen weiteren Raum. Versuch es gleich noch einmal.',not_granted:'Dieses Konto kann sich hier nicht verbinden.'};
 function raumDa(ro){netz.room=ro;ro.onPeers(()=>{if(modus==='koop')koopZeichnen()},()=>{netz.room=null;codeZeichnen();if(modus==='koop'){koopZeichnen(true);info('Die Verbindung ist weg.')}})}
 async function raumAuf(){if(!netz.room)raumDa(await NETZ.oeffnen())}
 function codeZeichnen(){
-  const an=!!netz.room,c=NETZ.code;$('codezeig').hidden=!an;$('codewert').textContent=c;$('codefeld').hidden=an||koopVon==='halt';$('codeauf').disabled=koopLaeuft;$('codeteil').hidden=!navigator.share&&!navigator.clipboard;$('codeweg').hidden=!!netz.rolle||!!sturm;
+  const an=!!netz.room,c=NETZ.code;$('codezeig').hidden=!an;$('codewert').textContent=c;$('codefeld').hidden=an||koopVon==='halt';$('codemon').disabled=$('codeauf').disabled=koopLaeuft;$('codeteil').hidden=!navigator.share&&!navigator.clipboard;$('codeweg').hidden=!!netz.rolle||!!sturm;
   $('haltcode').hidden=!an;if(an)$('haltcode').innerHTML=`Spielcode: <b>${c}</b>`;
 }
 // Gast: verbinden, dann von selbst in das offene Dorf oder den offenen Sturm gehen
-const codeRein=()=>{
+const codeRein=mon=>{
   const c=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==5){info('Der Spielcode hat fünf Zeichen.');$('code').focus();return}
   return koopTun(async()=>{
     const los=performance.now();let txt='Verbinde ...';const zeigen=()=>info(`${txt} (${(performance.now()-los)/1000|0} s)`),uhr=setInterval(zeigen,1000);
     try{raumDa(await NETZ.beitreten(c,(s,v)=>{txt=(v>1?'Zweiter Versuch. ':'')+['','Schritt 1 von 3: Vermittlungsdienst rufen ...','Schritt 2 von 3: Auf das andere Gerät warten ...','Schritt 3 von 3: Weg zwischen den Geräten suchen ...'][s];zeigen()}))}finally{clearInterval(uhr)}$('code').value='';
-    const suche=()=>{for(const q of netz.room?.peers()||[])if(!q.sameTab)for(const art of['dorf','sturm']){const d=q.presence[art];if(/^[a-z0-9]{6}$/.test(d?.c)&&zahl(d.z,1,9)<8)return{art:art==='dorf'?'koop':'sturm',c:d.c,peer:q.peer}}};
-    let d;for(let i=0;i<50&&!(d=suche());i++)await new Promise(f=>setTimeout(f,100));if(!d||!netz.room)return;
+    const suche=()=>{for(const q of netz.room?.peers()||[])if(!q.sameTab)for(const art of mon?['dorf']:['dorf','sturm']){const d=q.presence[art];if(/^[a-z0-9]{6}$/.test(d?.c)&&zahl(d.z,1,9)<8)return{art:art==='dorf'?'koop':'sturm',c:d.c,peer:q.peer}}};
+    let d;for(let i=0;i<50&&!(d=suche());i++)await new Promise(f=>setTimeout(f,100));if(!d||!netz.room){if(mon&&netz.room)setTimeout(()=>info('Als Monster geht es nur in einem offenen Dorf unter „Mit Freunden“, nicht im Sturm.'),50);return}
     if(d.art!==koopArt)koopStart(koopVon,d.art);
-    if(d.art==='sturm')await sturmVerbinden(d.c,d.peer);else{await verbinden('gast',d.c,d.peer);S=neu_();zeig('spiel');hinweis('Willkommen! Hilf mit, das Feuer zu schützen.',5)}
+    if(d.art==='sturm')await sturmVerbinden(d.c,d.peer);else{await verbinden('gast',d.c,d.peer);if(mon){monAn();return}S=neu_();zeig('spiel');hinweis('Willkommen! Hilf mit, das Feuer zu schützen.',5)}
   });
 };
 const codeTeilen=async()=>{
@@ -2475,7 +2982,7 @@ const codeTeilen=async()=>{
 };
 const info=t=>$('koopinfo').textContent=t;
 async function koopTun(f){
-  if(koopLaeuft)return;codeZeichnen();koopLaeuft=true;$('codeauf').disabled=$('koopauf').disabled=true;G.name=namen($('name').value);sichern();
+  if(koopLaeuft)return;codeZeichnen();koopLaeuft=true;$('codemon').disabled=$('codeauf').disabled=$('koopauf').disabled=true;G.name=namen($('name').value);sichern();
   try{await f()}catch(e){netzEnde();sturmEnde();info((FEHLER[e?.code]||'Die Verbindung hat nicht geklappt. Versuch es noch einmal.')+(e?.code==='zeit'&&e.wege?` (Wege: ${e.wege})`:''))}
   koopLaeuft=false;koopZeichnen(true);
 }
@@ -2489,7 +2996,8 @@ function koopZeichnen(neu){
   const l=netz.room.peers().filter(q=>!q.sameTab&&q.kind==='viewer'&&/^[a-z0-9]{6}$/.test(q.presence.dorf?.c)).map(q=>({peer:q.peer,c:q.presence.dorf.c,n:namen(q.presence.dorf.n),w:zahl(q.presence.dorf.w,1,9999)|0,z:zahl(q.presence.dorf.z,1,MAXSP)|0,g:zahl(q.presence.dorf.g,0,3)|0}));
   const k=JSON.stringify(l);if(k===doerferAlt&&!neu)return;doerferAlt=k;
   $('doerfer').replaceChildren(...(koopVon==='halt'?[]:l).map(d=>{const b=document.createElement('button');b.textContent=`Beitreten: ${d.n}, Welle ${d.w}${d.g?`, ${GRAD[d.g].n}`:''}, ${d.z} von ${MAXSP}`;b.disabled=d.z>=MAXSP;
-    b.onclick=()=>{weck();koopTun(async()=>{info('Verbinde ...');await verbinden('gast',d.c,d.peer);S=neu_();zeig('spiel');hinweis('Willkommen! Hilf mit, das Feuer zu schützen.',5)})};return b}));
+    b.onclick=()=>{weck();koopTun(async()=>{info('Verbinde ...');await verbinden('gast',d.c,d.peer);S=neu_();zeig('spiel');hinweis('Willkommen! Hilf mit, das Feuer zu schützen.',5)})};
+    const m=document.createElement('button'),z=document.createElement('div');m.textContent='Als Monster';m.className='leise';m.onclick=()=>{weck();koopTun(async()=>{info('Verbinde ...');await verbinden('gast',d.c,d.peer);monAn()})};z.className='paar';z.append(b,m);return z}));
   info(l.length&&koopVon!=='halt'?'':koopVon==='halt'?'Ihr seid verbunden. Öffne dein Dorf, dann sehen es die anderen.':'Ihr seid verbunden. Sobald jemand ein Dorf öffnet, steht es hier.');
 }
 const reihe=i=>[0,14,-14,28,-28,42,-42,56][i%8];function platz(i){S.p.x+=reihe(i);if(i>4)S.p.y+=14}
@@ -2498,12 +3006,12 @@ const neu_=()=>{const z=neu(),i=1+(R()*7|0);z.p.x+=reihe(i);if(i>4)z.p.y+=14;ret
    localStorage auch einen Absturz; ein Schloss zeigt, ob das Spiel in einem anderen Tab noch laeuft. ---------- */
 const GNADE=60000,ZUR={z:null,an:false,war:false,warten:false,t:0,id:''},ZKEY='glutwacht-zurueck',ZALT=600000;
 const NICHT=new Set(['part','zahl','knall','schuss','tpf','tbl','neu','blitz','fund','krug']);
-const spielt=()=>sturm?sturm.phase==='lauf'&&!S.st:!!netz.rolle&&S.st!=='a';
+const spielt=()=>netz.mon?false:sturm?sturm.phase==='lauf'&&!S.st:!!netz.rolle&&S.st!=='a';
 function stand(){
   const s=sturm,eigen=netz.rolle!=='gast',o={t:Date.now(),art:s?'sturm':'koop',eigen,code:s?s.code:netz.code,wirt:s?s.chef:netz.wirt,ich:s?s.ich:netz.ich,netz:raumStand(),zeit,eid,vnr,sb:superBis,sw:superWar,
     G:{name:G.name,farbe:G.farbe,inv:[...G.inv,...G.pfand.map(p=>p.t)],trage:G.trage,held:G.held,lager:G.lager,qfach:G.qfach},tt:[TT.rev,TT.id],bu:BUSCH.map(b=>b.ab?1:0),zug:!!s?.zug,welle:S.welle};
   if(eigen)o.S={...Object.fromEntries(Object.entries(S).filter(([k])=>!NICHT.has(k))),krug:[...S.krug]};
-  if(s)o.s={...Object.fromEntries(['chef','an','ziel','kauf','held','wbN','wbAlt','dorf','slot','br','nn','aus','sold','bereit','tot','dmg','dmgN','wer','kommt'].map(k=>[k,s[k]])),beute:[...s.beute],fort:[...s.fort.keys()]};
+  if(s)o.s={...Object.fromEntries(['chef','an','ziel','kauf','held','wbN','wbAlt','dorf','slot','br','nn','aus','sold','bereit','tot','dmg','dmgN','wer','kommt','lern'].map(k=>[k,s[k]])),beute:[...s.beute],fort:[...s.fort.keys()]};
   return JSON.stringify(o);
 }
 const zWeg=()=>{try{sessionStorage.removeItem(ZKEY)}catch{}try{const l=localStorage.getItem(ZKEY);if(l&&(!ZUR.id||l.startsWith(ZUR.id)))localStorage.removeItem(ZKEY)}catch{}};
@@ -2513,7 +3021,7 @@ function merken(){
   try{sessionStorage.setItem(ZKEY,ZUR.id+t)}catch{}try{if(navigator.locks)localStorage.setItem(ZKEY,ZUR.id+t)}catch{}
   ZUR.z=null;return ZUR.war=true;
 }
-function merkTakt(){const t=performance.now();if(t-ZUR.t<1000||ZUR.an)return;ZUR.t=t;if(!merken()&&(ZUR.war||modus==='spiel')){ZUR.war=false;if(modus!=='titel'||!ZUR.z){ZUR.z=null;zWeg()}}}
+function merkTakt(){const t=performance.now();if(tut||t-ZUR.t<1000||ZUR.an)return;ZUR.t=t;if(!merken()&&(ZUR.war||modus==='spiel')){ZUR.war=false;if(modus!=='titel'||!ZUR.z){ZUR.z=null;zWeg()}}}
 // Die Verbindung ist endgueltig weg: Der letzte Stand bleibt fuer den Knopf im Hauptmenue
 function halten(){ZUR.war=false;if(!merken())return;ZUR.war=false;try{ZUR.z=JSON.parse(sessionStorage.getItem(ZKEY).slice(8))}catch{}}
 async function zSuchen(){
@@ -2547,7 +3055,7 @@ async function zurueck(){
 }
 klick('zurueck',zurueck);addEventListener('pagehide',()=>{if(!ZUR.an)merken()});
 // Sicherheitsabfrage, solange beim Verlassen etwas verloren ginge
-addEventListener('beforeunload',e=>{if(spielt()||modus==='spiel'&&(S.nacht||S.raum===DG)){e.preventDefault();e.returnValue=''}});
+addEventListener('beforeunload',e=>{if(spielt()||netz.mon||!tut&&modus==='spiel'&&(S.nacht||S.raum===DG)){e.preventDefault();e.returnValue=''}});
 // Herunterziehen am oberen Rand laedt sonst in manchen Browsern die Seite neu
 if(!CSS.supports('overscroll-behavior','none')){let y0=0;addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
 addEventListener('touchmove',e=>{if(!e.cancelable||e.touches.length>1||e.touches[0].clientY<=y0||e.target.type==='range')return;for(let n=e.target;n instanceof Element;n=n.parentElement)if(n.scrollTop>0)return;e.preventDefault()},{passive:false})}
@@ -2569,7 +3077,7 @@ $('doerfer').addEventListener('click',e=>{const b=e.target.closest('[data-dorf]'
 $('wb').onchange=()=>{G.wb=$('wb').checked;sichern();klang('tipp');sturmT=1};
 $('name').onchange=()=>{G.name=namen($('name').value);sichern()};
 klick('mit',()=>koopStart('titel'));klick('mit2',()=>koopStart('halt'));klick('mits',()=>koopStart('titel','sturm'));klick('koopzu',()=>zeig(koopVon));
-klick('codeauf',codeRein);klick('codeteil',codeTeilen);klick('codeweg',()=>{NETZ.trennen();netz.room=null;koopZeichnen(true);info('Verbindung getrennt.')});$('code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();codeRein()}};
+klick('codeauf',()=>codeRein());klick('codemon',()=>codeRein(true));klick('codeteil',codeTeilen);klick('codeweg',()=>{NETZ.trennen();netz.room=null;koopZeichnen(true);info('Verbindung getrennt.')});$('code').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();codeRein()}};
 klick('koopauf',()=>koopArt==='sturm'?sturmKnopf():koopTun(async()=>{
   info('Dorf wird geöffnet ...');await raumAuf();await verbinden('wirt',Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[R()*31|0]).join(''));
   if(koopVon==='titel'){bereit=0;G.lauf?$('weiter').onclick():frisch()}else zeig('spiel');
@@ -2644,7 +3152,7 @@ function irrlicht(e,dt){
 function giftLauf(dt){
   for(const s of S.gift){s.t-=dt;s.x+=Math.cos(s.a)*(s.v||88)*dt;s.y+=Math.sin(s.a)*(s.v||88)*dt;
     if(!S.nacht&&RAUM[DG]?.wand(s.x,s.y))s.t=0;
-    else if(S.nacht&&Math.hypot(s.x-HX,s.y-HY)<15){s.t=0;herdWeg(grad().f*(2+S.welle*.5),s);wackel=Math.max(wackel,.1);staub(HX,HY-6,6,'#ff9a3d')}
+    else if(S.nacht&&Math.hypot(s.x-HX,s.y-HY)<15){s.t=0;herdWeg(grad().f*(2+S.welle*.5),s);{const m=s.wer&&netz.mons.get(s.wer);if(m)m.sch+=grad().f*(2+S.welle*.5)}wackel=Math.max(wackel,.1);staub(HX,HY-6,6,'#ff9a3d')}
     else for(const h of[S.p,...freunde()])if(h.ko<=0&&!hoch(h)&&(h===S.p?S.raum:h.raum)===ort()&&dist(h,s)<8){if(h===S.p){if(h.inv>0)continue;autsch(1,s.x,s.y)}s.t=0}
     if(s.t<=0)staub(s.x,s.y,s.art?4:7,s.art?'#e8e0d0':'#b8d850')}
   S.gift=S.gift.filter(s=>s.t>0);
@@ -2694,8 +3202,12 @@ function zugZiele(){
 }
 const turmZiele=()=>imZug()?[...S.e,marke(S.p,'ich')]:[...S.e,...feindZiele()],zielDa=z=>z.was?z.was==='ich'||z.m.ko<=0&&z.m.raum===null&&netz.mit.has(z.m.peer):S.e.includes(z);
 const zaunZu=(x,y,r)=>BAUORT.some((o,k)=>palisade(k)&&Math.abs(bauAus(o,{x,y}))<4+r&&Math.abs(bauQuer(o,{x,y}))<94);
+// Wucht gegen Helden: je 30 % mehr Schaden 5 % Chance, dass ein Treffer ein Leben mehr kostet, hoechstens 50 %.
+// Im Netz steht eine 4 mehr fuer einen Wuchttreffer
+const wuchtH=()=>clamp(.05*Math.log(schaden()/10)/Math.log(1.3),0,.5);
 function zielTreffer(e,d,a){
-  const f=d/schaden(),w=f>=1.35?2:Math.min(1,f);
+  const f=d/schaden();let w=f>=1.35?2:Math.min(1,f);
+  if((e.was==='feind'||e.was==='held')&&R()<wuchtH()*Math.min(1,w)){w+=4;S.zahl.push({x:e.x,y:e.y-26,t:.7,n:'Wucht!',c:'#ffd23d'})}
   if(e.was==='feind'){netz.rolle==='gast'?tat('W',e.m.peer,w):wund(e.m,w,S.p.x,S.p.y);staub(e.x,e.y-6,5,'#e2503f');klang('treffer',{x:e.x,y:e.y});return}
   if(!imZug()||e.was==='ich')return;
   staub(e.x,e.y-6,5,e.was==='feuer'?'#ff9a3d':e.was==='pal'?'#c89058':'#e2503f',70);
@@ -2704,14 +3216,14 @@ function zielTreffer(e,d,a){
 }
 // Wunden sammeln sich, bis sie ein Leben kosten. Danach ist der Angreifer kurz geschuetzt
 function wund(m,w,x,y){
-  m.wund=(m.wund||0)+w;if(m.wund<1||m.schutz>zeit)return;const n=Math.min(2,Math.floor(m.wund));m.wund=0;m.schutz=zeit+.95;
+  const kr=w>=4;if(kr)w-=4;m.wund=(m.wund||0)+w;if(m.wund<1||m.schutz>zeit)return;const n=Math.min(2,Math.floor(m.wund))+(kr?1:0);m.wund=0;m.schutz=zeit+.95;
   treff(m.peer,n,x,y);
 }
 // Treffer an andere Helden gehen mit dem Weltstand hinaus, jeder rechnet sein eigenes Leben
 function treff(p,n,x,y){netz.tr.push(Object.assign([++netz.trs,p,n,ganz(x),ganz(y)],{z:performance.now()}));if(netz.tr.length>24)netz.tr.shift()}
 function wehrTat(m,t){
   const[,art,a,b]=t;if(S.st||!S.nacht||m.ko>0)return;
-  if(art==='H'){const n=a>=1.5?2:a>=.8||R()<a?1:0,z=netz.mit.get(b);if(b===netz.ich){if(S.raum===null&&dist(m,S.p)<260)autsch(n,m.x,m.y)}else if(n&&z&&!z.feind&&z.raum===null&&dist(m,z)<260)treff(b,n,m.x,m.y);return}
+  if(art==='H'){const kr=a>=4,w=kr?a-4:a,n0=w>=1.5?2:w>=.8||R()<w?1:0,n=n0&&kr?n0+1:n0,z=netz.mit.get(b);if(b===netz.ich){if(S.raum===null&&dist(m,S.p)<260)autsch(n,m.x,m.y)}else if(n&&z&&!z.feind&&z.raum===null&&dist(m,z)<260)treff(b,n,m.x,m.y);return}
   if(art!=='F'&&art!=='P')return;
   // Mehr als acht Schlaege je Sekunde nimmt das Dorf nicht an
   const jetzt=performance.now();m.topf=Math.min(8,(m.topf??8)+(jetzt-(m.topfT||jetzt))*.008);m.topfT=jetzt;const f=Math.min(zahl(a,0,12),m.topf);m.topf-=f;if(f<=0)return;
@@ -2751,7 +3263,7 @@ async function zugAuf(ziel){
 }
 // Stand des fremden Dorfes: Glut und eigene Verbesserungen bleiben die des Angreifers
 function zugWelt(w){
-  const z=sturm.zug;netz.gehoert=performance.now();for(const t of Array.isArray(w.tt)?w.tt:[])if(Array.isArray(t)&&t[0]>z.tr){z.tr=t[0];if(t[1]===netz.ich)autsch(zahl(t[2],1,2)|0,zahl(t[3],X0,X1),zahl(t[4],Y0,Y1))}
+  const z=sturm.zug;netz.gehoert=performance.now();for(const t of Array.isArray(w.tt)?w.tt:[])if(Array.isArray(t)&&t[0]>z.tr){z.tr=t[0];if(t[1]===netz.ich)autsch(zahl(t[2],1,3)|0,zahl(t[3],X0,X1),zahl(t[4],Y0,Y1))}
   if(sturm?.zug!==z||w.st||!w.na){netz.v=w.v;return}
   weltLesen(w);S.lv={...z.heim.lv,mauer:S.lv.mauer,schmied:S.lv.schmied};S.glut=z.heim.glut;
 }
@@ -2816,8 +3328,8 @@ function sAn(a){
 }
 function sturmBeginn(){
   sturm.phase='lauf';sturm.dorf=sturm.an.tm.find(x=>x[0]===sturm.ich)?.[1]||sturm.ich;const team=imDorf();if(netz.room&&sturm.chef===sturm.ich)netz.room.presence({sturm:null}).catch(()=>{});
-  G.qfach=[];lagerAuf();superBis=0;superWar=false;S=neu();S.grad=0;S.glut=30+Math.round(6.25*astW('start'));S.herd=herdMax();if(astW('bruno'))S.lv.schmied=1;document.body.classList.add('sturm');sturm.ziel=gegnerDa()[0]||null;
-  tagen('Alle starten bei null: ohne Ahnenfunken und mit leerem Inventar. Was du hier findest, kannst du sofort benutzen. '+(team.length>1?`Du verteidigst dieses Dorf mit ${team.filter(p=>p!==sturm.ich).map(pName).join(', ').replace(/, ([^,]*)$/,' und $1')}. Glut, Ausbau und Angriff gehören euch gemeinsam. Meldet euch alle an der Glocke bereit.`:'Dein Dorf gegen die anderen! Kauf im Kriegshaus links am Weg Monster für einen Angriff. Bist du fertig, melde dich an der Glocke bereit.'));ruf('Stürme das Dorf',2400);bereit=0;
+  sturm.lern={};G.qfach=[];lagerAuf();superBis=0;superWar=false;S=neu();S.grad=0;S.glut=30+Math.round(6.25*astW('start'));S.herd=herdMax();if(astW('bruno'))S.lv.schmied=1;document.body.classList.add('sturm');sturm.ziel=gegnerDa()[0]||null;
+  tagen('Alle starten bei null: ohne Ahnenfunken, mit leerem Inventar und in der Lernstube auf Stufe 1. Was du hier findest, kannst du sofort benutzen. '+(team.length>1?`Du verteidigst dieses Dorf mit ${team.filter(p=>p!==sturm.ich).map(pName).join(', ').replace(/, ([^,]*)$/,' und $1')}. Glut, Ausbau und Angriff gehören euch gemeinsam. Meldet euch alle an der Glocke bereit.`:'Dein Dorf gegen die anderen! Kauf im Kriegshaus links am Weg Monster für einen Angriff. Bist du fertig, melde dich an der Glocke bereit.'));ruf('Stürme das Dorf',2400);bereit=0;
   if(team.length>1){platz(team.indexOf(sturm.ich));teamAuf(sturm.dorf)}
 }
 function sturmNacht(){
@@ -3061,7 +3573,7 @@ function planZeichnen(){
 }
 // ---------- Ahnenbaum ----------
 let ahnWahl='',ahnAlt='',ahnBlitz=0;
-const ahnBereit=()=>AHNEN.some(a=>ahnOffen(a)&&ahnK(a)!==undefined&&ahnK(a)<=frei_());
+const ahnBereit=()=>AHNEN.some(a=>ahnOffen(a)&&ahnK(a)!==undefined&&ahnK(a)<=frei_()&&ahnWi(ahnK(a))<=G.wissen);
 function ahnAuf(){ahnAlt='';ahnWahl='wurzel';zeig('ahnbaum');ahnZeichnen()}
 // Das Bild waechst mit: erweckte Aeste gluehen und tragen Laub
 function ahnBild(){
@@ -3079,17 +3591,17 @@ function ahnBild(){
 function ahnZeichnen(){
   const kauf=JSON.stringify([G.baum,G.funken,S.nacht]),k=kauf+ahnWahl;if(k===ahnAlt)return;if(!ahnAlt.startsWith(kauf))ahnBild();ahnAlt=k;
   const fokus=document.activeElement?.dataset?.a,frei=frei_(),pl=a=>`left:${a.x/3.5}%;top:${a.y/4.4}%;--a:`;$('afrei').textContent=gross(frei)+' frei';$('afrei').setAttribute('aria-label',funkenText(frei)+' frei');
-  $('aknoten').innerHTML=`<button data-a="wurzel" class="voll" style="left:50%;top:${404/4.4}%;--a:#9ff0ff" aria-pressed="${ahnWahl==='wurzel'}" aria-label="Ahnenglut, die Wurzel"><img alt="" src="${ICON.wurzel.c.toDataURL()}"></button>`+AHNEN.map(a=>{const l=ast(a.id),m=ahnMax(a),c=ahnK(a),auf=ahnOffen(a),kann=auf&&c<=frei;
+  $('aknoten').innerHTML=`<button data-a="wurzel" class="voll" style="left:50%;top:${404/4.4}%;--a:#9ff0ff" aria-pressed="${ahnWahl==='wurzel'}" aria-label="Ahnenglut, die Wurzel"><img alt="" src="${ICON.wurzel.c.toDataURL()}"></button>`+AHNEN.map(a=>{const l=ast(a.id),m=ahnMax(a),c=ahnK(a),auf=ahnOffen(a),kann=auf&&c<=frei&&ahnWi(c)<=G.wissen;
     return`<button data-a="${a.id}" class="${l?'da':''} ${l>=m?'voll':''} ${kann?'kann':''}" style="${pl(a)}${AST[a.a][1]}" aria-pressed="${ahnWahl===a.id}" aria-label="${a.n}, ${l>=m?'vollständig':m>99?'Stufe '+l:`Stufe ${l} von ${m}`}${auf?kann?', kann erweckt werden':'':', noch verschlossen'}"><img alt="" src="${ICON[a.b].c.toDataURL()}">${m>99?l?`<span><em>${l}</em></span>`:'':`<span>${a.k.map((_,i)=>`<i class="${i<l?'an':''}"></i>`).join('')}</span>`}</button>`}).join('');
   const a=ahn(ahnWahl),I=$('ainfo');
   if(!a){I.style.setProperty('--a','#9ff0ff');I.innerHTML=`<div><h3>Ahnenglut</h3><p>Jeder Ahnenfunke, den du je verdienst, gibt dir von selbst +0,1 % Schaden und Glut, auch wenn du ihn ausgibst. ${G.funken?`Zurzeit +${funkT()} %.`:'Jede überstandene Nacht bringt einen.'}</p>${fair()?'<p class="jetzt">Im Sturm starten alle bei null: Der Baum wirkt erst danach wieder.</p>':'<p class="jetzt">Tipp einen Knoten an, um mehr zu erfahren.</p>'}</div>`}
   else{const l=ast(a.id),m=ahnMax(a),c=ahnK(a),auf=ahnOffen(a);I.style.setProperty('--a',AST[a.a][1]);
-    I.innerHTML=`<div><h3>${a.n}${m>1?m>99?`, Stufe ${l}`:`, Stufe ${l} von ${m}`:''}</h3>${l&&m>1?`<p class="jetzt">${c===undefined?'':'Jetzt: '}${a.t(l)}</p>`:''}${c===undefined?m>1?'':`<p>${a.t(l)}</p>`:`<p>${l?'Danach: ':''}${a.t(l+1)}</p>`}${auf?fair()&&c!==undefined?'<p class="jetzt">Wirkt erst nach dem Sturm.</p>':'':`<p class="jetzt">Erwecke zuerst ${a.v.map(v=>ahn(v).n).join(' oder ')}.</p>`}${m>99?'<p class="jetzt">Lässt sich endlos stärken.</p>':''}</div>${c===undefined?'':`<button id="awecken" ${auf&&c<=frei?'':'disabled'}>${l?'Stärken':'Erwecken'}<small>${funkenText(c).replace('Ahnenf','F')}</small></button>`}`}
+    I.innerHTML=`<div><h3>${a.n}${m>1?m>99?`, Stufe ${l}`:`, Stufe ${l} von ${m}`:''}</h3>${l&&m>1?`<p class="jetzt">${c===undefined?'':'Jetzt: '}${a.t(l)}</p>`:''}${c===undefined?m>1?'':`<p>${a.t(l)}</p>`:`<p>${l?'Danach: ':''}${a.t(l+1)}</p>`}${auf?fair()&&c!==undefined?'<p class="jetzt">Wirkt erst nach dem Sturm.</p>':'':`<p class="jetzt">Erwecke zuerst ${a.v.map(v=>ahn(v).n).join(' oder ')}.</p>`}${m>99?'<p class="jetzt">Lässt sich endlos stärken.</p>':''}</div>${c===undefined?'':`<button id="awecken" ${auf&&c<=frei&&ahnWi(c)<=G.wissen?'':'disabled'}>${l?'Stärken':'Erwecken'}<small>${funkenText(c).replace('Ahnenf','F')}${ahnWi(c)?`<br>und ${ahnWi(c)} Wissen`:''}</small></button>`}`}
   if(fokus)$('aknoten').querySelector(`[data-a="${fokus}"]`)?.focus({preventScroll:true});
 }
 function ahnKauf(id){
-  const a=ahn(id),k=a&&ahnK(a);if(k===undefined||!ahnOffen(a)||frei_()<k){klang('nein');return}
-  G.baum[id]=ast(id)+1;if(netz.rolle!=='gast'&&!S.nacht&&!fair()){if(id==='herd')S.herd=Math.min(herdMax(),S.herd+2.5);if(id==='eisenholz')bauHeil()}
+  const a=ahn(id),k=a&&ahnK(a);if(k===undefined||!ahnOffen(a)||frei_()<k||G.wissen<ahnWi(k)){klang('nein');return}
+  G.wissen-=ahnWi(k);G.baum[id]=ast(id)+1;if(netz.rolle!=='gast'&&!S.nacht&&!fair()){if(id==='herd')S.herd=Math.min(herdMax(),S.herd+2.5);if(id==='eisenholz')bauHeil()}
   if(!S.nacht)S.p.hp=maxHp();sichern();klang('weihe');ahnZeichnen();hud();($('awecken')||$('azu')).focus({preventScroll:true});
 }
 function planKauf(id){
@@ -3345,7 +3857,7 @@ function malen(){
   if(innen){innenraum();return}
   g.fillStyle='#2a6242';g.fillRect(cx-9,cy-9,vw+18,vh+18);g.drawImage(boden,X0,Y0);
   for(const d of S.drop)if(d.ra==null)bild(B.glut,d.x,d.y+Math.sin(zeit*6+d.x)*1.2);
-  const l=[{y:HY+10,f:feuer},{y:p.y,f:()=>spieler()},...mitDa().map(m=>({y:m.y,f:()=>spieler(m)}))];
+  const l=[{y:HY+10,f:feuer},...(netz.mon?[]:[{y:p.y,f:()=>spieler()}]),...mitDa().map(m=>({y:m.y,f:()=>spieler(m)}))];
   torBild(l);
   for(const h of HAUS)l.push({y:h.boden-3,f:()=>{g.fillStyle='#12283a44';g.beginPath();g.moveTo(h.x+7,h.boden+3);g.lineTo(h.x+80,h.boden+3);g.lineTo(h.x+88,h.boden-8);g.lineTo(h.x+76,h.boden-34);g.lineTo(h.x+70,h.boden-34);g.fill();g.drawImage(h.b.c,h.x,h.y);if(S.nacht||h===HAUS[7]&&!sturm){g.fillStyle='#7a4c38';g.fillRect(h.x+35,h.y+52,12,23);g.fillStyle='#9c6544';g.fillRect(h.x+36,h.y+53,4,21);g.fillRect(h.x+42,h.y+53,4,21)}if(S.nacht){g.fillStyle='#ffd06a';for(const x of[15,57]){g.fillRect(h.x+x,h.y+51,4,4);g.fillRect(h.x+x+5,h.y+51,5,4);g.fillRect(h.x+x,h.y+56,4,4);g.fillRect(h.x+x+5,h.y+56,5,4)}}}});
   for(const z of ZAUN)l.push({y:z.y+2,f:()=>g.drawImage(B.zaun.c,z.x-1,z.y-11)});
@@ -3372,10 +3884,10 @@ function malen(){
   atmosphaere(true);
   // Augen leuchten durch die Nacht, Zahlen bleiben lesbar
   g.font='700 9px "Pixelify Sans",monospace';g.textAlign='center';
-  balken();
+  balken();monNamen();
   for(const z of S.zahl){g.lineWidth=2.5;g.strokeStyle='#1b1430';g.strokeText(z.n,z.x,z.y);g.fillStyle=z.c||'#fff3dc';g.fillText(z.n,z.x,z.y)}
   beuteBild(null);
-  if(modus==='spiel'&&!S.nacht&&(cx>GLO.x||cx+vw<GLO.x||cy>GLO.y||cy+vh<GLO.y-20)===false&&dist(p,GLO)>23){const y=GLO.y-38+(ruhig?0:Math.sin(zeit*4)*2);g.fillStyle='#1b1430';g.fillRect(GLO.x-5,y-1,10,7);g.fillStyle='#ffd23d';g.beginPath();g.moveTo(GLO.x-4,y);g.lineTo(GLO.x+4,y);g.lineTo(GLO.x,y+5);g.fill()}
+  if(modus==='spiel'&&!S.nacht&&(cx>GLO.x||cx+vw<GLO.x||cy>GLO.y||cy+vh<GLO.y-20)===false&&dist(p,GLO)>23&&!netz.mon&&!tut){const y=GLO.y-38+(ruhig?0:Math.sin(zeit*4)*2);g.fillStyle='#1b1430';g.fillRect(GLO.x-5,y-1,10,7);g.fillStyle='#ffd23d';g.beginPath();g.moveTo(GLO.x-4,y);g.lineTo(GLO.x+4,y);g.lineTo(GLO.x,y+5);g.fill()}
   abblenden();
   // Pfeile zu Gegnern ausserhalb des Bildes
   if(modus==='spiel')for(const e of[...monster(),...(S.nacht?[{x:HX,y:HY,typ:'herd'}]:[]),...mitDa().map(m=>({x:m.x,y:m.y,typ:feindlich(m)?'feind':'held'}))]){
@@ -3421,7 +3933,7 @@ function schilder(){
   g.font='700 8px "Pixelify Sans",monospace';g.textAlign='center';g.lineWidth=2.5;g.strokeStyle='#1b1430';
   for(const m of mitDa()){const f=feindlich(m),t=m.ko>0&&!f?m.n+' braucht Hilfe':m.n;g.strokeText(t,m.x,m.y-27);g.fillStyle=f?'#ff7a8a':m.ko>0?'#ffb0a0':'#fff3dc';g.fillText(t,m.x,m.y-27);if(f&&m.hpM){const x=Math.round(m.x)-13,y=Math.round(m.y)-41;g.fillStyle='#1b1430';g.fillRect(x-1,y-1,28,5);g.fillStyle='#e2503f';g.fillRect(x,y,26*Math.min(1,m.hp/m.hpM)|0,3)}}
 }
-function abblenden(){schilder();if(blende>0){g.fillStyle=`rgba(20,17,42,${blende})`;g.fillRect(cx-9,cy-9,vw+18,vh+18);blende-=.06}}
+function abblenden(){schilder();if(tut)tutMarke();if(blende>0){g.fillStyle=`rgba(20,17,42,${blende})`;g.fillRect(cx-9,cy-9,vw+18,vh+18);blende-=.06}}
 // Pfeil am Bildrand zu einem Ziel ausserhalb des Bildes
 function randpfeil(X,Y,farbe){
   if(X>cx&&X<cx+vw&&Y>cy&&Y<cy+vh)return;const x=clamp(X,cx+8,cx+vw-8),y=clamp(Y,cy+8,cy+vh-8);g.save();g.translate(x,y);g.rotate(Math.atan2(Y-y,X-x));g.fillStyle='#1b1430';g.fillRect(-6,-6,12,12);g.fillStyle=farbe;g.beginPath();g.moveTo(5,0);g.lineTo(-3,-5);g.lineTo(-3,5);g.fill();g.restore();
@@ -3450,7 +3962,7 @@ function gitterBild(x,d){
 function gebiet(){
   const K=RAUM[S.raum],p=S.p,d=S.dg;g.fillStyle='#0c0a16';g.fillRect(cx-9,cy-9,vw+18,vh+18);const E=etage(p.y),da=q=>etage(q.y)===E;g.drawImage(K.bild,0,E*EH,K.w,EHB,0,E*EH,K.w,EHB);
   for(const q of K.stachel){if(!da(q))continue;const a=(zeit+q.p)%3,h=a>2.1?7:a>1.6?2:0;g.fillStyle='#1b143077';g.fillRect(q.x-7,q.y-11,14,13);g.fillStyle='#ffffff22';g.fillRect(q.x-7,q.y-11,14,1);for(let i=0;i<4;i++){const x=q.x-5+(i%2)*7,y=q.y-3+(i>>1)*5-1;g.fillStyle='#8c8ca4';g.fillRect(x,y-1,3,2);if(h){g.fillStyle='#dfe9f2';g.fillRect(x+1,y-h,1,h);g.fillStyle='#93a9c0';g.fillRect(x+2,y-h+2,1,h-2)}}}
-  const l=[{y:p.y,f:()=>spieler()},...mitDa().map(m=>({y:m.y,f:()=>spieler(m)}))];
+  const l=[...(netz.mon?[]:[{y:p.y,f:()=>spieler()}]),...mitDa().map(m=>({y:m.y,f:()=>spieler(m)}))];
   for(const o of K.o){
     if(!da(o)||S.krug.has(o.key)||o.art==='ausgang'||o.art==='treppab'||o.art==='treppauf'||(o.art==='kristall'||o.art==='herz')&&(!d||d.maske>>o.id&1))continue;
     l.push({y:o.y,f:()=>{const sw=ruhig?0:Math.round(Math.sin(zeit*3+o.x)*1.5);
@@ -3527,6 +4039,9 @@ function ausdauer(){
   $('ausd').firstChild.style.width=a+'%';$('ausd').className=p.matt?'matt':'';$('ausd').setAttribute('aria-label',`Ausdauer ${a} Prozent`);$('schildb').className=(p.sch?'an':'')+(p.matt?' matt':'');$('rennb').className=(ein.renn&&!p.matt?'an':'')+(p.matt?' matt':'');
 }
 function hud(){
+  if(netz.mon){const M=netz.mon,e=monE(),k=['m',M.id,e?.typ,e&&Math.round((e.lp??1)*31),ganz(M.sch),S.welle,S.nacht,S.herd|0].join();if(k===hudAlt)return;hudAlt=k;
+    const st=S.herd/herdMax();$('herdbar').style.width=st*100+'%';$('herdbar').style.background=st<.35?'var(--rot)':'var(--glut)';$('welle').textContent=`${S.nacht?'Welle':'Tag'} ${S.welle}`;$('glut').innerHTML=`${ganz(M.sch)} Schaden<span>am Herdfeuer</span>`;
+    $('monk').innerHTML=e?`<b>${MONN[e.typ]?.[0]||'Monster'}</b><i><u style="width:${Math.max(3,100*(e.lp??1))}%"></u></i><small>${MONN[e.typ]?.[1]||''}</small>`:'<b>Monsterspieler</b>';return}
   if(modus==='bau')bauZeichnen();
   const dt_=S.raum===DG&&S.dg?auftragKurz(S.dg):'',rest=S.nacht?(netz.rolle==='gast'?S.rest|0:S.plan.length)+S.e.length:0,k=[S.grad,TT.neu,G.inv.some(t=>t.neu),dt_,S.p.hp,maxHp(),S.herd|0,herdMax(),S.welle,S.glut,rest,S.sieg,S.nacht,S.p.lad>=.5,G.wissen,qOffen(),netz.zug].join();if(k===hudAlt)return;hudAlt=k;
   lebenBild();[...$('leben').children].forEach((f,i)=>f.classList.toggle('leer',i>=S.p.hp));$('leben').setAttribute('aria-label',`Leben ${S.p.hp} von ${maxHp()}`);
@@ -3541,16 +4056,16 @@ function bildlauf(t){
   if(modus!=='spiel'){ein.x=ein.y=0;ein.hieb=ein.rolle=ein.renn=ein.schild=ein.sprung=kurz=kurzR=kurzS=touchRenn=touchSchild=false;tasten.clear()}
   if(laeuft()){rest+=dt;while(rest>=1/60&&laeuft()){schritt(1/60);if(sturm?.zug)daheim(()=>heimSchritt(1/60));rest-=1/60;kurz=kurzR=kurzS=false}}
   else{if(modus!=='halt')zeit+=dt;tasten.clear();rest=0;kurz=false}
-  if(modus!=='halt'||online())deko(dt);senden(dt);if(sturm?.zug)daheim(()=>senden(dt));daheim(()=>sturmTakt(dt));merkTakt();malen();superMalen();hud();ausdauer();box();requestAnimationFrame(bildlauf);
+  if(modus!=='halt'||online())deko(dt);senden(dt);if(sturm?.zug)daheim(()=>senden(dt));daheim(()=>sturmTakt(dt));merkTakt();if(tut)tutTakt(dt);malen();superMalen();hud();ausdauer();box();requestAnimationFrame(bildlauf);
 }
 function start(d){
   if(!d||d.funken===undefined)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
   if(d){G.funken=d.funken|0;G.lauf=d.lauf||null;ton=d.ton!==false;G.mus=Number.isFinite(d.mus)?clamp(d.mus,0,10):6;G.fx=Number.isFinite(d.fx)?clamp(d.fx,0,10):8;G.name=String(d.name||'').slice(0,12);G.farbe=d.farbe&7;G.wb=d.wb===true;for(const k in LERN){G.lern[k]=clamp(d.lern?.[k]|0,1,99);G.lernMax[k]=clamp(d.lernMax?.[k]|0,G.lern[k],99);G.pruef[k]=clamp(d.pruef?.[k]|0,0,9)}for(const q of QUEST){const e=d.quest?.[q.id]||{},rr=clamp(e.r|0,0,q.z.length);G.quest[q.id]={v:Math.max(0,e.v|0),r:rr,l:clamp(e.l|0,0,rr)}}G.qfach=(Array.isArray(d.qfach)?d.qfach:[]).filter(k=>LERN[k]);for(const a of PLAN)G.plan[a.id]=clamp(d.plan?.[a.id]|0,0,a.turm?1:999);for(const a of KUNDE)G.kunde[a.id]=clamp(d.kunde?.[a.id]|0,0,a.k.length);G.wissen=Number.isFinite(d.wissen)?Math.max(0,d.wissen|0):Object.keys(LERN).reduce((n,k)=>n+G.lernMax[k]-1+10*G.pruef[k],0);for(const a of AHNEN)G.baum[a.id]=clamp(d.baum?.[a.id]|0,0,ahnMax(a));if(KL.includes(d.held)&&offen(d.held))G.held=d.held;G.inv=[...(Array.isArray(d.inv)?d.inv:[]),...(Array.isArray(d.pfand)?d.pfand:[])].map(pruefTeil).filter(Boolean).slice(0,FACHZAHL+TFACH);G.maxGrad=clamp(Math.max(d.maxGrad|0,d.lauf?.sieg?(d.lauf.grad|0)+1:0),0,3);G.grad=clamp(d.grad|0,0,G.maxGrad);{const an=o=>{const z={};for(const k in o||{}){const t=pruefTeil(o[k]);if(t&&schl(t)===k)z[k]=t}return z};G.trage=an(d.trage);
     if(d.lager&&typeof d.lager==='object'){G.lager={inv:(Array.isArray(d.lager.inv)?d.lager.inv:[]).map(pruefTeil).filter(Boolean).slice(0,FACHZAHL+TFACH),trage:an(d.lager.trage)};const f=funde().slice(0,fundPlatz());for(const t of f)t.neu=1;G.inv=[...G.lager.inv,...f];G.trage=G.lager.trage;G.lager=null}}rechne();S=neu();{const n=Object.values(G.pruef).reduce((a,b)=>a+b,0);if(n>qStand('pruef').v)quest('pruef',n,true,true)}}
-  $('tbild').src=B.beutel.c.toDataURL();$('qbild').src=B.rolle_.c.toDataURL();tonText();zeig('titel');bereit=0;zSuchen();requestAnimationFrame(bildlauf);
+  $('tbild').src=B.beutel.c.toDataURL();$('qbild').src=B.rolle_.c.toDataURL();tonText();zeig('titel');bereit=0;zSuchen();onlineStart();requestAnimationFrame(bildlauf);
 }
 // Zum Ausprobieren in der Browser-Konsole, z. B. glutwacht.S.glut = 500
-window.glutwacht={NETZ,hopH,hoch,ZUR,merken,spielt,etage,treffer,wesen,raetselAn,baueDungeon,sicht,DG,wbPreis,heldTot,lagerAuf,lagerZu,zielTreffer,SUPER,superStart,superTeil,superWaffe,wesen,folgeNeu,get superBis(){return superBis},set superBis(v){superBis=v},pruefTeil,TT,neuesTeil,einpacken,invAuf,AHNEN,ast,ahn,ahnK,ahnOffen,ahnAuf,ahnKauf,verbraucht,fo,zinsen,zinsMax,dgPreis,reichweite,get S(){return S},TOR,HAGEN,ecke,get sturm(){return sturm},STURMW,MONAUS,ausPreis,kasse,BAUORT,bauen,bauAuf,planAuf,planKauf,TURMART,PLAN,palMax,fo,leerBau,planK,maxSt,bauPreis,turmSchaden,turmBonus,PALHP,frei,wald,BAUM,X0,X1,Y0,Y1,autsch,fair,wert,preis,herdMax,MON,kriegAuf,sturmBereit,monPreis,get modus(){return modus},LIED,GERAEUSCH,teilPlan,
+window.glutwacht={ONLINE,NETZ,get tut(){return tut},TUTS,tutNaechster,packen,schrittT:schritt,aufBild:(x,y)=>{const b=$('c').getBoundingClientRect();return[b.left+(x-cx)/vw*b.width,b.top+(y-cy)/vh*b.height]},monAn,monNimm,monE,MONN,wuchtH,wund,wert,herdMax,maxHp,turmBonus,palBonus,schaden,rechne,zeig,ESART,ESLUECKE,SPTHEMA,spanischMix,spZahl,spUhr,stufe,wPreis,ahnWi,WARE,lernStart,rundeEnde,hopH,hoch,ZUR,merken,spielt,etage,treffer,wesen,raetselAn,baueDungeon,sicht,DG,wbPreis,heldTot,lagerAuf,lagerZu,zielTreffer,SUPER,superStart,superTeil,superWaffe,wesen,folgeNeu,get superBis(){return superBis},set superBis(v){superBis=v},pruefTeil,TT,neuesTeil,einpacken,invAuf,AHNEN,ast,ahn,ahnK,ahnOffen,ahnAuf,ahnKauf,verbraucht,fo,zinsen,zinsMax,dgPreis,reichweite,get S(){return S},TOR,HAGEN,ecke,get sturm(){return sturm},STURMW,MONAUS,ausPreis,kasse,BAUORT,bauen,bauAuf,planAuf,planKauf,TURMART,PLAN,palMax,fo,leerBau,planK,maxSt,bauPreis,turmSchaden,turmBonus,PALHP,frei,wald,BAUM,X0,X1,Y0,Y1,autsch,fair,wert,preis,herdMax,MON,kriegAuf,sturmBereit,monPreis,get modus(){return modus},LIED,GERAEUSCH,teilPlan,
   // Hoerprobe: rechnet ein Stueck oder Geraeusch ohne Lautsprecher aus
   async probe(name,sek,o={}){const a=A,l=lied,er=erregt,c=new OfflineAudioContext(2,sek*44100,44100);try{A=aufbau(c);erregt=o.voll!==false;if(LIED[name]){lied=null;liedStart(name,0,.05);for(let k=0;k<(o.teil|0);k++)lied.teil++;liedPlanen(sek)}else GERAEUSCH[name](.02,(()=>{const g=c.createGain();g.connect(A.fx);g.connect(A.hallF);return g})(),o)}finally{A=a;lied=l;erregt=er}return c.startRendering()},
   tonlage:()=>({zustand:ac?.state,lied:lied?.name,teil:lied?.teil,musik:A&&+A.musik.gain.value.toFixed(2),fx:A&&+A.fx.gain.value.toFixed(2)}),
